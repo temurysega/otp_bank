@@ -1,0 +1,32 @@
+# ОТП Мания — статический сайт с автоматическим HTTPS.
+# DOMAIN задаётся в .env (например, mania.example.ru). Без домена — DOMAIN=:80, сайт работает по http.
+# Заголовки совпадают со scripts/headers.js — при изменении поправьте оба места.
+{$DOMAIN::80} {
+	root * /srv
+	encode zstd gzip
+	try_files {path} /index.html
+	file_server {
+		precompressed br gzip
+	}
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	@entry path / /index.html /sw.js /manifest.webmanifest
+	header @entry Cache-Control "no-cache"
+
+	@static path /icons/* /og.png /favicon.svg /robots.txt
+	header @static Cache-Control "public, max-age=86400"
+}

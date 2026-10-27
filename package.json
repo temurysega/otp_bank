@@ -1,0 +1,14 @@
+{
+  "name": "otp-mania",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ОТП Мания — демо-стенд кабинета сотрудника: ОТП Офис, аватар, гардероб, бонусы и кабинет руководителя",
+  "scripts": {
+    "dev": "node scripts/serve.js src",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/build.js && node scripts/serve.js dist --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
