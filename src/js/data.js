@@ -18,7 +18,7 @@
   }
 
   const P = (id, name, g, role, team, city, av, prof, extra) =>
-    Object.assign({ id, name, g, role, team, city, av: mk(av), prof }, extra || {});
+    Object.assign({ id, name, g, role, team, city, av: Object.assign({ body: g }, mk(av)), prof }, extra || {});
 
   const cats = {
     result: { id: 'result', name: 'Result', ru: 'Результат', color: '#5E9E00' },
@@ -170,7 +170,8 @@
 
   // Гардероб: внешность (всё бесплатно) и предметы
   const appearance = {
-    skin: [['s1', '#FDE4D3'], ['s2', '#F5C9A6'], ['s3', '#E0A77C'], ['s4', '#C2885C'], ['s5', '#97603C'], ['s6', '#68412A']],
+    body: [['m', 'Мужская'], ['f', 'Женская']],
+    skin:[['s1', '#FDE4D3'], ['s2', '#F5C9A6'], ['s3', '#E0A77C'], ['s4', '#C2885C'], ['s5', '#97603C'], ['s6', '#68412A']],
     hair: [['short', 'Короткая'], ['side', 'Набок'], ['buzz', 'Ёжик'], ['curly', 'Кудри'], ['afro', 'Афро'], ['bob', 'Каре'], ['long', 'Длинные'], ['bun', 'Пучок'], ['ponytail', 'Хвост'], ['none', 'Без волос']],
     hairColor: [['black', 'Чёрный'], ['dark', 'Тёмный'], ['brown', 'Каштан'], ['light', 'Русый'], ['blonde', 'Блонд'], ['ginger', 'Рыжий'], ['gray', 'Седой'], ['violet', 'Фиолетовый'], ['lime', 'Лайм'], ['blue', 'Голубой'], ['pink', 'Розовый']],
     eyes: [['round', 'Обычные'], ['big', 'Большие'], ['happy', 'Улыбка'], ['wink', 'Подмигивание'], ['sleepy', 'Спокойные'], ['lashes', 'Ресницы']],

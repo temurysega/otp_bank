@@ -484,7 +484,8 @@
     const st = { step: 0, name: OM.state.name, av: Object.assign({}, OM.state.av), interests: OM.state.interests.slice(), publicity: OM.state.publicity };
     const INTERESTS = ['Данные', 'Клиенты', 'Обучение', 'Продукт', 'Дизайн', 'ИТ', 'Регионы', 'Спорт', 'Наставничество', 'Идеи'];
     const hairCols = ['black', 'dark', 'brown', 'blonde', 'ginger', 'violet', 'lime', 'pink'];
-    const tops = ['lime', 'violet', 'sky', 'graphite', 'white', 'coral'];
+    const tops = [['hoodie', 'Худи'], ['tee', 'Футболка'], ['shirt', 'Рубашка'], ['sweater', 'Свитер'], ['polo', 'Поло']];
+    const topColors = ['lime', 'violet', 'sky', 'graphite', 'white', 'navy', 'coral', 'mint'];
     const views = [
       () => `<div class="eyebrow">Ресепшен · 1 из 3</div><div class="modal-title mt-8">Добро пожаловать в ОТП Манию</div>
         <p class="lead mt-12">Здесь видно, кто и чем помог. Благодарить можно бесплатно, а награды выдаются за подтверждённый вклад.</p>
@@ -495,10 +496,13 @@
         <p class="muted mt-8">Его увидят коллеги в офисе и в профиле. Всё остальное — в гардеробе.</p>
         <div class="onb-grid mt-20"><div class="onb-ava" data-part="ava">${OM.avatar.svg(st.av, { view: 'full' })}</div>
         <div class="col" style="gap:16px">
+          <div><div class="opt-title">Фигура</div><div class="seg">${D.appearance.body.map(([id, n]) => `<button class="${st.av.body === id ? 'on' : ''}" data-k="body" data-v="${id}">${n}</button>`).join('')}</div></div>
           <div><div class="opt-title">Тон кожи</div><div class="swatches">${D.appearance.skin.map(([id, c]) => `<button class="swatch ${st.av.skin === id ? 'on' : ''}" style="background:${c}" data-k="skin" data-v="${id}" aria-label="Тон ${id}"></button>`).join('')}</div></div>
-          <div><div class="opt-title">Причёска</div><div class="chips chip-w">${D.appearance.hair.slice(0, 9).map(([id, n]) => `<button class="chip ${st.av.hair === id ? 'on' : ''}" data-k="hair" data-v="${id}">${n}</button>`).join('')}</div></div>
+          <div><div class="opt-title">Причёска</div><div class="chips chip-w">${D.appearance.hair.map(([id, n]) => `<button class="chip ${st.av.hair === id ? 'on' : ''}" data-k="hair" data-v="${id}">${n}</button>`).join('')}</div></div>
           <div><div class="opt-title">Цвет волос</div><div class="swatches">${hairCols.map((id) => `<button class="swatch ${st.av.hairColor === id ? 'on' : ''}" style="background:${OM.avatar.HAIR[id]}" data-k="hairColor" data-v="${id}" aria-label="${id}"></button>`).join('')}</div></div>
-          <div><div class="opt-title">Худи</div><div class="swatches">${tops.map((id) => `<button class="swatch ${st.av.top === 'hoodie' && st.av.topColor === id ? 'on' : ''}" style="background:${OM.avatar.CLOTH[id]}" data-k="topColor" data-v="${id}" aria-label="${id}"></button>`).join('')}</div></div>
+          <div><div class="opt-title">Борода и усы</div><div class="chips chip-w">${D.appearance.facial.map(([id, n]) => `<button class="chip ${st.av.facial === id ? 'on' : ''}" data-k="facial" data-v="${id}">${n}</button>`).join('')}</div></div>
+          <div><div class="opt-title">Одежда</div><div class="chips chip-w">${tops.map(([id, n]) => `<button class="chip ${st.av.top === id ? 'on' : ''}" data-k="top" data-v="${id}">${n}</button>`).join('')}</div>
+            <div class="swatches mt-12">${topColors.map((id) => `<button class="swatch ${st.av.topColor === id ? 'on' : ''}" style="background:${OM.avatar.CLOTH[id]}" data-k="topColor" data-v="${id}" aria-label="${id}"></button>`).join('')}</div></div>
         </div></div>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next>Дальше</button><button class="btn btn-ghost btn-lg" data-prev>Назад</button></div>`,
       () => `<div class="eyebrow">Ресепшен · 3 из 3</div><div class="modal-title mt-8">Интересы и публичность</div>
@@ -527,7 +531,8 @@
           if (t.closest('[data-done]')) { finish(); OM.fx.confetti({ n: 120 }); return; }
           const k = t.closest('[data-k]');
           if (k) {
-            if (k.dataset.k === 'topColor') { st.av.top = 'hoodie'; st.av.topColor = k.dataset.v; } else st.av[k.dataset.k] = k.dataset.v;
+            if (k.dataset.k === 'body') st.av = OM.avatar.applyBody(st.av, k.dataset.v);
+            else st.av[k.dataset.k] = k.dataset.v;
             show();
             return;
           }

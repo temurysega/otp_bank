@@ -83,7 +83,8 @@
   function appearanceTab() {
     const A = D.appearance;
     const tilesOf = (slot, list) => `<div class="items" style="grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(([id, name]) => `<button class="item ${draft[slot] === id ? 'on' : ''}" data-look="${slot}" data-v="${id}"><div class="item-pic">${OM.avatar.itemPreview(slot, id, null, draft)}</div><div class="item-name">${esc(name)}</div></button>`).join('')}</div>`;
-    return `<div class="opt-group"><div class="opt-title"><span>Тон кожи</span></div><div class="swatches">${A.skin.map(([id, c]) => `<button class="swatch ${draft.skin === id ? 'on' : ''}" style="background:${c}" data-look="skin" data-v="${id}" aria-label="Тон кожи ${id}"></button>`).join('')}</div></div>
+    return `<div class="opt-group"><div class="opt-title"><span>Фигура</span></div><div class="items" style="grid-template-columns:repeat(2,minmax(0,150px))">${A.body.map(([id, n]) => `<button class="item ${draft.body === id ? 'on' : ''}" data-body="${id}"><div class="item-pic">${OM.avatar.itemPreview('body', id, null, draft)}</div><div class="item-name">${n}</div></button>`).join('')}</div></div>
+      <div class="opt-group"><div class="opt-title"><span>Тон кожи</span></div><div class="swatches">${A.skin.map(([id, c]) => `<button class="swatch ${draft.skin === id ? 'on' : ''}" style="background:${c}" data-look="skin" data-v="${id}" aria-label="Тон кожи ${id}"></button>`).join('')}</div></div>
       <div class="opt-group"><div class="opt-title"><span>Причёска</span></div>${tilesOf('hair', A.hair)}</div>
       <div class="opt-group"><div class="opt-title"><span>Цвет волос</span></div><div class="swatches">${A.hairColor.map(([id, n]) => `<button class="swatch ${draft.hairColor === id ? 'on' : ''}" style="background:${OM.avatar.HAIR[id]}" data-look="hairColor" data-v="${id}" title="${esc(n)}" aria-label="${esc(n)}"></button>`).join('')}</div></div>
       <div class="opt-group"><div class="opt-title"><span>Глаза</span></div>${tilesOf('eyes', A.eyes)}</div>
@@ -203,6 +204,8 @@
           repaint();
           return;
         }
+        const bd = t.closest('[data-body]');
+        if (bd) { draft = OM.avatar.applyBody(draft, bd.dataset.body); repaint(); return; }
         const lk = t.closest('[data-look]');
         if (lk) { draft[lk.dataset.look] = lk.dataset.v; repaint(); return; }
         const c = t.closest('[data-color]');

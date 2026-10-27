@@ -75,6 +75,7 @@
       } catch (e) { /* повреждённые данные — начинаем с чистого состояния */ }
     }
     s = s || defaults(acc);
+    if (!s.av.body) s.av.body = byId[acc.person].g || 'f';
     // Питомец немного скучает, пока вас нет
     const hours = (Date.now() - (s.lastSeen || Date.now())) / 36e5;
     if (hours > 1) s.petMood = Math.max(25, Math.round(s.petMood - hours * 1.5));

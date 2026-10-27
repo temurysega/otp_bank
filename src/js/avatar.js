@@ -36,7 +36,7 @@
   const col = (k, fb) => CLOTH[k] || (k && k[0] === '#' ? k : null) || fb || CLOTH.graphite;
 
   const DEFAULT = {
-    skin: 's2', hair: 'short', hairColor: 'dark', eyes: 'round', mouth: 'smile', cheeks: 'none', facial: 'none',
+    body: 'f', skin: 's2', hair: 'short', hairColor: 'dark', eyes: 'round', mouth: 'smile', cheeks: 'none', facial: 'none',
     top: 'tee', topColor: 'white', bottom: 'jeans', bottomColor: 'denim', shoes: 'sneakers', shoesColor: 'gray',
     hat: 'none', hatColor: 'graphite', glasses: 'none', extra: 'none', extraColor: 'lime', pet: 'none', petColor: '',
   };
@@ -54,8 +54,32 @@
     jump: { legL: 'rotate(16 82 240) translate(0 -6)', legR: 'rotate(-16 118 240) translate(0 -6)', armL: 'rotate(62 57 152)', armR: 'rotate(-62 143 152)' },
   };
 
-  const TORSO = 'M64 152 C64 145 73 141 86 140 L114 140 C127 141 136 145 136 152 L138 228 Q138 236 130 236 L70 236 Q62 236 62 228 Z';
-  const LONG = ['hoodie', 'otp-hoodie', 'sweater', 'knit', 'turtleneck', 'shirt', 'blazer', 'bomber'];
+  // Фигура: у мужской шире плечи и шея, силуэт прямой; у женской плечи и талия уже, бёдра шире.
+  const BODY = {
+    m: { sh: 42, waist: 39, hip: 39, neck: 24, arm: 4 },
+    f: { sh: 34, waist: 31, hip: 38, neck: 19, arm: -2 },
+  };
+  const bodyOf = (c) => BODY[c.body] || BODY.f;
+  function torsoPath(b) {
+    const L = 100 - b.sh, R = 100 + b.sh, WL = 100 - b.waist, WR = 100 + b.waist, HL = 100 - b.hip, HR = 100 + b.hip;
+    return `M${L} 152 C${L} 145 ${L + 9} 141 86 140 L114 140 C${R - 9} 141 ${R} 145 ${R} 152 C${R} 170 ${WR} 182 ${WR} 196 C${WR} 210 ${HR} 218 ${HR} 228 Q${HR} 236 ${HR - 8} 236 L${HL + 8} 236 Q${HL} 236 ${HL} 228 C${HL} 218 ${WL} 210 ${WL} 196 C${WL} 182 ${L} 170 ${L} 152 Z`;
+  }
+  // Быстрая смена фигуры: заодно меняет явно «женские» или «мужские» детали, если они выбраны
+  function applyBody(av, body) {
+    const out = Object.assign({}, av, { body });
+    if (body === 'm') {
+      if (['bob', 'long', 'bun', 'ponytail'].includes(out.hair)) out.hair = 'short';
+      if (out.cheeks === 'blush') out.cheeks = 'none';
+      if (out.eyes === 'lashes') out.eyes = 'round';
+      if (out.bottom === 'skirt') { out.bottom = 'trousers'; out.bottomColor = 'graphite'; }
+    } else {
+      if (['short', 'buzz', 'side'].includes(out.hair)) out.hair = 'bob';
+      out.facial = 'none';
+      if (out.cheeks === 'none') out.cheeks = 'blush';
+    }
+    return out;
+  }
+  const LONG =['hoodie', 'otp-hoodie', 'sweater', 'knit', 'turtleneck', 'shirt', 'blazer', 'bomber'];
 
   function print(fg, cx, cy, s) {
     return `<g transform="translate(${cx} ${cy}) scale(${s || 1})"><circle cx="-15" cy="-1" r="5.6" fill="none" stroke="${fg}" stroke-width="3"/><circle cx="-15" cy="-1" r="1.5" fill="${fg}"/><text x="-7" y="4.5" font-family="Onest, Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="-0.5" fill="${fg}">отп</text></g>`;
@@ -128,13 +152,14 @@
     return E(84, t, -1) + E(116, t, 1);
   }
 
-  function mouth(t) {
+  function mouth(t, fem) {
+    const line = fem ? '#B5485A' : MOUTH;
     switch (t) {
       case 'grin': return `<path d="M89 112 Q100 128 111 112 Z" fill="${MOUTH}"/><path d="M93.5 120.5 Q100 125 106.5 120.5 Q100 117.6 93.5 120.5 Z" fill="#FF8C9E"/>`;
       case 'open': return `<ellipse cx="100" cy="117" rx="5" ry="6" fill="${MOUTH}"/><ellipse cx="100" cy="120.2" rx="3.2" ry="2.2" fill="#FF8C9E"/>`;
-      case 'calm': return `<path d="M93 116 Q100 119.5 107 116" stroke="${MOUTH}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      case 'smirk': return `<path d="M92 117 Q102 120 109 112" stroke="${MOUTH}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      default: return `<path d="M90.5 113 Q100 123 109.5 113" stroke="${MOUTH}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      case 'calm': return `<path d="M93 116 Q100 119.5 107 116" stroke="${line}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      case 'smirk': return `<path d="M92 117 Q102 120 109 112" stroke="${line}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      default: return `<path d="M90.5 113 Q100 123 109.5 113" stroke="${line}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     }
   }
 
@@ -168,17 +193,22 @@
   }
 
   function head(c, skin, sh, h) {
-    const brow = mix(h, '#3B2A22', lum(h) > 0.55 ? 0.55 : 0.3);
+    const male = c.body === 'm';
+    const brow = mix(h, '#3B2A22', lum(h) > 0.55 ? 0.55 : male ? 0.4 : 0.3);
     return (
       `<ellipse cx="58" cy="96" rx="7" ry="10" fill="${skin}"/><ellipse cx="142" cy="96" rx="7" ry="10" fill="${skin}"/>` +
       `<path d="M59 91 Q55 96 59 101 M141 91 Q145 96 141 101" stroke="${sh}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
-      `<ellipse cx="100" cy="90" rx="42" ry="45" fill="${skin}"/>` +
+      (male
+        ? `<path d="M57 88 C57 61 76 45 100 45 C124 45 143 61 143 88 C143 113 135 131 114 135.5 Q100 138.5 86 135.5 C65 131 57 113 57 88 Z" fill="${skin}"/>`
+        : `<ellipse cx="100" cy="90" rx="42" ry="45" fill="${skin}"/>`) +
       facial(c.facial, h) +
       cheeks(c.cheeks, sh) +
-      `<path d="M77 85 Q84 80.5 91 84 M109 84 Q116 80.5 123 85" stroke="${brow}" stroke-width="3.2" fill="none" stroke-linecap="round"/>` +
+      (male
+        ? `<path d="M75.5 86.5 Q83.5 82 92 85 M108 85 Q116.5 82 124.5 86.5" stroke="${brow}" stroke-width="4.6" fill="none" stroke-linecap="round"/>`
+        : `<path d="M77.5 85 Q84 79.5 90.5 83 M109.5 83 Q116 79.5 122.5 85" stroke="${brow}" stroke-width="2.7" fill="none" stroke-linecap="round"/>`) +
       eyes(c.eyes) +
       `<path d="M97 106 Q100 109 103 106" stroke="${sh}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` +
-      mouth(c.mouth) +
+      mouth(c.mouth, !male) +
       glasses(c.glasses) +
       hairFront(c.hair, h)
     );
@@ -201,6 +231,8 @@
     const t = c.top;
     const k = topColor(c);
     const d = dk(k, 0.12);
+    const b = bodyOf(c);
+    const TORSO = torsoPath(b);
     let s = `<path d="${TORSO}" fill="${k}"/>`;
     switch (t) {
       case 'polo':
@@ -237,8 +269,8 @@
         break;
       case 'blazer':
         s = `<path d="${TORSO}" fill="#FFFFFF"/><path d="M92 140 L100 152 L108 140 Z" fill="${sh}"/>` +
-          `<path d="M64 152 C64 145 73 141 86 140 L100 196 L100 236 L70 236 Q62 236 62 228 Z" fill="${k}"/>` +
-          `<path d="M136 152 C136 145 127 141 114 140 L100 196 L100 236 L130 236 Q138 236 138 228 Z" fill="${k}"/>` +
+          `<path d="M${100 - b.sh} 152 C${100 - b.sh} 145 ${109 - b.sh} 141 86 140 L100 196 L100 236 L${108 - b.hip} 236 Q${100 - b.hip} 236 ${100 - b.hip} 228 C${100 - b.hip} 218 ${100 - b.waist} 210 ${100 - b.waist} 196 C${100 - b.waist} 182 ${100 - b.sh} 170 ${100 - b.sh} 152 Z" fill="${k}"/>` +
+          `<path d="M${100 + b.sh} 152 C${100 + b.sh} 145 ${91 + b.sh} 141 114 140 L100 196 L100 236 L${92 + b.hip} 236 Q${100 + b.hip} 236 ${100 + b.hip} 228 C${100 + b.hip} 218 ${100 + b.waist} 210 ${100 + b.waist} 196 C${100 + b.waist} 182 ${100 + b.sh} 170 ${100 + b.sh} 152 Z" fill="${k}"/>` +
           `<path d="M86 140 L94 168 L84 160 L81 146 Z M114 140 L106 168 L116 160 L119 146 Z" fill="${dk(k, 0.16)}"/>` +
           `<circle cx="100" cy="210" r="2.6" fill="${dk(k, 0.35)}"/><path d="M70 214 h17 M113 214 h17" stroke="${dk(k, 0.22)}" stroke-width="2" stroke-linecap="round"/>`;
         break;
@@ -261,7 +293,8 @@
     const long = LONG.includes(t);
     const sleeve = t === 'bomber' ? CLOTH.lime : k;
     const one = (L) => {
-      const x = L ? 49 : 134;
+      const off = bodyOf(c).arm;
+      const x = L ? 49 - off : 134 + off;
       let g = `<rect x="${x}" y="150" width="17" height="70" rx="8.5" fill="${skin}"/><circle cx="${x + 8.5}" cy="223" r="9.5" fill="${skin}"/>`;
       if (long) {
         g += `<rect x="${x - 3}" y="146" width="23" height="68" rx="10.5" fill="${sleeve}"/>`;
@@ -271,7 +304,7 @@
       } else {
         g += `<rect x="${x - 3}" y="146" width="23" height="32" rx="10" fill="${k}"/><rect x="${x - 3}" y="172" width="23" height="6" rx="3" fill="${dk(k, 0.1)}"/>`;
       }
-      const base = L ? 'rotate(5 57 152)' : 'rotate(-5 143 152)';
+      const base = L ? `rotate(5 ${57 - off} 152)` : `rotate(-5 ${143 + off} 152)`;
       const tr = pose[L ? 'armL' : 'armR'];
       return `<g class="av-arm-${L ? 'l' : 'r'}"${tr ? ` transform="${tr}"` : ''}><g transform="${base}">${g}</g></g>`;
     };
@@ -384,7 +417,7 @@
       hairBack(c.hair, h) +
       topBack(c.top, topColor(c)) +
       legs(c, skin, pose) +
-      `<rect x="89" y="120" width="22" height="30" rx="8" fill="${sh}"/>` +
+      `<rect x="${100 - bodyOf(c).neck / 2}" y="120" width="${bodyOf(c).neck}" height="30" rx="8" fill="${sh}"/>` +
       torso(c, sh) +
       bodyExtras(c) +
       arms(c, skin, pose) +
@@ -546,6 +579,7 @@
   function itemPreview(slot, id, color, base) {
     const cfg = Object.assign({}, DEFAULT, base || {});
     if (slot === 'hairColor') cfg.hairColor = id;
+    else if (slot === 'body') return svg(applyBody(cfg, id), { view: '20 26 160 226' });
     else if (['hair', 'eyes', 'mouth', 'cheeks', 'facial', 'skin'].includes(slot)) cfg[slot] = id;
     else {
       cfg[slot] = id;
@@ -556,5 +590,5 @@
     return svg(cfg, { view: SLOT_VIEW[slot] || 'bust' });
   }
 
-  OM.avatar = { svg, pet, backdrop, itemPreview, BACKDROPS, CLOTH, HAIR, SKIN, PETC, DEFAULT, mix, dk, lt, lum, col };
+  OM.avatar = { svg, pet, backdrop, itemPreview, applyBody, BACKDROPS, CLOTH, HAIR, SKIN, PETC, DEFAULT, mix, dk, lt, lum, col };
 })();
