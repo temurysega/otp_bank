@@ -12,7 +12,7 @@
     { id: 'clothes', name: 'Одежда', subs: [['top', 'Верх'], ['bottom', 'Низ'], ['shoes', 'Обувь']] },
     { id: 'acc', name: 'Аксессуары', subs: [['hat', 'Головной убор'], ['glasses', 'Очки'], ['extra', 'Аксессуар']] },
     { id: 'pet', name: 'Питомец' },
-    { id: 'profile', name: 'Профиль' },
+    { id: 'profile', name: 'Карточка профиля' },
   ];
   const SLOT_TAB = { top: 'clothes', bottom: 'clothes', shoes: 'clothes', hat: 'acc', glasses: 'acc', extra: 'acc', pet: 'pet', backdrop: 'profile', pattern: 'profile', frame: 'profile' };
   const ITEM_SLOTS = ['top', 'bottom', 'shoes', 'hat', 'glasses', 'extra', 'pet'];

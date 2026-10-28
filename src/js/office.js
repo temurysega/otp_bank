@@ -312,6 +312,8 @@
           <path d="M572 ${SURF[0] - 90} H628" stroke="#C9CDD3" stroke-width="3" stroke-linecap="round"/><rect x="566" y="${SURF[0] - 16}" width="68" height="12" fill="#DADDE1"/>
         </g>
         <g id="of-floors">${[0, 1, 2].map((f) => `<g transform="translate(${EX} ${top(f) - 2})"><rect x="-15" y="-11" width="30" height="16" rx="8" fill="#222"/><text y="1.5" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="11" font-weight="600" fill="#C1FF05">${f + 1} эт.</text></g>`).join('')}</g>
+        <g id="of-target" style="display:none"><ellipse class="tgt-ring" cx="0" cy="0" rx="24" ry="7" fill="none" stroke="#C1FF05" stroke-width="4"/><ellipse cx="0" cy="0" rx="12" ry="3.5" fill="#222" opacity=".25"/>
+          <path class="tgt-pin" d="M0 -6 C0 -6 -15 -17 -15 -27 C-15 -34 -9 -41 0 -41 C9 -41 15 -34 15 -27 C15 -17 0 -6 0 -6 Z" fill="#C1FF05" stroke="#222" stroke-width="2.5"/><circle cx="0" cy="-27" r="5" fill="#222"/></g>
         <g id="of-labels">${labels(s.visited)}</g>
         <g id="of-npcs">${npcLayer}</g>
         <g id="of-gifts">${gifts(s.pending)}</g>
@@ -325,7 +327,22 @@
       this.elBody = this.svg.querySelector('#of-player .pl-body');
       this.elPet = this.svg.querySelector('#of-pet');
       this.elCabin = this.svg.querySelector('#of-cabin');
+      this.elTarget = this.svg.querySelector('#of-target');
       this.place();
+    }
+
+    // Метка цели на полу и подпись «Идём к…», чтобы было видно, что клик сработал
+    mark(t) {
+      if (!t) {
+        this.elTarget.style.display = 'none';
+        if (this.opts.onTarget) this.opts.onTarget(null);
+        return;
+      }
+      this.elTarget.setAttribute('transform', `translate(${t.x} ${SURF[t.floor] - 4})`);
+      this.elTarget.style.display = '';
+      const z = zoneAt(t.floor, t.x);
+      const label = t.label || (z ? D.rooms.find((r) => r.id === z).name : 'Лифт');
+      if (this.opts.onTarget) this.opts.onTarget(label);
     }
 
     refresh() {
@@ -362,7 +379,7 @@
       this.onKeyDown = (e) => {
         if (this.blocked(e)) return;
         const k = e.code;
-        if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(k)) { this.keys[k] = true; this.path = []; this.target = null; e.preventDefault(); }
+        if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(k)) { this.keys[k] = true; this.path = []; if (this.target) { this.target = null; this.mark(null); } e.preventDefault(); }
         if (['ArrowUp', 'KeyW'].includes(k)) { e.preventDefault(); this.ride(this.p.floor + 1); }
         if (['ArrowDown', 'KeyS'].includes(k)) { e.preventDefault(); this.ride(this.p.floor - 1); }
         if (['KeyE', 'Enter'].includes(k)) { e.preventDefault(); this.interact(); }
@@ -394,6 +411,7 @@
       }
       this.path.push({ type: 'walk', x: target.x });
       this.target = target;
+      this.mark(target);
     }
 
     ride(floor) {
@@ -464,6 +482,7 @@
             if (!this.path.length && this.target) {
               const t = this.target;
               this.target = null;
+              this.mark(null);
               if (t.kind === 'walk') { if (this.opts.onStop) this.opts.onStop(this.zone); } else this.arrive(t);
             }
           } else {

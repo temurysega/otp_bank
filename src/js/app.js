@@ -48,7 +48,7 @@
     const roles = OM.account.canManage
       ? `<button class="role-tab ${s.role === 'employee' ? 'on' : ''}" data-role="employee" role="tab" aria-selected="${s.role === 'employee'}">Сотрудник</button>
          <button class="role-tab ${s.role === 'manager' ? 'on' : ''}" data-role="manager" role="tab" aria-selected="${s.role === 'manager'}">Руководитель</button>`
-      : `<span class="role-tab on">Сотрудник</span>`;
+      : `<span class="role-tab static">${OM.icon('user', 14)} Кабинет сотрудника</span>`;
     $top.className = 'topbar';
     $top.innerHTML = `<div class="container">
       <div class="role-tabs" role="tablist" aria-label="Режим кабинета">${roles}</div>
@@ -57,7 +57,7 @@
     $head.className = 'header' + (window.scrollY > 4 ? ' scrolled' : '');
     $head.innerHTML = `<div class="container">
       <a class="logo" href="#/home" aria-label="ОТП Мания — главная">${OM.logo()}<span class="logo-word"><b>отп</b><i>мания</i></span></a>
-      <nav class="nav" aria-label="Разделы">${NAV.filter((n) => !n[3] || s.role === 'manager').map(([id, name]) => `<a href="#/${id}" class="${route === id || (route === 'profile' && id === 'colleagues') ? 'on' : ''}">${name}${id === 'bonuses' && s.pending.length ? '<span class="dot" aria-label="есть награды"></span>' : ''}</a>`).join('')}</nav>
+      <nav class="nav" aria-label="Разделы">${NAV.filter((n) => !n[3] || OM.account.canManage).map(([id, name]) => `<a href="#/${id}" class="${route === id || (route === 'profile' && id === 'colleagues') ? 'on' : ''}">${name}${id === 'bonuses' && s.pending.length ? '<span class="dot" aria-label="есть награды"></span>' : ''}</a>`).join('')}</nav>
       <div class="header-right">
         <a class="bal-pill" href="#/bonuses" data-bal="coin" title="Коины">${OM.coin('coin', 26)}<span class="bal-num tnum">${OM.fmt(s.balance.coin)}</span></a>
         <a class="bal-pill ru" href="#/bonuses" data-bal="ru" title="РуКоины">${OM.coin('ru', 26)}<span class="bal-num tnum">${OM.fmt(s.balance.ru)}</span></a>
@@ -217,8 +217,7 @@
     if (!more) return;
     e.preventDefault();
     e.stopPropagation();
-    const s = S();
-    const items = NAV.filter((n) => !TAB.includes(n[0]) && (!n[3] || s.role === 'manager'));
+    const items = NAV.filter((n) => !TAB.includes(n[0]) && (!n[3] || OM.account.canManage));
     const m = OM.openMenu(more, items.map(([id, name, ic]) => `<button class="menu-item" data-go="#/${id}">${OM.icon(ic, 18)} ${name}</button>`).join('') +
       `<div class="menu-sep"></div><button class="menu-item" data-go="#/login">${OM.icon('logout', 18)} Выйти</button>`, (mm) => {
       mm.addEventListener('click', (ev) => { const g = ev.target.closest('[data-go]'); if (g) { OM.closeMenu(); if (g.dataset.go === '#/login') signOut(); else location.hash = g.dataset.go; } });

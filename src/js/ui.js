@@ -308,6 +308,25 @@
     },
   };
 
+  // Главный цикл программы — одинаковые нумерованные шаги во всех подсказках
+  OM.LOOP = ['Заметили вклад', 'Поблагодарили', 'Подтвердили результат', 'Получили награду', 'Выбрали образ или вещь'];
+  OM.stepsHtml = (list) => `<ol class="nsteps">${list.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ol>`;
+
+  // «Тыц»: кольцо и искры в точке каждого клика по интерактивному элементу
+  const TAP_TARGET = 'button, a, [role="button"], [data-act], [data-person], [data-login], .item, .zone, .prod, .pcard, .acc, .swatch, .chip, .task, .stage, .office-svg';
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.target.closest) return;
+    const t = e.target.closest(TAP_TARGET);
+    if (!t || t.disabled || t.closest('.runner-wrap')) return;
+    const tap = document.createElement('span');
+    tap.className = 'tap' + (t.closest('.card-dark, .btn-dark, .reward-call, .winner, .tier.on') ? ' on-dark' : '');
+    tap.style.left = e.clientX + 'px';
+    tap.style.top = e.clientY + 'px';
+    tap.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i>';
+    document.body.appendChild(tap);
+    setTimeout(() => tap.remove(), 650);
+  }, { passive: true });
+
   // Небольшой SVG «пламени» для стрика
   OM.flameSvg = (lit) =>
     `<svg class="flame ${lit ? 'lit' : ''}" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C10.4 52 3 44 3 34.5 3 25 9.6 19.4 13.6 14.6c1 4.8 3.4 7.4 6.2 8.4C18.6 13.8 23.4 5.4 31 1c-1.3 7.4 1.7 12.4 5.4 16.8C39.2 21.4 41 25.8 41 31.4 41 44 33.6 52 22 52Z" fill="${lit ? '#FF8A3D' : '#D9DBDF'}"/><path d="M22 52c-5.6 0-9.4-3.9-9.4-9 0-4.6 3-7.2 5-9.6.7 2.4 1.9 3.6 3.2 4.1.1-4.5 2.9-8.6 6.5-10.6-.6 3.6.9 6 2.6 8.2 1.4 1.8 2.3 3.8 2.3 6.4C32.2 48 27.9 52 22 52Z" fill="${lit ? '#FFD84D' : '#EDEEF0'}"/></svg>`;

@@ -24,6 +24,30 @@
   }
   const catChips = (sel) => Object.values(D.cats).map((c) => `<button type="button" class="chip ${sel === c.id ? 'on' : ''}" data-cat="${c.id}"><i class="cdot" style="background:${c.color}"></i>${c.name} <span class="muted small">· ${c.ru}</span></button>`).join('');
 
+  // Подсказка прямо под полем вместо молча неактивной кнопки
+  function flag(el, part, msg) {
+    const box = el.querySelector(`[data-err="${part}"]`);
+    if (!box) return;
+    box.textContent = msg || '';
+    box.hidden = !msg;
+    const field = box.closest('.field');
+    if (field) field.classList.toggle('invalid', !!msg);
+  }
+  function validate(el, rules) {
+    let first = null;
+    rules.forEach(([bad, part, msg]) => {
+      flag(el, part, bad ? msg : '');
+      if (bad && !first) first = el.querySelector(`[data-err="${part}"]`);
+    });
+    if (!first) return true;
+    const field = first.closest('.field');
+    field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const input = field.querySelector('input, textarea');
+    if (input) setTimeout(() => input.focus({ preventScroll: true }), 250);
+    field.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 260 });
+    return false;
+  }
+
   // ---------- Поблагодарить ----------
   A.thank = (ds) => {
     const st = { to: (ds && ds.to) || null, what: '', help: '', cat: (ds && ds.cat) || 'result', vis: 'public', nominate: false, q: '' };
@@ -31,25 +55,27 @@
       <div class="modal-title">Поблагодарить</div>
       <div class="modal-sub">Три поля: кому → за какое действие → чем помогло. Для вас это бесплатно</div>
       <div class="modal-body col" style="gap:18px">
-        <div class="field"><span class="field-label">Кому</span><div data-part="to"></div></div>
-        <label class="field"><span class="field-label">За какое действие</span><textarea class="input" data-in="what" rows="2" placeholder="Например: нашла ошибку в витрине и подготовила инструкцию">${esc(st.what)}</textarea></label>
+        <div class="field"><span class="field-label">Кому</span><div data-part="to"></div><span class="field-error" data-err="to" hidden></span></div>
+        <label class="field"><span class="field-label">За какое действие</span><textarea class="input" data-in="what" rows="2" placeholder="Например: нашла ошибку в витрине и подготовила инструкцию">${esc(st.what)}</textarea><span class="field-error" data-err="what" hidden></span></label>
         <label class="field"><span class="field-label">Чем помогло</span><textarea class="input" data-in="help" rows="2" placeholder="Например: три команды теперь считают отток одинаково">${esc(st.help)}</textarea></label>
         <div class="field"><span class="field-label">Ценность банка</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
         <div class="field"><span class="field-label">Кто увидит</span><div class="seg" data-part="vis">${[['public', 'Все коллеги'], ['team', 'Команда'], ['private', 'Только получатель']].map(([v, n]) => `<button type="button" class="${st.vis === v ? 'on' : ''}" data-vis="${v}">${n}</button>`).join('')}</div></div>
         <label class="check"><input type="checkbox" data-in="nominate"><span>Номинировать этот вклад на «Выбор коллег»<br><span class="small muted">Номинация не обещает выплату: награду назначает руководитель из лимита</span></span></label>
       </div>
-      <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send disabled>${OM.icon('send', 18)} Отправить</button><span class="small muted" style="align-self:center">Обычно занимает меньше минуты</span></div>`;
+      <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send>${OM.icon('send', 18)} Отправить</button><span class="small muted" style="align-self:center">Обычно занимает меньше минуты</span></div>`;
     const toPart = () => (st.to
       ? chosenHtml(OM.person(st.to), 'data-change')
       : `<div class="search"><input class="input" data-in="q" placeholder="Имя, команда или компетенция" value="${esc(st.q)}" autofocus>${OM.icon('search', 18)}</div><div class="picker mt-8" data-part="list">${pickerHtml(st.q)}</div>`);
-    const valid = () => st.to && st.what.trim().length > 3;
     OM.modal.open({
       size: 'wide',
       label: 'Поблагодарить',
       html: form,
       onMount(el, entry, render) {
         const paintTo = () => { el.querySelector('[data-part="to"]').innerHTML = toPart(); const q = el.querySelector('[data-in="q"]'); if (q) q.focus(); };
-        const check = () => { const b = el.querySelector('[data-send]'); if (b) b.disabled = !valid(); };
+        const valid = () => validate(el, [
+          [!st.to, 'to', 'Выберите, кого благодарите'],
+          [st.what.trim().length < 4, 'what', 'Опишите действие — хватит пары слов'],
+        ]);
         paintTo();
         el.addEventListener('input', (e) => {
           const k = e.target.dataset.in;
@@ -57,17 +83,17 @@
           if (k === 'q') { st.q = e.target.value; el.querySelector('[data-part="list"]').innerHTML = pickerHtml(st.q); return; }
           if (k === 'nominate') { st.nominate = e.target.checked; return; }
           st[k] = e.target.value;
-          check();
+          flag(el, k, '');
         });
         el.addEventListener('click', (e) => {
           const pk = e.target.closest('[data-pick]');
-          if (pk) { st.to = pk.dataset.pick; paintTo(); check(); return; }
-          if (e.target.closest('[data-change]')) { st.to = null; paintTo(); check(); return; }
+          if (pk) { st.to = pk.dataset.pick; paintTo(); flag(el, 'to', ''); return; }
+          if (e.target.closest('[data-change]')) { st.to = null; paintTo(); return; }
           const c = e.target.closest('[data-cat]');
           if (c) { st.cat = c.dataset.cat; el.querySelector('[data-part="cat"]').innerHTML = catChips(st.cat); return; }
           const v = e.target.closest('[data-vis]');
           if (v) { st.vis = v.dataset.vis; el.querySelectorAll('[data-vis]').forEach((b) => b.classList.toggle('on', b === v)); return; }
-          if (e.target.closest('[data-again]')) { Object.assign(st, { to: null, what: '', help: '', nominate: false, q: '' }); render(form()); paintTo(); check(); return; }
+          if (e.target.closest('[data-again]')) { Object.assign(st, { to: null, what: '', help: '', nominate: false, q: '' }); render(form()); paintTo(); return; }
           if (e.target.closest('[data-send]') && valid()) {
             OM.store.thank({ to: st.to, what: st.what.trim(), help: st.help.trim(), cat: st.cat, vis: st.vis });
             if (st.nominate) OM.store.nominate({ who: st.to, cat: st.cat, title: st.what.trim(), what: st.what.trim(), help: st.help.trim() });
@@ -81,7 +107,6 @@
             OM.fx.confetti({ n: 90 });
           }
         });
-        check();
       },
     });
   };
@@ -101,32 +126,34 @@
         <div class="modal-sub">Номинация относится к конкретному достижению, а не к человеку вообще</div>
         <div class="modal-body col" style="gap:18px">
           <div class="field"><span class="field-label">Категория «Выбора коллег»</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
-          <div class="field"><span class="field-label">Чей вклад</span><div data-part="who"></div></div>
-          <label class="field"><span class="field-label">Название вклада</span><input class="input" data-in="title" placeholder="Например: единая инструкция для разных команд"></label>
+          <div class="field"><span class="field-label">Чей вклад</span><div data-part="who"></div><span class="field-error" data-err="who" hidden></span></div>
+          <label class="field"><span class="field-label">Название вклада</span><input class="input" data-in="title" placeholder="Например: единая инструкция для разных команд"><span class="field-error" data-err="title" hidden></span></label>
           <label class="field"><span class="field-label">Что сделано и чем помогло</span><textarea class="input" data-in="what" rows="3" placeholder="Действие, польза для коллег или клиентов, участники"></textarea></label>
           <div class="try-note" style="background:var(--surface)">${OM.icon('calendar', 18)}<span>${note}</span></div>
         </div>
-        <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send disabled>Отправить номинацию</button></div>`,
+        <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send>Отправить номинацию</button></div>`,
       onMount(el, entry, render) {
         const paint = () => {
           el.querySelector('[data-part="who"]').innerHTML = st.who
             ? chosenHtml(OM.person(st.who), 'data-change')
             : `<div class="search"><input class="input" data-in="q" placeholder="Имя, команда или компетенция">${OM.icon('search', 18)}</div><div class="picker mt-8" data-part="list">${pickerHtml(st.q)}</div>`;
         };
-        const check = () => { el.querySelector('[data-send]').disabled = !(st.who && st.title.trim().length > 3); };
         paint();
         el.addEventListener('input', (e) => {
           const k = e.target.dataset.in;
           if (k === 'q') { st.q = e.target.value; el.querySelector('[data-part="list"]').innerHTML = pickerHtml(st.q); return; }
-          if (k) { st[k] = e.target.value; check(); }
+          if (k) { st[k] = e.target.value; flag(el, k, ''); }
         });
         el.addEventListener('click', (e) => {
           const pk = e.target.closest('[data-pick]');
-          if (pk) { st.who = pk.dataset.pick; paint(); check(); return; }
-          if (e.target.closest('[data-change]')) { st.who = null; paint(); check(); return; }
+          if (pk) { st.who = pk.dataset.pick; paint(); flag(el, 'who', ''); return; }
+          if (e.target.closest('[data-change]')) { st.who = null; paint(); return; }
           const c = e.target.closest('[data-cat]');
           if (c) { st.cat = c.dataset.cat; el.querySelector('[data-part="cat"]').innerHTML = catChips(st.cat); return; }
-          if (e.target.closest('[data-send]') && st.who) {
+          if (e.target.closest('[data-send]') && validate(el, [
+            [!st.who, 'who', 'Выберите коллегу, чей вклад номинируете'],
+            [st.title.trim().length < 4, 'title', 'Назовите вклад — например, «Единая инструкция для регионов»'],
+          ])) {
             OM.store.nominate({ who: st.who, cat: st.cat, title: st.title.trim(), what: st.what.trim() });
             render(`<div style="text-align:center;padding:8px 0">
               <div class="stamp-big">${OM.icon('vote', 40, 2)}</div>
@@ -261,7 +288,7 @@
         <div class="small muted mt-4">${esc(p.role)} · ${days == null ? (p.g === 'f' ? 'ещё не получала признания' : 'ещё не получал признания') : days === 0 ? 'признание сегодня' : 'последнее признание ' + days + ' ' + OM.plural(days, ['день', 'дня', 'дней']) + ' назад'}</div></div></div>
         <div class="modal-body col" style="gap:18px">
           <div class="field"><span class="field-label">Ступень награды</span><div class="tier-pick" data-part="tiers">${tiers()}</div></div>
-          <label class="field"><span class="field-label">Основание: что сделано → чем помогло</span><textarea class="input" data-in="text" rows="3" placeholder="Конкретное действие и эффект для коллег или клиентов">${esc(st.text)}</textarea></label>
+          <label class="field"><span class="field-label">Основание: что сделано → чем помогло</span><textarea class="input" data-in="text" rows="3" placeholder="Конкретное действие и эффект для коллег или клиентов">${esc(st.text)}</textarea><span class="field-error" data-err="text" hidden></span></label>
           <div class="field"><span class="field-label">Ценность</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
           <label class="check"><input type="checkbox" data-in="talk" checked><span>Обсужу результат лично</span></label>
           <div data-part="preview">${preview()}</div>
@@ -269,7 +296,7 @@
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-give>Назначить награду</button><span class="small muted" style="align-self:center">Выше 5 000 — второе согласование из центрального фонда</span></div>`,
       onMount(el, entry) {
         const repaint = () => { el.querySelector('[data-part="preview"]').innerHTML = preview(); };
-        el.addEventListener('input', (e) => { if (e.target.dataset.in === 'text') st.text = e.target.value; if (e.target.dataset.in === 'talk') st.talk = e.target.checked; });
+        el.addEventListener('input', (e) => { if (e.target.dataset.in === 'text') { st.text = e.target.value; flag(el, 'text', ''); } if (e.target.dataset.in === 'talk') st.talk = e.target.checked; });
         el.addEventListener('click', (e) => {
           const t = e.target.closest('[data-tier]');
           if (t) { st.tier = t.dataset.tier; el.querySelector('[data-part="tiers"]').innerHTML = tiers(); repaint(); return; }
@@ -277,12 +304,7 @@
           if (c) { st.cat = c.dataset.cat; el.querySelector('[data-part="cat"]').innerHTML = catChips(st.cat); return; }
           const g = e.target.closest('[data-give]');
           if (!g) return;
-          if (st.text.trim().length < 6) {
-            const ta = el.querySelector('[data-in="text"]');
-            ta.focus();
-            ta.style.borderColor = 'var(--red)';
-            return;
-          }
+          if (!validate(el, [[st.text.trim().length < 6, 'text', 'Напишите основание: что сделано и чем помогло — так награда проходит проверку']])) return;
           const res = OM.store.award({ who, tier: st.tier, cat: st.cat, text: st.text.trim(), review: rv ? rv.id : null });
           if (!res.ok) { OM.toast('Не хватает фонда на эту ступень', { icon: 'info' }); return; }
           OM.modal.close(entry);
@@ -465,7 +487,7 @@
       label: 'Как это работает',
       html: `<div class="modal-title">Как устроена ОТП Мания</div>
         <div class="modal-sub">Вклад замечен. Награда предсказуема.</div>
-        <div class="loop mt-20">${['Заметить вклад', 'Поблагодарить', 'Подтвердить результат', 'Получить награду', 'Выбрать образ или вещь'].map((s, i) => `${i ? OM.icon('arrow', 16) : ''}<span>${s}</span>`).join('')}</div>
+        <div class="mt-20">${OM.stepsHtml(OM.LOOP)}</div>
         <div class="grid g-2 mt-20" style="gap:12px">
           <div class="card card-tight"><div class="eyebrow">Признание</div><div class="h4 mt-8">Доступно каждому, бесплатно</div><p class="small muted mt-8">«Спасибо» за конкретное действие. Новых Коинов не создаёт — поэтому нет формального обмена благодарностями.</p></div>
           <div class="card card-tight card-dark"><div class="eyebrow" style="color:rgba(255,255,255,.6)">Вознаграждение</div><div class="h4 mt-8">За подтверждённый вклад</div><p class="small muted mt-8">Руководитель назначает 1 000 / 2 500 / 5 000 РуКоинов из фонда по численности команды.</p></div>
@@ -489,7 +511,7 @@
     const views = [
       () => `<div class="eyebrow">Ресепшен · 1 из 3</div><div class="modal-title mt-8">Добро пожаловать в ОТП Манию</div>
         <p class="lead mt-12">Здесь видно, кто и чем помог. Благодарить можно бесплатно, а награды выдаются за подтверждённый вклад.</p>
-        <div class="loop mt-20">${['Заметить вклад', 'Поблагодарить', 'Подтвердить', 'Наградить', 'Выбрать образ или вещь'].map((s, i) => `${i ? OM.icon('arrow', 14) : ''}<span>${s}</span>`).join('')}</div>
+        <div class="mt-20">${OM.stepsHtml(OM.LOOP)}</div>
         <label class="field mt-24"><span class="field-label">Как к вам обращаться</span><input class="input" data-in="name" value="${esc(st.name)}"></label>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next>Создать аватар</button><button class="btn btn-ghost btn-lg" data-skip>Пропустить</button></div>`,
       () => `<div class="eyebrow">Ресепшен · 2 из 3</div><div class="modal-title mt-8">Ваш аватар</div>
@@ -509,7 +531,7 @@
         <p class="muted mt-8">Поможем найти коллег и экспертов. Публичность признания решаете вы.</p>
         <div class="field mt-20"><span class="field-label">Интересы</span><div class="chips chip-w">${INTERESTS.map((i) => `<button class="chip ${st.interests.includes(i) ? 'on' : ''}" data-int="${esc(i)}">${i}</button>`).join('')}</div></div>
         <div class="field mt-20"><span class="field-label">Кто видит благодарности мне</span><div class="seg">${[['public', 'Все коллеги'], ['team', 'Моя команда'], ['private', 'Только я']].map(([v, n]) => `<button class="${st.publicity === v ? 'on' : ''}" data-pub="${v}">${n}</button>`).join('')}</div></div>
-        <div class="modal-foot"><button class="btn btn-primary btn-lg btn-caps" data-done>Войти в офис</button><button class="btn btn-ghost btn-lg" data-prev>Назад</button></div>`,
+        <div class="modal-foot"><button class="btn btn-primary btn-lg btn-caps" data-done>${OM.icon('office', 18)} Войти в офис</button><button class="btn btn-secondary btn-lg" data-stay>Сначала главная</button><button class="btn btn-ghost btn-lg" data-prev>Назад</button></div>`,
     ];
     OM.modal.open({
       size: 'wide',
@@ -528,7 +550,8 @@
           if (t.closest('[data-next]')) { st.step++; show(); return; }
           if (t.closest('[data-prev]')) { st.step--; show(); return; }
           if (t.closest('[data-skip]')) { finish(); return; }
-          if (t.closest('[data-done]')) { finish(); OM.fx.confetti({ n: 120 }); return; }
+          if (t.closest('[data-done]')) { finish(); OM.fx.confetti({ n: 120 }); location.hash = '#/office'; return; }
+          if (t.closest('[data-stay]')) { finish(); return; }
           const k = t.closest('[data-k]');
           if (k) {
             if (k.dataset.k === 'body') st.av = OM.avatar.applyBody(st.av, k.dataset.v);
@@ -552,7 +575,7 @@
     const story = D.stories[z];
     let body = '';
     if (z === 'reception') {
-      body = `<div class="loop">${['Заметить вклад', 'Поблагодарить', 'Подтвердить', 'Наградить', 'Выбрать образ или вещь'].map((s, i) => `${i ? OM.icon('arrow', 14) : ''}<span>${s}</span>`).join('')}</div>
+      body = `${OM.stepsHtml(OM.LOOP)}
         <div class="row-wrap mt-16"><button class="btn btn-secondary" data-act="onboarding" data-close>Пройти знакомство заново</button><button class="btn btn-secondary" data-act="howItWorks" data-close>Правила за минуту</button></div>`;
     } else if (z === 'team') {
       const items = OM.state.thanks.slice(0, 3).map((t) => ({ from: 'me', to: t.to, cat: t.cat, what: t.what, help: t.help, t: t.t }))

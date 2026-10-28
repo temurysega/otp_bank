@@ -71,9 +71,8 @@
 
         <div class="card card-lime" style="padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
           <span class="way-n" style="background:#222;color:var(--lime);width:42px;height:42px">${OM.icon('spark', 20)}</span>
-          <div class="grow"><b style="font-weight:500">Проект «Витрина оттока v2» закрыт вчера в трекере</b><div class="small">Отметьте участников, пока вклад свежий: Алия, Егор, Дарья</div></div>
-          <span class="ava-stack">${['aliya', 'egor', 'daria'].map((id) => OM.ava(OM.person(id), 34)).join('')}</span>
-          <button class="btn btn-dark btn-sm" data-act="award" data-who="aliya">Наградить</button>
+          <div class="grow" style="min-width:220px"><b style="font-weight:500">Проект «Витрина оттока v2» закрыт вчера в трекере</b><div class="small">Отметьте участников, пока вклад свежий — нажмите на человека</div></div>
+          <div class="row-wrap">${['aliya', 'egor', 'daria'].map((id) => { const p = OM.person(id); return `<button class="btn btn-dark btn-sm" data-act="award" data-who="${id}" style="padding-left:6px">${OM.ava(p, 26, { title: false, frame: false })} ${esc(OM.firstName(p))}</button>`; }).join('')}</div>
         </div>
 
         <div class="grid g-4 mt-20">

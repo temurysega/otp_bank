@@ -9,8 +9,10 @@
   const MAIN_HOT = { reception: 'desk', wardrobe: 'mirror', team: 'board', gallery: 'frames', academy: 'shelf', lab: 'ideas' };
   let office = null;
   let zone = null;
+  let walkTo = null;
 
   function hudZone() {
+    if (walkTo) return `<span class="hud-pill walk-status" data-hud="zone"><span class="z-ic">${OM.icon('arrow', 16)}</span><span>Идём: ${esc(walkTo)}</span></span>`;
     const r = D.rooms.find((x) => x.id === zone);
     return `<span class="hud-pill" data-hud="zone"><span class="z-ic">${OM.icon(r ? ICON[r.id] : 'office', 16)}</span><span>${r ? esc(r.name) : 'Лифт'}</span>
       <span class="route-dots" title="Маршрут: ${S().visited.length} из 6">${D.rooms.map((x) => `<i class="${S().visited.includes(x.id) ? 'on' : ''}"></i>`).join('')}</span></span>`;
@@ -55,7 +57,14 @@
     render() {
       return `<div class="container">
         <div class="page-head"><div><h1 class="h1">ОТП Офис</h1><p class="lead">Лёгкая 2D-карта банка: подходите к коллегам и зонам. Прогулка открывает истории и оформление — не Коины.</p></div>
-          <div class="row-wrap"><a class="btn btn-secondary" href="#/home">${OM.icon('home', 18)} Быстрый режим</a><button class="btn btn-secondary" data-act="howItWorks">${OM.icon('question', 18)} Правила</button></div></div>
+          <div class="row-wrap"><a class="btn btn-secondary" href="#/home" title="Те же действия списком, без карты">${OM.icon('home', 18)} Быстрый режим</a><button class="btn btn-secondary" data-act="howItWorks">${OM.icon('question', 18)} Правила</button></div></div>
+        ${(S().hints || {}).office ? '' : `<div class="hint-card" data-hint-card style="margin-bottom:16px">
+          <span class="hint-ic">${OM.icon('spark', 18)}</span>
+          <div class="grow"><b style="font-weight:500">Как ходить по офису</b>
+            <ul><li>Кликните по комнате, предмету или коллеге — аватар дойдёт сам и откроет нужное</li>
+            <li>Подарок в комнате — ваша награда: подойдите и заберите</li>
+            <li>Первый визит в зону ставит отметку маршрута и открывает вещи для аватара</li></ul></div>
+          <button class="btn btn-sm btn-secondary" data-hint-close style="background:#fff">Понятно</button></div>`}
         <div class="card office-card">
           <div class="office-stage" data-stage></div>
           <div class="office-hud"><span data-hud-wrap>${hudZone()}</span><span class="hud-pill hud-keys"><span class="kbd">←</span><span class="kbd">→</span> идти · <span class="kbd">↑</span><span class="kbd">↓</span> лифт · <span class="kbd">E</span> действие · или кликайте</span></div>
@@ -83,6 +92,11 @@
           prompt.querySelector('[data-near]').onclick = () => act(n);
         },
         onArrive: act,
+        onTarget(label) {
+          walkTo = label;
+          const w = el.querySelector('[data-hud-wrap]');
+          if (w) w.innerHTML = hudZone();
+        },
       });
       zone = office.zone;
       if (zone && !S().visited.includes(zone)) setTimeout(() => firstVisit(zone), 400);
@@ -90,13 +104,20 @@
       if (w) w.innerHTML = hudZone();
       el.querySelector('[data-zones]').innerHTML = zoneCards();
       el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-hint-close]')) {
+          OM.state.hints = Object.assign({}, OM.state.hints, { office: true });
+          OM.save();
+          const card = el.querySelector('[data-hint-card]');
+          if (card) card.remove();
+          return;
+        }
         const z = e.target.closest('[data-zone]');
         if (!z || !office) return;
         const h = OM.Office.HOTS.find((x) => x.id === MAIN_HOT[z.dataset.zone]);
         office.goTo({ floor: OM.Office.zoneFloor(h.zone), x: h.x, kind: 'hot', id: h.id, act: h.act, label: h.label });
         el.querySelector('.office-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
-      return () => { if (office) office.destroy(); office = null; };
+      return () => { if (office) office.destroy(); office = null; walkTo = null; };
     },
     update(el) {
       if (office) office.refresh();

@@ -51,6 +51,8 @@
       this.ro = new ResizeObserver(() => this.resize());
       this.ro.observe(wrap);
       wrap.addEventListener('pointerdown', this.onPointer);
+      // Курсор над игрой — пробел сразу запускает забег, без лишнего клика
+      wrap.addEventListener('mouseenter', () => { try { wrap.focus({ preventScroll: true }); } catch (e) { /* ничего */ } });
       window.addEventListener('pointerup', this.onPointerUp);
       window.addEventListener('keydown', this.onKey);
       window.addEventListener('keyup', this.onKeyUp);

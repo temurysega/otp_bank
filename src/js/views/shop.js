@@ -8,7 +8,7 @@
   const S = () => OM.state;
   let tab = 'kits';
 
-  const TABS = [['kits', 'Комплекты'], ['digital', 'Цифровая коллекция'], ['certs', 'Сертификаты'], ['priv', 'Привилегии'], ['exp', 'Опыт']];
+  const TABS = [['kits', 'Мерч + образ'], ['digital', 'Вещи для аватара'], ['certs', 'Сертификаты'], ['priv', 'Привилегии'], ['exp', 'Встречи и опыт']];
 
   const ring = (x, y, c) => `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="3.6"/><circle cx="${x}" cy="${y}" r="1.8" fill="${c}"/>`;
   const word = (x, y, c, s) => `<text x="${x}" y="${y}" font-family="Onest, Arial, sans-serif" font-weight="700" font-size="${s || 18}" fill="${c}">отп</text>`;

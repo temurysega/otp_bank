@@ -42,6 +42,24 @@
   }
 
   const sec = {
+    // Руководителю сразу видно, что ждёт его решения, и куда идти
+    mgr() {
+      const s = S();
+      const pend = s.mgr.reviews.length;
+      const quiet = D.team.filter((p) => { const r = OM.store.teamRec(p); return r == null || r > 30; }).length;
+      const tier = OM.store.tier();
+      return `<div class="mgr-banner mt-20" data-sec="mgr">
+        <span class="way-n" style="width:44px;height:44px;flex:none">${OM.icon('chart', 20)}</span>
+        <div class="grow" style="min-width:200px"><b style="font-weight:500;font-size:17px">Вы руководитель команды</b><div class="small muted">Отмечайте вклад вовремя — бонус растёт до 3% от выданных РуКоинов</div></div>
+        <div class="mgr-stats">
+          <div><b>${pend}</b><span class="small muted">${OM.plural(pend, ['номинация ждёт', 'номинации ждут', 'номинаций ждут'])}</span></div>
+          <div><b>${quiet}</b><span class="small muted">без признания 30+ дней</span></div>
+          <div><b>${tier.level}%</b><span class="small muted">ваш бонус сейчас</span></div>
+        </div>
+        <a class="btn btn-primary" href="#/team">Кабинет команды ${OM.icon('arrow', 16)}</a>
+      </div>`;
+    },
+
     hero() {
       const me = OM.person('me');
       const s = S();
@@ -137,7 +155,7 @@
       const text = ph[phraseI % ph.length];
       return `<div class="card pet-card" data-sec="pet">
         <div class="card-head" style="margin-bottom:6px"><div><div class="card-title">${esc(s.petName)}</div><div class="card-sub">${PET_NAMES[av.pet] || 'питомец'} · напоминает о главном</div></div><a class="link-arrow" href="#/wardrobe" data-wtab="pet">Сменить ${OM.icon('arrow', 16)}</a></div>
-        <div class="pet-stage" data-petclick role="button" tabindex="0" aria-label="Погладить питомца"><div class="pet-bubble">${esc(text)}</div><div class="pet-anim">${OM.avatar.pet(av.pet, av.petColor)}</div></div>
+        <div class="pet-stage" data-petclick role="button" tabindex="0" aria-label="Погладить питомца"><div class="pet-bubble">${esc(text)}</div><div class="pet-anim">${OM.avatar.pet(av.pet, av.petColor)}</div><span class="pet-hint">${OM.icon('paw', 13)} нажмите, чтобы погладить</span></div>
         <div class="bar-label mt-12"><span>Настроение</span><span class="tnum">${s.petMood}%</span></div><div class="bar"><i style="width:${s.petMood}%"></i></div>
         <div class="small muted mt-8">Растёт, когда вы закрываете задачи, благодарите коллег и гуляете по офису</div>
       </div>`;
@@ -149,7 +167,7 @@
       const have = extras.filter((i) => OM.store.itemState(i).owned).length;
       const month = s.thanks.filter((t) => new Date(t.t).getMonth() === new Date().getMonth()).length;
       const votes = Object.values(s.votes).filter(Boolean).length;
-      const row = (label, v, max, href) => `<a class="path-item" href="${href}" style="display:block"><div class="bar-label"><span>${label}</span><span class="muted tnum">${v} / ${max}</span></div><div class="bar"><i style="width:${Math.min(100, (v / max) * 100)}%"></i></div></a>`;
+      const row = (label, v, max, href) => `<a class="path-item" href="${href}" style="display:block"><div class="bar-label"><span>${label} ${OM.icon('arrow', 13)}</span><span class="muted tnum">${v} / ${max}</span></div><div class="bar"><i style="width:${Math.min(100, (v / max) * 100)}%"></i></div></a>`;
       return `<div class="card" data-sec="path">
         <div class="card-head"><div><div class="card-title">Мой путь</div><div class="card-sub">Прогресс без рейтингов популярности</div></div></div>
         ${row('Маршрут ОТП Офиса', s.visited.length, 6, '#/office')}
@@ -194,12 +212,13 @@
         <div class="hello">
           <div><h1 class="h1">${greeting()}, ${esc(s.name.split(' ')[0])}</h1><p class="lead mt-8">Вклад замечен. Награда предсказуема.</p></div>
           <div class="quick">
-            <button class="btn btn-primary" data-act="thank">${OM.icon('heart', 18)} Поблагодарить</button>
-            <button class="btn btn-secondary" data-act="nominate">${OM.icon('vote', 18)} Номинировать вклад</button>
+            <button class="btn btn-primary" data-act="thank" title="Бесплатно: коллега сразу увидит, за что вы благодарны">${OM.icon('heart', 18)} Поблагодарить</button>
+            <button class="btn btn-secondary" data-act="nominate" title="Предложить вклад коллеги на «Выбор коллег» и награду руководителя">${OM.icon('vote', 18)} Номинировать вклад</button>
             <a class="btn btn-secondary" href="#/office">${OM.icon('office', 18)} В офис</a>
           </div>
         </div>
         <div class="hero-grid">${sec.hero()}${sec.balance()}</div>
+        ${OM.account.canManage ? sec.mgr() : ''}
         <div class="grid g-main mt-20">
           <div class="card runner-card">${sec.gamehead()}<div class="runner-wrap" tabindex="0" aria-label="Игра «Забег»: пробел — прыжок"><canvas></canvas><div class="runner-overlay"></div></div>${sec.gamefoot()}</div>
           ${sec.streak()}
@@ -245,7 +264,7 @@
       return () => runner.destroy();
     },
     update(el) {
-      ['hero', 'balance', 'gamehead', 'gamefoot', 'streak', 'pet', 'path', 'office', 'feed'].forEach((k) => {
+      ['hero', 'balance', 'mgr', 'gamehead', 'gamefoot', 'streak', 'pet', 'path', 'office', 'feed'].forEach((k) => {
         const node = el.querySelector(`[data-sec="${k}"]`);
         if (node) node.outerHTML = sec[k]();
       });
