@@ -113,8 +113,8 @@
 
     heat(rows, cols, opt) {
       opt = opt || {};
-      const tpl = `minmax(150px, 1.4fr) repeat(${cols.length}, minmax(14px, 1fr))`;
-      let h = `<div class="heat" style="grid-template-columns:${tpl}"><div></div>` + cols.map((c) => `<div class="heat-head">${c}</div>`).join('');
+      const tpl = `minmax(96px, 1.4fr) repeat(${cols.length}, minmax(10px, 1fr))`;
+      let h = `<div class="heat" style="grid-template-columns:${tpl}"><div></div>` + cols.map((c, i) => `<div class="heat-head${i === cols.length - 1 ? ' end' : ''}">${c}</div>`).join('');
       rows.forEach((r) => {
         h += `<div class="heat-name">${r.head}</div>`;
         r.values.forEach((v, i) => {

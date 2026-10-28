@@ -50,11 +50,11 @@
       const tier = OM.store.tier();
       return `<div class="mgr-banner mt-20" data-sec="mgr">
         <span class="way-n" style="width:44px;height:44px;flex:none">${OM.icon('chart', 20)}</span>
-        <div class="grow" style="min-width:200px"><b style="font-weight:500;font-size:17px">Вы руководитель команды</b><div class="small muted">Отмечайте вклад вовремя — бонус растёт до 3% от выданных РуКоинов</div></div>
+        <b class="grow" style="font-weight:500;font-size:17px;min-width:160px">Ваша команда</b>
         <div class="mgr-stats">
-          <div><b>${pend}</b><span class="small muted">${OM.plural(pend, ['номинация ждёт', 'номинации ждут', 'номинаций ждут'])}</span></div>
-          <div><b>${quiet}</b><span class="small muted">без признания 30+ дней</span></div>
-          <div><b>${tier.level}%</b><span class="small muted">ваш бонус сейчас</span></div>
+          <div><b>${pend}</b><span class="small muted">${OM.plural(pend, ['номинация', 'номинации', 'номинаций'])}</span></div>
+          <div><b>${quiet}</b><span class="small muted">без признания</span></div>
+          <div><b>${tier.level}%</b><span class="small muted">ваш бонус</span></div>
         </div>
         <a class="btn btn-primary" href="#/team">Кабинет команды ${OM.icon('arrow', 16)}</a>
       </div>`;
@@ -74,14 +74,13 @@
         </a>
         <div class="hero-info">
           <div>
-            <div class="eyebrow">Мой профиль</div>
-            <div class="h3 mt-8">${esc(me.name)}</div>
+            <div class="h3">${esc(me.name)}</div>
             <div class="muted small mt-4">${esc(me.role)} · ${esc(me.team)}</div>
           </div>
           <div class="stat-row">
-            <div class="stat"><div class="stat-v">${OM.icon('flame', 22)}${s.streak.current}</div><div class="stat-l">${OM.plural(s.streak.current, ['день', 'дня', 'дней'])} стрик задач</div></div>
-            <div class="stat"><div class="stat-v">${ach}</div><div class="stat-l">подтверждённых ${OM.plural(ach, ['достижение', 'достижения', 'достижений'])}</div></div>
-            <div class="stat"><div class="stat-v">${OM.fmt(s.game.best)}</div><div class="stat-l">рекорд забега</div></div>
+            <div class="stat"><div class="stat-v">${OM.icon('flame', 22)}${s.streak.current}</div><div class="stat-l">стрик</div></div>
+            <div class="stat"><div class="stat-v">${ach}</div><div class="stat-l">${OM.plural(ach, ['достижение', 'достижения', 'достижений'])}</div></div>
+            <div class="stat"><div class="stat-v">${OM.fmt(s.game.best)}</div><div class="stat-l">рекорд</div></div>
           </div>
           <div class="row-wrap">
             <a class="btn btn-primary" href="#/wardrobe">${OM.icon('hanger', 18)} Изменить образ</a>
@@ -95,22 +94,22 @@
       const s = S();
       const pend = s.pending;
       return `<div class="card balance-card" data-sec="balance">
-        <div class="card-head" style="margin:0"><div><div class="card-title">Мои бонусы</div><div class="card-sub">Личные остатки не сгорают</div></div><a class="link-arrow" href="#/bonuses">Подробнее ${OM.icon('arrow', 16)}</a></div>
+        <div class="card-head" style="margin:0"><div class="card-title">Мои бонусы</div><a class="link-arrow" href="#/bonuses">Подробнее ${OM.icon('arrow', 16)}</a></div>
         <div class="bal-split">
-          <a class="stat clickable" href="#/shop"><div class="stat-v tnum">${OM.coin('coin', 26)}${OM.fmt(s.balance.coin)}</div><div class="stat-l">Коины · магазин и мерч</div></a>
+          <a class="stat clickable" href="#/shop"><div class="stat-v tnum">${OM.coin('coin', 26)}${OM.fmt(s.balance.coin)}</div><div class="stat-l">Коины · магазин</div></a>
           <a class="stat clickable" href="#/bonuses"><div class="stat-v tnum">${OM.coin('ru', 26)}${OM.fmt(s.balance.ru)}</div><div class="stat-l">РуКоины · привилегии</div></a>
         </div>
         ${pend.length ? pend.map((p) => {
           const from = p.from ? OM.person(p.from) : null;
           return `<div class="reward-call"><div class="reward-gift">${OM.icon('gift', 24)}</div><div class="grow"><b>+${OM.fmt(p.amount)} ${OM.curName(p.cur, p.amount)}</b><span>${p.kind === 'award' ? esc(p.tier) + ' · ' + esc(from.name) : esc(p.text)}</span></div><button class="btn btn-primary btn-sm" data-act="claim" data-id="${p.id}">Забрать</button></div>`;
-        }).join('') : `<div class="try-note">${OM.icon('check', 18)}<span>Все награды получены. <a class="link" href="#/bonuses">Как получить ещё</a></span></div>`}
+        }).join('') : `<div class="try-note">${OM.icon('check', 18)}<span>Все награды получены</span></div>`}
       </div>`;
     },
 
     gamehead() {
       return `<div class="runner-head" data-sec="gamehead">
-        <div><div class="card-title">Забег с аватаром</div><div class="card-sub">Ваш образ и питомец бегут по офису — рекорд виден коллегам в профиле</div></div>
-        <div class="row-wrap"><span class="badge">${OM.icon('star', 13)} Рекорд ${OM.fmt(S().game.best)}</span><span class="badge badge-gray">Без Коинов — только оформление</span></div>
+        <div class="card-title">Забег</div>
+        <span class="badge">${OM.icon('star', 13)} Рекорд ${OM.fmt(S().game.best)}</span>
       </div>`;
     },
 
@@ -136,12 +135,12 @@
       days += `<i class="today ${s.streak.today ? 'on' : ''}" title="Сегодня"></i>`;
       const fox = OM.item('pet', 'fox');
       return `<div class="card" data-sec="streak">
-        <div class="card-head"><div><div class="card-title">Стрик задач</div><div class="card-sub">Рабочие дни подряд с закрытой задачей в трекере</div></div></div>
+        <div class="card-head"><div class="card-title">Стрик задач</div></div>
         <div class="streak-num">${OM.flameSvg(s.streak.today)}<span class="v">${s.streak.current}</span><span class="muted">${OM.plural(s.streak.current, ['день', 'дня', 'дней'])}</span></div>
         <div class="days">${days}</div>
-        <div class="small muted mt-8">${s.streak.today ? 'Сегодня засчитано — так держать' : 'Закройте задачу сегодня, чтобы продолжить стрик'}</div>
+        <div class="small muted mt-8">${s.streak.today ? 'Сегодня засчитано' : 'Отметьте задачу — стрик продолжится'}</div>
         <div class="col mt-16" style="gap:6px">${OM.account.tasks.map((t) => `<button class="task ${s.tasksDone.includes(t.id) ? 'done' : ''}" data-task="${t.id}"><span class="tick">${s.tasksDone.includes(t.id) ? OM.icon('check', 14, 2.6) : ''}</span><span class="grow"><span class="t">${esc(t.text)}</span><span class="small muted" style="display:block">${esc(t.tag)}</span></span></button>`).join('')}</div>
-        <div class="small muted mt-12">Выходные и отпуск не прерывают стрик · ${s.streak.best >= fox.need ? 'питомец «Лис» открыт' : `${fox.need} дней → питомец «Лис»`}</div>
+        <div class="small muted mt-12">${s.streak.best >= fox.need ? 'Питомец «Лис» открыт' : `${fox.need} дней — питомец «Лис»`}</div>
       </div>`;
     },
 
@@ -149,15 +148,14 @@
       const s = S();
       const av = s.av;
       if (!av.pet || av.pet === 'none') {
-        return `<div class="card pet-card" data-sec="pet"><div class="card-title">Питомец</div><p class="muted mt-8">Он будет бегать за аватаром, радоваться закрытым задачам и мягко напоминать о главном.</p><a class="btn btn-primary mt-16" href="#/wardrobe" data-wtab="pet">${OM.icon('paw', 18)} Завести питомца</a></div>`;
+        return `<div class="card pet-card" data-sec="pet"><div class="card-title">Питомец</div><p class="muted mt-8">Бегает за аватаром и напоминает о главном.</p><a class="btn btn-primary mt-16" href="#/wardrobe" data-wtab="pet">${OM.icon('paw', 18)} Завести питомца</a></div>`;
       }
       const ph = petPhrases();
       const text = ph[phraseI % ph.length];
       return `<div class="card pet-card" data-sec="pet">
-        <div class="card-head" style="margin-bottom:6px"><div><div class="card-title">${esc(s.petName)}</div><div class="card-sub">${PET_NAMES[av.pet] || 'питомец'} · напоминает о главном</div></div><a class="link-arrow" href="#/wardrobe" data-wtab="pet">Сменить ${OM.icon('arrow', 16)}</a></div>
-        <div class="pet-stage" data-petclick role="button" tabindex="0" aria-label="Погладить питомца"><div class="pet-bubble">${esc(text)}</div><div class="pet-anim">${OM.avatar.pet(av.pet, av.petColor)}</div><span class="pet-hint">${OM.icon('paw', 13)} нажмите, чтобы погладить</span></div>
+        <div class="card-head" style="margin-bottom:6px"><div class="card-title">${esc(s.petName)}</div><a class="link-arrow" href="#/wardrobe" data-wtab="pet">Сменить ${OM.icon('arrow', 16)}</a></div>
+        <div class="pet-stage" data-petclick role="button" tabindex="0" aria-label="Погладить питомца"><div class="pet-bubble">${esc(text)}</div><div class="pet-anim">${OM.avatar.pet(av.pet, av.petColor)}</div><span class="pet-hint">${OM.icon('paw', 13)} погладить</span></div>
         <div class="bar-label mt-12"><span>Настроение</span><span class="tnum">${s.petMood}%</span></div><div class="bar"><i style="width:${s.petMood}%"></i></div>
-        <div class="small muted mt-8">Растёт, когда вы закрываете задачи, благодарите коллег и гуляете по офису</div>
       </div>`;
     },
 
@@ -169,18 +167,18 @@
       const votes = Object.values(s.votes).filter(Boolean).length;
       const row = (label, v, max, href) => `<a class="path-item" href="${href}" style="display:block"><div class="bar-label"><span>${label} ${OM.icon('arrow', 13)}</span><span class="muted tnum">${v} / ${max}</span></div><div class="bar"><i style="width:${Math.min(100, (v / max) * 100)}%"></i></div></a>`;
       return `<div class="card" data-sec="path">
-        <div class="card-head"><div><div class="card-title">Мой путь</div><div class="card-sub">Прогресс без рейтингов популярности</div></div></div>
-        ${row('Маршрут ОТП Офиса', s.visited.length, 6, '#/office')}
-        ${row('Коллекция гардероба', have, extras.length, '#/wardrobe')}
-        ${row('Отметить коллег в этом месяце', Math.min(3, month), 3, '#/colleagues')}
-        ${row('Голоса в «Выборе коллег»', votes, 3, '#/vote')}
+        <div class="card-head"><div class="card-title">Мой путь</div></div>
+        ${row('Маршрут по офису', s.visited.length, 6, '#/office')}
+        ${row('Гардероб', have, extras.length, '#/wardrobe')}
+        ${row('Благодарности за месяц', Math.min(3, month), 3, '#/colleagues')}
+        ${row('Голоса', votes, 3, '#/vote')}
       </div>`;
     },
 
     office() {
       const n = S().visited.length;
       return `<div class="card office-teaser" data-sec="office">
-        <div class="card-head" style="margin:0"><div><div class="card-title">ОТП Офис</div><div class="card-sub">2D-карта банка: коллеги, зоны и награды</div></div></div>
+        <div class="card-head" style="margin:0"><div class="card-title">ОТП Офис</div></div>
         ${miniOffice()}
         <div class="row space"><span class="route-dots">${D.rooms.map((r) => `<i class="${S().visited.includes(r.id) ? 'on' : ''}"></i>`).join('')}</span><span class="small muted">${n} из 6 зон</span></div>
         <a class="btn btn-dark" href="#/office">${OM.icon('office', 18)} Войти в офис</a>
@@ -191,7 +189,7 @@
       const mine = S().thanks.slice(0, 3).map((t) => ({ from: 'me', to: t.to, cat: t.cat, what: t.what, help: t.help, t: t.t }));
       const items = mine.concat(D.feed.map((f) => Object.assign({ t: Date.now() - f.ago * 864e5 }, f))).slice(0, 6);
       return `<div class="card" data-sec="feed">
-        <div class="card-head"><div><div class="card-title">Лента признания</div><div class="card-sub">Публичные благодарности — с конкретным действием и пользой</div></div><button class="btn btn-primary btn-sm" data-act="thank">${OM.icon('heart', 16)} Поблагодарить</button></div>
+        <div class="card-head"><div class="card-title">Лента признания</div><button class="btn btn-primary btn-sm" data-act="thank">${OM.icon('heart', 16)} Поблагодарить</button></div>
         <div>${items.map((f) => {
           const a = OM.person(f.from), b = OM.person(f.to);
           return `<div class="feed-item">${OM.ava(a, 44)}<div class="grow">
@@ -210,10 +208,10 @@
       const s = S();
       return `<div class="container">
         <div class="hello">
-          <div><h1 class="h1">${greeting()}, ${esc(s.name.split(' ')[0])}</h1><p class="lead mt-8">Вклад замечен. Награда предсказуема.</p></div>
+          <h1 class="h1">${greeting()}, ${esc(s.name.split(' ')[0])}</h1>
           <div class="quick">
             <button class="btn btn-primary" data-act="thank" title="Бесплатно: коллега сразу увидит, за что вы благодарны">${OM.icon('heart', 18)} Поблагодарить</button>
-            <button class="btn btn-secondary" data-act="nominate" title="Предложить вклад коллеги на «Выбор коллег» и награду руководителя">${OM.icon('vote', 18)} Номинировать вклад</button>
+            <button class="btn btn-secondary" data-act="nominate" title="Предложить вклад коллеги на «Выбор коллег» и награду руководителя">${OM.icon('vote', 18)} Номинировать</button>
             <a class="btn btn-secondary" href="#/office">${OM.icon('office', 18)} В офис</a>
           </div>
         </div>

@@ -15,12 +15,11 @@
 
   const ZONE_POS = { reception: [0, 'l'], wardrobe: [0, 'r'], team: [1, 'l'], gallery: [1, 'r'], academy: [2, 'l'], lab: [2, 'r'] };
   const NPC = {
-    reception: [['olga', 160], ['ruslan', 512]],
-    wardrobe: [['maxim', 952]],
-    team: [['artem', 160], ['natalia', 262], ['aliya', 412], ['irina', 512]],
-    gallery: [['anna', 690], ['kamila', 960]],
-    academy: [['vera', 250], ['maria', 360], ['sergey', 470], ['timur', 525]],
-    lab: [['elena', 940], ['pavel', 1020], ['dmitry', 1090]],
+    reception: [['olga', 176]],
+    team: [['artem', 150], ['irina', 512]],
+    gallery: [['kamila', 962]],
+    academy: [['timur', 505]],
+    lab: [['elena', 722]],
   };
   const HOTS = [
     { id: 'desk', zone: 'reception', x: 350, label: 'Стойка ресепшена', act: 'reception' },
@@ -112,8 +111,7 @@
       `<text x="296" y="${t + 76}" font-family="Onest, Arial, sans-serif" font-size="27" fill="#C1FF05"><tspan font-weight="700">отп</tspan><tspan font-style="italic" font-weight="500"> мания</tspan></text>`;
     s += hot('desk',
       `<rect x="250" y="${b - 70}" width="200" height="56" rx="10" fill="#fff" stroke="#DEDFE1" stroke-width="2"/><rect x="242" y="${b - 78}" width="216" height="12" rx="6" fill="#222"/>` +
-      `<rect x="250" y="${b - 42}" width="200" height="8" fill="#C1FF05"/><rect x="392" y="${b - 104}" width="36" height="25" rx="3" fill="#222"/><rect x="396" y="${b - 100}" width="28" height="17" rx="2" fill="#80C0FA"/><rect x="407" y="${b - 80}" width="6" height="4" fill="#222"/>` +
-      `<text x="350" y="${b - 22}" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="12" font-weight="500" fill="#717171">Знакомство</text>`,
+      `<rect x="250" y="${b - 42}" width="200" height="8" fill="#C1FF05"/><rect x="392" y="${b - 104}" width="36" height="25" rx="3" fill="#222"/><rect x="396" y="${b - 100}" width="28" height="17" rx="2" fill="#80C0FA"/><rect x="407" y="${b - 80}" width="6" height="4" fill="#222"/>`,
       [242, b - 104, 216, 90]);
     s += plant(108, b - 14, 1);
     s += `<rect x="462" y="${b - 46}" width="84" height="30" rx="10" fill="#9E6FC3"/><rect x="462" y="${b - 66}" width="84" height="24" rx="10" fill="#8D5FB4"/>`;
@@ -137,7 +135,7 @@
     rack += `<rect x="830" y="${b - 38}" width="104" height="22" rx="6" fill="#fff" stroke="#DEDFE1" stroke-width="2"/>`;
     s += hot('rack', rack, [814, t + 46, 138, ROOM_H - 60]);
     s += hot('shop',
-      `<rect x="996" y="${t + 34}" width="92" height="30" rx="15" fill="#C1FF05"/><text x="1042" y="${t + 54}" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="14" font-weight="600" fill="#222">Магазин</text>` +
+      `<rect x="1012" y="${t + 30}" width="60" height="36" rx="18" fill="#C1FF05"/><path d="M1031 ${t + 42} h22 l-2 16 h-18 Z" fill="#222"/><path d="M1036 ${t + 43} v-3 a6 6 0 0 1 12 0 v3" fill="none" stroke="#222" stroke-width="2.5"/>` +
       `<rect x="978" y="${b - 72}" width="128" height="58" rx="10" fill="#fff" stroke="#DEDFE1" stroke-width="2"/><rect x="972" y="${b - 80}" width="140" height="12" rx="6" fill="#222"/>` +
       `<rect x="992" y="${b - 104}" width="30" height="24" rx="4" fill="#C1FF05"/><path d="M1007 ${b - 104} V${b - 80} M992 ${b - 93} H1022" stroke="#9E6FC3" stroke-width="4"/>` +
       `<rect x="1034" y="${b - 98}" width="24" height="18" rx="4" fill="#9E6FC3"/><path d="M1046 ${b - 98} V${b - 80}" stroke="#C1FF05" stroke-width="3"/>` +
@@ -150,7 +148,7 @@
     const t = top(1), b = SURF[1];
     let s = room(1, 'l', '#F5FFD9', '#E5EEC6');
     let board = `<rect x="110" y="${t + 22}" width="196" height="104" rx="10" fill="#fff" stroke="#DEDFE1" stroke-width="3"/>` +
-      `<text x="126" y="${t + 46}" font-family="Onest, Arial, sans-serif" font-size="15" font-weight="700" fill="#222">Спасибо!</text>`;
+      `<path d="M134 ${t + 47} c-7 -6 -12 -10 -12 -15 a6 6 0 0 1 12 -3 a6 6 0 0 1 12 3 c0 5 -5 9 -12 15 Z" fill="#E5484D"/>`;
     [['#C1FF05', 124, 58], ['#D9C6EC', 174, 56], ['#BFE0FC', 226, 60], ['#C1FF05', 270, 54], ['#FFE3C7', 150, 90], ['#D9C6EC', 204, 92], ['#C1FF05', 252, 94]].forEach(([c, x, y]) => {
       board += `<rect x="${x}" y="${t + y}" width="34" height="28" rx="3" fill="${c}"/><path d="M${x + 6} ${t + y + 9} h20 M${x + 6} ${t + y + 16} h14" stroke="#222" stroke-width="2" opacity=".35" stroke-linecap="round"/>`;
     });
@@ -176,7 +174,7 @@
     });
     s += hot('frames', frames, [676, t + 46, 300, 98]);
     s += hot('trophy',
-      `<rect x="1016" y="${b - 66}" width="58" height="50" rx="4" fill="#222"/><text x="1045" y="${b - 36}" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="9" font-weight="600" fill="#C1FF05">ВЫБОР</text><text x="1045" y="${b - 25}" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="9" font-weight="600" fill="#C1FF05">КОЛЛЕГ</text>` +
+      `<rect x="1016" y="${b - 66}" width="58" height="50" rx="4" fill="#222"/><path d="M1045 ${b - 52} l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 Z" fill="#C1FF05"/>` +
       `<path d="M1030 ${b - 112} h30 v14 a15 15 0 0 1 -30 0 Z" fill="#C1FF05" stroke="#222" stroke-width="2.5"/><path d="M1030 ${b - 106} h-8 a7 7 0 0 0 9 9 M1060 ${b - 106} h8 a7 7 0 0 1 -9 9" fill="none" stroke="#222" stroke-width="2.5"/><path d="M1045 ${b - 83} v10 M1035 ${b - 70} h20" stroke="#222" stroke-width="4"/>`,
       [1012, b - 116, 66, 100]);
     s += `<rect x="736" y="${b - 44}" width="150" height="12" rx="6" fill="#C9CDD3"/><path d="M748 ${b - 32} V${b - 16} M874 ${b - 32} V${b - 16}" stroke="#A2A7AE" stroke-width="5"/>`;
@@ -197,7 +195,7 @@
     });
     s += hot('shelf', shelf, [100, t + 22, 122, ROOM_H - 38]);
     s += hot('screen',
-      `<rect x="262" y="${t + 22}" width="190" height="104" rx="10" fill="#222"/><text x="282" y="${t + 52}" font-family="Onest, Arial, sans-serif" font-size="16" font-weight="700" fill="#C1FF05">Академия ОТП</text>` +
+      `<rect x="262" y="${t + 22}" width="190" height="104" rx="10" fill="#222"/><circle cx="290" cy="${t + 48}" r="10" fill="none" stroke="#C1FF05" stroke-width="5"/><circle cx="290" cy="${t + 48}" r="2.6" fill="#C1FF05"/>` +
       `<path d="M282 ${t + 102} L318 ${t + 84} L350 ${t + 92} L388 ${t + 70} L430 ${t + 76}" fill="none" stroke="#80C0FA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<rect x="352" y="${t + 126}" width="10" height="24" fill="#222"/>`,
       [262, t + 22, 190, 128]);
@@ -210,11 +208,11 @@
     const t = top(2), b = SURF[2];
     let s = room(2, 'r', '#E6F7EF', '#CDEBDD');
     let board = `<rect x="676" y="${t + 22}" width="228" height="112" rx="10" fill="#fff" stroke="#BFE3D2" stroke-width="3"/>`;
-    ['Идеи', 'В работе', 'Внедрено'].forEach((n, i) => {
+    [0, 1, 2].forEach((i) => {
       const x = 688 + i * 72;
-      board += `<text x="${x}" y="${t + 44}" font-family="Onest, Arial, sans-serif" font-size="11" font-weight="600" fill="#717171">${n}</text>`;
+      board += `<rect x="${x}" y="${t + 34}" width="62" height="6" rx="3" fill="${['#FFD3A1', '#BFE0FC', '#C1FF05'][i]}"/>`;
       const cnt = [3, 2, 2][i];
-      for (let j = 0; j < cnt; j++) board += `<rect x="${x}" y="${t + 52 + j * 26}" width="62" height="20" rx="4" fill="${['#FFF1DC', '#E3F2FC', '#EEFFBF'][i]}" stroke="${['#FFD3A1', '#BFE0FC', '#C1FF05'][i]}" stroke-width="1.5"/>`;
+      for (let j = 0; j < cnt; j++) board += `<rect x="${x}" y="${t + 50 + j * 26}" width="62" height="20" rx="4" fill="${['#FFF1DC', '#E3F2FC', '#EEFFBF'][i]}" stroke="${['#FFD3A1', '#BFE0FC', '#C1FF05'][i]}" stroke-width="1.5"/>`;
     });
     s += hot('ideas', board, [676, t + 22, 228, 112]);
     s += `<path d="M1085 ${t} V${t + 52}" stroke="#222" stroke-width="2"/><circle cx="1085" cy="${t + 68}" r="17" fill="#C1FF05"/><circle cx="1085" cy="${t + 68}" r="30" fill="#C1FF05" opacity=".25"/><rect x="1077" y="${t + 46}" width="16" height="8" rx="2" fill="#222"/>`;
@@ -311,7 +309,7 @@
           <rect x="566" y="${SURF[0] - 180}" width="68" height="176" rx="8" fill="#F3F4F6"/><rect x="566" y="${SURF[0] - 180}" width="68" height="8" rx="4" fill="#C1FF05"/>
           <path d="M572 ${SURF[0] - 90} H628" stroke="#C9CDD3" stroke-width="3" stroke-linecap="round"/><rect x="566" y="${SURF[0] - 16}" width="68" height="12" fill="#DADDE1"/>
         </g>
-        <g id="of-floors">${[0, 1, 2].map((f) => `<g transform="translate(${EX} ${top(f) - 2})"><rect x="-15" y="-11" width="30" height="16" rx="8" fill="#222"/><text y="1.5" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="11" font-weight="600" fill="#C1FF05">${f + 1} эт.</text></g>`).join('')}</g>
+        <g id="of-floors">${[0, 1, 2].map((f) => `<g transform="translate(${EX} ${top(f) - 2})"><rect x="-15" y="-11" width="30" height="16" rx="8" fill="#222"/><text y="1.5" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="11" font-weight="600" fill="#C1FF05">${f + 1}</text></g>`).join('')}</g>
         <g id="of-target" style="display:none"><ellipse class="tgt-ring" cx="0" cy="0" rx="24" ry="7" fill="none" stroke="#C1FF05" stroke-width="4"/><ellipse cx="0" cy="0" rx="12" ry="3.5" fill="#222" opacity=".25"/>
           <path class="tgt-pin" d="M0 -6 C0 -6 -15 -17 -15 -27 C-15 -34 -9 -41 0 -41 C9 -41 15 -34 15 -27 C15 -17 0 -6 0 -6 Z" fill="#C1FF05" stroke="#222" stroke-width="2.5"/><circle cx="0" cy="-27" r="5" fill="#222"/></g>
         <g id="of-labels">${labels(s.visited)}</g>
@@ -364,6 +362,7 @@
         } else if (npc) {
           const id = npc.dataset.npc;
           const z = Object.keys(NPC).find((k) => NPC[k].some((n) => n[0] === id));
+          if (!z) return;
           const x = NPC[z].find((n) => n[0] === id)[1];
           this.goTo({ floor: floorOf(z), x: x + (x > this.p.x ? -52 : 52), kind: 'npc', id });
         } else if (hotEl) {
@@ -442,7 +441,7 @@
         const room = p.room || 'team';
         if (floorOf(room) !== f) return;
         const d = Math.abs(GIFT_X[room] - x);
-        if (d < bd + 10) { bd = d; best = { kind: 'gift', id: p.id, label: 'Подарок: ваша награда', floor: f, x: GIFT_X[room] }; }
+        if (d < bd + 10) { bd = d; best = { kind: 'gift', id: p.id, label: 'Ваша награда', floor: f, x: GIFT_X[room] }; }
       });
       Object.keys(NPC).forEach((z) => {
         if (floorOf(z) !== f) return;

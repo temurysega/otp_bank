@@ -115,8 +115,7 @@
     else if (tab === 'pet') {
       const it = OM.item('pet', draft.pet);
       body = `${tiles('pet', D.items.filter((i) => i.slot === 'pet'))}${swatches('pet', it)}
-        <div class="opt-group"><label class="field"><span class="field-label">Имя питомца</span><input class="input" data-petname value="${esc(S().petName)}" maxlength="18"></label></div>
-        <p class="small muted mt-12">Питомец бегает за аватаром в офисе и в забеге, радуется закрытым задачам и мягко напоминает о главном.</p>`;
+        <div class="opt-group"><label class="field"><span class="field-label">Имя питомца</span><input class="input" data-petname value="${esc(S().petName)}" maxlength="18"></label></div>`;
     } else {
       const slot = sub[tab];
       const list = D.items.filter((i) => i.slot === slot);
@@ -144,7 +143,7 @@
         <div class="mirror-av">${OM.avatar.svg(draft, { view: 'full' })}</div>
         ${petOn ? `<div class="mirror-pet">${OM.avatar.pet(draft.pet, draft.petColor)}</div>` : ''}
       </div>
-      ${miss.length ? `<div class="try-note">${OM.icon('info', 18)}<div class="grow"><div><b style="font-weight:500">Чтобы сохранить образ, получите:</b></div>${miss.map((it) => `<div class="row space mt-8" style="gap:8px"><span class="small">${esc(it.name)}</span>${howTo(it)}</div>`).join('')}</div></div>` : ''}
+      ${miss.length ? `<div class="try-note">${OM.icon('info', 18)}<div class="grow"><div><b style="font-weight:500">Нужно получить:</b></div>${miss.map((it) => `<div class="row space mt-8" style="gap:8px"><span class="small">${esc(it.name)}</span>${howTo(it)}</div>`).join('')}</div></div>` : ''}
       <div class="mirror-actions">
         <button class="btn btn-primary btn-lg" data-save ${miss.length || !changed ? 'disabled' : ''}>${OM.icon('check', 18, 2.2)} ${changed ? 'Сохранить образ' : 'Образ сохранён'}</button>
         <button class="btn btn-secondary btn-lg btn-icon" data-random title="Случайный образ" aria-label="Случайный образ">${OM.icon('refresh', 20)}</button>
@@ -176,8 +175,7 @@
     render() {
       if (!draft) init();
       return `<div class="container">
-        <div class="page-head"><div><h1 class="h1">Гардероб</h1><p class="lead">Примерка бесплатна и ничего не списывает. Образ видят коллеги в офисе, профиле и забеге.</p></div>
-          <div class="row-wrap"><span class="badge badge-gray" style="height:32px;font-size:13px">Бесплатно — базовый гардероб</span><span class="badge badge-violet" style="height:32px;font-size:13px">300–1 000 ${OM.coin('coin', 14)} — только для аватара</span><span class="badge badge-dark" style="height:32px;font-size:13px">Комплект — вещь + двойник</span></div></div>
+        <div class="page-head"><h1 class="h1">Гардероб</h1><span class="small muted">Примерка бесплатна</span></div>
         <div class="fitting">${mirror()}${panel()}</div>
       </div>`;
     },

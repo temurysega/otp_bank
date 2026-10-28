@@ -35,16 +35,14 @@
     if (step === 'sso') {
       return `<div class="sso-head"><span class="sso-logo">${ring('#222', '#C1FF05')}<span>ОТП Банк</span></span><span class="badge badge-gray">Единый вход · демо</span></div>
         <h2 class="h3">Выберите учётную запись</h2>
-        <p class="muted mt-8">Корпоративный вход для приложений банка. На стенде — тестовые сотрудники</p>
         <div class="acc-list mt-20">${list.map((a) => row(a, true)).join('')}</div>
-        <div class="try-note" style="background:var(--surface)">${OM.icon('shield', 18)}<span>Пароль не нужен: это демо-стенд с тестовыми учётными записями. Реальные логины и пароли не запрашиваются и никуда не передаются.</span></div>
+        <div class="try-note" style="background:var(--surface)">${OM.icon('shield', 18)}<span>Демо: пароль не нужен и не запрашивается</span></div>
         <button class="btn btn-ghost mt-16" data-back>${OM.icon('back', 18)} Назад</button>`;
     }
     return `<div class="auth-mark">${OM.logo()}<span class="logo-word"><b>отп</b><i>мания</i></span></div>
       <h2 class="h2 mt-24">Вход в кабинет</h2>
-      <p class="muted mt-8">Для сотрудников банка — через корпоративную учётную запись</p>
       <button class="btn btn-dark btn-lg btn-block sso-btn mt-24" data-sso>${ring('#C1FF05', '#C1FF05')} Войти через ОТП Банк</button>
-      <div class="auth-or"><span>или сразу тестовый аккаунт</span></div>
+      <div class="auth-or"><span>или тестовый аккаунт</span></div>
       <div class="acc-list">${list.map((a) => row(a, false)).join('')}</div>`;
   }
 
@@ -57,8 +55,7 @@
       <div class="tg-bg">${OM.avatar.backdrop('lime', 'coins', { w: 760, h: 960, cy: 700, r0: 170 })}</div>
       <div class="auth-top"><span class="logo">${OM.logo()}<span class="logo-word"><b>отп</b><i>мания</i></span></span></div>
       <h1 class="auth-title">Вклад замечен.<br>Награда предсказуема.</h1>
-      <p class="auth-lead">Цифровой офис, аватар, гардероб и бонусы сотрудников в одном кабинете</p>
-      <div class="auth-chips"><span>ОТП Офис</span><span>Гардероб с мерчем</span><span>«Выбор коллег»</span><span>Бонус руководителя 1–2–3%</span></div>
+      <p class="auth-lead">Офис, аватар и бонусы — в одном кабинете</p>
       <div class="auth-crowd">${crowd}
         <div class="auth-pet">${OM.avatar.pet('cat', 'orange')}</div>
         <span class="auth-float f1">${OM.coin('ru', 22)} +2 500 РуКоинов</span>

@@ -35,7 +35,7 @@
     OM.account.notifs.forEach((n) => out.push(Object.assign({ t: Date.now() - n.ago * 864e5 }, n)));
     if (s.stage === 'voting') out.push({ id: 'n-vote', ic: 'vote', go: '#/vote', t: Date.now() - 2 * 864e5, text: '«Выбор коллег»: голосование открыто до 25-го' });
     s.orders.filter((o) => o.status === 'done' && o.done).slice(0, 2).forEach((o) => out.push({ id: 'n-' + o.id, ic: 'bag', go: '#/bonuses', t: o.done, text: `Заказ «${esc(o.name)}» выдан` }));
-    if (s.role === 'manager' && s.mgr.reviews.length) out.push({ id: 'n-rv-' + s.mgr.reviews.length, ic: 'chart', go: '#/team', t: Date.now() - 3 * 36e5, text: `Номинации вашей команды ждут проверки: ${s.mgr.reviews.length}` });
+    if (OM.account.canManage && s.mgr.reviews.length) out.push({ id: 'n-rv-' + s.mgr.reviews.length, ic: 'chart', go: '#/team', t: Date.now() - 3 * 36e5, text: `Номинации вашей команды ждут проверки: ${s.mgr.reviews.length}` });
     return out.sort((a, b) => b.t - a.t);
   }
 
@@ -45,14 +45,9 @@
     route = route || (cur && cur.name) || 'home';
     const me = OM.person('me');
     const unread = notifs().filter((n) => !s.readNotifs.includes(n.id)).length;
-    const roles = OM.account.canManage
-      ? `<button class="role-tab ${s.role === 'employee' ? 'on' : ''}" data-role="employee" role="tab" aria-selected="${s.role === 'employee'}">Сотрудник</button>
-         <button class="role-tab ${s.role === 'manager' ? 'on' : ''}" data-role="manager" role="tab" aria-selected="${s.role === 'manager'}">Руководитель</button>`
-      : `<span class="role-tab static">${OM.icon('user', 14)} Кабинет сотрудника</span>`;
     $top.className = 'topbar';
     $top.innerHTML = `<div class="container">
-      <div class="role-tabs" role="tablist" aria-label="Режим кабинета">${roles}</div>
-      <div class="topbar-links"><button data-act="howItWorks" aria-label="Как это работает">${OM.icon('question', 16)}<span class="hide-m">Как это работает</span></button><button class="quiet hide-m" data-demo-reset>${OM.icon('refresh', 16)} Сбросить демо</button></div>
+      <div class="topbar-links"><button data-act="howItWorks">${OM.icon('question', 16)} Как это работает</button><button class="quiet" data-demo-reset>${OM.icon('refresh', 16)} Сбросить демо</button></div>
     </div>`;
     $head.className = 'header' + (window.scrollY > 4 ? ' scrolled' : '');
     $head.innerHTML = `<div class="container">
@@ -82,10 +77,7 @@
     if (!OM.account && name !== 'login') { location.replace('#/login'); return; }
     if (name === 'login' && OM.account) OM.logout();
     if (!OM.views[name]) name = 'home';
-    if (name === 'team') {
-      if (!OM.account.canManage) { location.replace('#/home'); return; }
-      if (S().role !== 'manager') OM.store.setRole('manager');
-    }
+    if (name === 'team' && !OM.account.canManage) { location.replace('#/home'); return; }
     OM.modal.closeAll();
     OM.closeMenu();
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
@@ -113,7 +105,6 @@
   OM.on('change', () => {
     if (!OM.account || !cur || cur.name === 'login') return;
     paintChrome();
-    if (cur.name === 'team' && S().role !== 'manager') { location.hash = '#/home'; return; }
     if (cur.view.update) cur.view.update(viewEl, cur.params);
     else {
       const y = window.scrollY;
@@ -132,22 +123,13 @@
   });
 
   $top.addEventListener('click', (e) => {
-    const r = e.target.closest('button[data-role]');
-    if (r) {
-      const role = r.dataset.role;
-      if (role === S().role) return;
-      OM.store.setRole(role);
-      if (role === 'manager') { location.hash = '#/team'; OM.toast('Режим руководителя: фонд команды, номинации и бонус 1–2–3%', { icon: 'chart' }); }
-      else if (cur && cur.name === 'team') location.hash = '#/home';
-      return;
-    }
     if (e.target.closest('[data-demo-reset]')) confirmReset();
   });
 
   function confirmReset() {
     OM.modal.open({
       label: 'Сбросить демо',
-      html: `<div class="modal-title">Сбросить демо?</div><p class="modal-sub">Все тестовые аккаунты вернутся к исходному состоянию: аватары, покупки, голоса и прогресс. Удобно, чтобы показать сценарий с начала.</p>
+      html: `<div class="modal-title">Сбросить демо?</div><p class="modal-sub">Все тестовые аккаунты вернутся к началу</p>
         <div class="modal-foot"><button class="btn btn-dark btn-lg" data-yes>Сбросить</button><button class="btn btn-secondary btn-lg" data-close>Отмена</button></div>`,
       onMount(el, entry) {
         el.querySelector('[data-yes]').onclick = () => {
@@ -187,13 +169,12 @@
     if (me) {
       e.stopPropagation();
       const p = OM.person('me');
-      const s = S();
       OM.openMenu(me, `<div class="row" style="padding:10px 12px">${OM.ava(p, 44)}<div><b style="font-weight:500">${esc(p.name)}</b><div class="small muted">${esc(OM.account.login)}</div></div></div><div class="menu-sep"></div>
         <button class="menu-item" data-go="#/profile/me">${OM.icon('user', 18)} Мой профиль</button>
         <button class="menu-item" data-go="#/wardrobe">${OM.icon('hanger', 18)} Изменить образ</button>
         <button class="menu-item" data-go="#/bonuses">${OM.icon('gift', 18)} Бонусы и заказы</button>
         <div class="menu-sep"></div>
-        ${OM.account.canManage ? `<button class="menu-item" data-mrole>${OM.icon('chart', 18)} ${s.role === 'manager' ? 'Режим сотрудника' : 'Режим руководителя'}</button>` : ''}
+        <button class="menu-item" data-mhow>${OM.icon('question', 18)} Как это работает</button>
         <button class="menu-item" data-monb>${OM.icon('door', 18)} Знакомство заново</button>
         <button class="menu-item" data-mreset>${OM.icon('refresh', 18)} Сбросить демо</button>
         <div class="menu-sep"></div>
@@ -203,7 +184,7 @@
           m.addEventListener('click', (ev) => {
             const g = ev.target.closest('[data-go]');
             if (g) { OM.closeMenu(); location.hash = g.dataset.go; return; }
-            if (ev.target.closest('[data-mrole]')) { OM.closeMenu(); const to = S().role === 'manager' ? 'employee' : 'manager'; $top.querySelector(`[data-role="${to}"]`).click(); return; }
+            if (ev.target.closest('[data-mhow]')) { OM.closeMenu(); OM.actions.howItWorks(); return; }
             if (ev.target.closest('[data-monb]')) { OM.closeMenu(); OM.actions.onboarding(); return; }
             if (ev.target.closest('[data-mreset]')) { OM.closeMenu(); confirmReset(); return; }
             if (ev.target.closest('[data-mswitch]') || ev.target.closest('[data-mout]')) signOut();

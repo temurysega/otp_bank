@@ -42,10 +42,10 @@
     render() {
       const l = list();
       return `<div class="container">
-        <div class="page-head"><div><h1 class="h1">Коллеги</h1><p class="lead">Найдите эксперта и отметьте вклад — не нужно лично знать человека или работать в одном подразделении.</p></div>
+        <div class="page-head"><h1 class="h1">Коллеги</h1>
           <a class="btn btn-secondary" href="#/office">${OM.icon('office', 18)} Найти в офисе</a></div>
         <div class="row-wrap" style="gap:12px">
-          <div class="search grow" style="min-width:260px;max-width:520px"><input class="input" data-q placeholder="Имя, команда или компетенция: «Python», «регионы»…" value="${esc(q)}">${OM.icon('search', 18)}</div>
+          <div class="search grow" style="min-width:260px;max-width:520px"><input class="input" data-q placeholder="Имя, команда или навык" value="${esc(q)}">${OM.icon('search', 18)}</div>
           <div class="chips">${FILTERS.map(([id, n]) => `<button class="chip ${filter === id ? 'on' : ''}" data-f="${id}">${D.cats[id] ? `<i class="cdot" style="background:${D.cats[id].color}"></i>` : ''}${n}</button>`).join('')}</div>
         </div>
         <div class="small muted mt-16" data-count>${l.length} ${OM.plural(l.length, ['человек', 'человека', 'человек'])}</div>
@@ -120,7 +120,7 @@
         p.winner ? `<span class="tg-badge">${OM.icon('trophy', 14)} «Выбор коллег»</span>` : '',
       ].join('');
       return `<div class="container">
-        ${mine ? `<div class="try-note" style="background:var(--lime-3);margin:0 0 20px">${OM.icon('eye', 18)}<span>Так ваш профиль видят коллеги. Баланс, покупки и голоса скрыты.</span></div>` : `<a class="link-arrow muted" href="#/colleagues" style="margin-bottom:16px;display:inline-flex">${OM.icon('back', 16)} Коллеги</a>`}
+        ${mine ? `<div class="try-note" style="background:var(--lime-3);margin:0 0 20px">${OM.icon('eye', 18)}<span>Так вас видят коллеги</span></div>` : `<a class="link-arrow muted" href="#/colleagues" style="margin-bottom:16px;display:inline-flex">${OM.icon('back', 16)} Коллеги</a>`}
         <div class="profile-layout">
           <div class="profile-side">
             ${OM.tgCard(p, { size: 150, h: 420, cy: 140, badges, actions })}
@@ -133,18 +133,17 @@
           </div>
           <div>
             <section>
-              <div class="section-head"><h2 class="h3">Достижения</h2><span class="small muted">Что сделано, кому помогло, кто подтвердил</span></div>
-              ${ach.length ? ach.map((a) => achCard(a, p, mine)).join('') : `<div class="card"><div class="empty"><span class="emoji">🌱</span>${p.isNew ? 'Новый сотрудник — первые достижения впереди. Полноценный профиль и признание доступны с первого дня.' : 'Подтверждённых достижений пока нет'}</div></div>`}
+              <div class="section-head"><h2 class="h3">Достижения</h2></div>
+              ${ach.length ? ach.map((a) => achCard(a, p, mine)).join('') : `<div class="card"><div class="empty"><span class="emoji">🌱</span>${p.isNew ? 'Первые достижения впереди' : 'Пока нет достижений'}</div></div>`}
             </section>
             <section class="section">
-              <div class="section-head"><h2 class="h3">Образ</h2><span class="small muted">Нажмите на вещь, чтобы примерить её на себя</span></div>
+              <div class="section-head"><h2 class="h3">Образ</h2><span class="small muted">Нажмите, чтобы примерить</span></div>
               <div class="card" style="padding:16px"><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${wearList(p)}</div></div>
             </section>
             <section class="section">
-              <div class="section-head"><h2 class="h3">Благодарности</h2><span class="small muted">Только разрешённые к публикации</span></div>
-              <div class="card">${th.length ? th.map((t) => { const a = OM.person(t.from); return `<div class="feed-item">${OM.ava(a, 40)}<div class="grow"><div class="feed-text"><b>${esc(a.id === 'me' ? 'Вы' : a.name)}</b></div><div class="feed-quote">«${esc(t.what)}»${t.help ? ` — <span class="muted">${esc(t.help)}</span>` : ''}</div><div class="feed-meta">${OM.catBadge(t.cat)}<span>${OM.when(t.t)}</span></div></div></div>`; }).join('') : '<div class="empty">Пока пусто — станьте первым, кто отметит вклад</div>'}</div>
+              <div class="section-head"><h2 class="h3">Благодарности</h2></div>
+              <div class="card">${th.length ? th.map((t) => { const a = OM.person(t.from); return `<div class="feed-item">${OM.ava(a, 40)}<div class="grow"><div class="feed-text"><b>${esc(a.id === 'me' ? 'Вы' : a.name)}</b></div><div class="feed-quote">«${esc(t.what)}»${t.help ? ` — <span class="muted">${esc(t.help)}</span>` : ''}</div><div class="feed-meta">${OM.catBadge(t.cat)}<span>${OM.when(t.t)}</span></div></div></div>`; }).join('') : '<div class="empty">Пока пусто</div>'}</div>
             </section>
-            <p class="small muted mt-20">Не публикуются зарплата, кадровые оценки, персональные балансы, история покупок и индивидуальные голоса. Оформление не означает уровень эффективности.</p>
           </div>
         </div>
       </div>`;

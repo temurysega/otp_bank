@@ -33,18 +33,12 @@
       const tryAv = Object.assign({}, me.av, { [k.slot]: k.twin });
       return `<button class="prod" data-act="orderKit" data-id="${k.id}">
         <div class="prod-pic">${MERCH[k.id]()}<span class="twin">${OM.avatar.svg(tryAv, { view: k.slot === 'hat' ? 'head' : '26 40 148 196' })}</span></div>
-        <div class="row-wrap"><span class="badge badge-dark">Вещь + цифровой двойник</span>${st.owned ? '<span class="badge badge-soft">У вас есть</span>' : st.kind === 'waiting' ? '<span class="badge badge-warn">Ждёт выдачи</span>' : ''}</div>
+        ${st.owned ? '<span class="badge badge-soft">У вас есть</span>' : st.kind === 'waiting' ? '<span class="badge badge-warn">Ждёт выдачи</span>' : ''}
         <div class="prod-name">${esc(k.name)}</div>
-        <div class="prod-desc">${esc(k.desc)}</div>
         <div class="bar bar-thin bar-on-white"><i style="width:${(k.left / k.limit) * 100}%;background:var(--violet)"></i></div>
-        <div class="prod-foot"><span class="prod-price">${OM.money(k.price, 'coin', 22)}</span><span class="stock">осталось ${k.left} из ${k.limit}</span></div>
+        <div class="prod-foot"><span class="prod-price">${OM.money(k.price, 'coin', 22)}</span><span class="stock">осталось ${k.left}</span></div>
       </button>`;
-    }).join('')}</div>
-    <div class="card mt-20" style="padding:20px 24px"><div class="row-wrap" style="gap:24px">
-      <span class="row">${OM.icon('hanger', 20)} <span class="small"><b style="font-weight:500">Примерка до заказа</b> — видите вещь на своём аватаре</span></span>
-      <span class="row">${OM.icon('shield', 20)} <span class="small"><b style="font-weight:500">Один физический заказ</b> — цифровой двойник включён в цену</span></span>
-      <span class="row">${OM.icon('gift', 20)} <span class="small"><b style="font-weight:500">Можно подарить</b> — заказ оформляется на коллегу</span></span>
-    </div></div>`;
+    }).join('')}</div>`;
   }
 
   function digital() {
@@ -59,7 +53,7 @@
       else pic = `<div style="width:56%;height:100%;display:grid;place-items:center;background:var(--violet-2);border-radius:12px">${OM.avatar.svg(Object.assign({}, me.av, { [it.slot]: it.id }, color ? { [it.slot + 'Color']: color } : {}), { view: 'full' })}</div>`;
       return `<button class="prod" ${st.owned ? `data-act="itemCard" data-slot="${it.slot}" data-id="${it.id}" data-owner="me"` : `data-act="buyItem" data-slot="${it.slot}" data-id="${it.id}" data-color="${color || ''}"`}>
         <div class="prod-pic">${pic}</div>
-        <div class="row-wrap"><span class="badge badge-violet">Только для аватара</span>${st.owned ? '<span class="badge badge-soft">Куплено</span>' : ''}</div>
+        ${st.owned ? '<span class="badge badge-soft">Куплено</span>' : ''}
         <div class="prod-name">${esc(it.name)}</div>
         <div class="prod-foot"><span class="prod-price">${OM.money(it.price, 'coin', 22)}</span><span class="link-arrow small">${st.owned ? 'Примерить' : 'Купить'} ${OM.icon('arrow', 14)}</span></div>
       </button>`;
@@ -69,14 +63,14 @@
   function certs() {
     return `<div class="shop-grid">${D.shop.certs.map((c) => `<button class="prod" data-act="orderSimple" data-id="${c.id}">
       <div class="prod-pic" style="background:${c.color}"><div class="cert-pic" style="color:${c.ink}"><span class="small" style="font-weight:600">СЕРТИФИКАТ</span><b>${OM.fmt(c.nominal)} ₽</b><span class="small">${esc(c.name)}</span></div></div>
-      <div class="prod-name">${esc(c.name)} · ${OM.fmt(c.nominal)} ₽</div><div class="prod-desc">Цифровой сертификат для всех регионов. Код придёт после подтверждения в окне</div>
+      <div class="prod-name">${esc(c.name)} · ${OM.fmt(c.nominal)} ₽</div>
       <div class="prod-foot"><span class="prod-price">${OM.money(c.price, 'coin', 22)}</span></div></button>`).join('')}</div>`;
   }
 
   function simple(list, cur, icon) {
     return `<div class="shop-grid">${list.map((p) => `<button class="prod" data-act="orderSimple" data-id="${p.id}">
       <div class="prod-pic" style="aspect-ratio:auto;height:120px;background:${cur === 'ru' ? 'var(--violet-2)' : 'var(--blue-2)'}">${OM.icon(icon, 46, 1.5)}</div>
-      <div class="prod-name">${esc(p.name)}</div><div class="prod-desc">${esc(p.note)}</div>
+      <div class="prod-name">${esc(p.name)}</div>
       <div class="prod-foot"><span class="prod-price">${OM.money(p.price, cur, 22)}</span></div></button>`).join('')}</div>`;
   }
 
@@ -90,13 +84,13 @@
       if (tab === 'kits') body = kits();
       else if (tab === 'digital') body = digital();
       else if (tab === 'certs') body = certs();
-      else if (tab === 'priv') body = simple(D.shop.privileges, 'ru', 'calendar') + `<p class="small muted mt-16">Привилегии оплачиваются РуКоинами и согласуются с руководителем. Для сети — сопоставимый выбор без ухудшения клиентского SLA.</p>`;
-      else body = simple(D.shop.experiences, 'coin', 'people') + `<p class="small muted mt-16">Обязательное обучение и базовые льготы за Коины не продаются.</p>`;
+      else if (tab === 'priv') body = simple(D.shop.privileges, 'ru', 'calendar');
+      else body = simple(D.shop.experiences, 'coin', 'people');
       return `<div class="container">
-        <div class="page-head"><div><h1 class="h1">Магазин</h1><p class="lead">Понятные сроки вместо гонки за дропами. Сначала — по одному заказу на сотрудника.</p></div>
+        <div class="page-head"><h1 class="h1">Магазин</h1>
           <div class="row-wrap"><span class="bal-pill" style="cursor:default">${OM.coin('coin', 26)}<span class="tnum">${OM.fmt(s.balance.coin)}</span></span><span class="bal-pill" style="cursor:default">${OM.coin('ru', 26)}<span class="tnum">${OM.fmt(s.balance.ru)}</span></span></div></div>
         <div class="card window-bar">
-          <div class="row" style="gap:14px"><span class="way-n" style="width:44px;height:44px">${OM.icon('calendar', 20)}</span><div><b style="font-weight:500">${esc(w.name)} открыто</b><div class="small muted">Ёмкость ${esc(w.capacity)} · выдача до ${esc(w.closes)} · неиспользованное переносится внутри года</div></div></div>
+          <div class="row" style="gap:14px"><span class="way-n" style="width:44px;height:44px">${OM.icon('calendar', 20)}</span><div><b style="font-weight:500">${esc(w.name)} открыто</b><div class="small muted">Выдача до ${esc(w.closes)}</div></div></div>
           <div class="grow" style="min-width:200px"><div class="bar-label"><span>Занято</span><span class="muted">${Math.round(w.used * 100)}%</span></div><div class="bar"><i style="width:${w.used * 100}%"></i></div></div>
         </div>
         <div class="seg mt-24" style="flex-wrap:wrap">${TABS.map(([id, n]) => `<button class="${tab === id ? 'on' : ''}" data-shop="${id}">${n}</button>`).join('')}</div>

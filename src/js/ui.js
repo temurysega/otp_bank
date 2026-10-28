@@ -308,10 +308,6 @@
     },
   };
 
-  // Главный цикл программы — одинаковые нумерованные шаги во всех подсказках
-  OM.LOOP = ['Заметили вклад', 'Поблагодарили', 'Подтвердили результат', 'Получили награду', 'Выбрали образ или вещь'];
-  OM.stepsHtml = (list) => `<ol class="nsteps">${list.map((s, i) => `<li><b>${i + 1}</b><span>${s}</span></li>`).join('')}</ol>`;
-
   // «Тыц»: кольцо и искры в точке каждого клика по интерактивному элементу
   const TAP_TARGET = 'button, a, [role="button"], [data-act], [data-person], [data-login], .item, .zone, .prod, .pcard, .acc, .swatch, .chip, .task, .stage, .office-svg';
   document.addEventListener('pointerdown', (e) => {

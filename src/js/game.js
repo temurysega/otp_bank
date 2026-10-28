@@ -488,8 +488,8 @@
     show(kind, score, res) {
       let html = '';
       if (kind === 'ready') {
-        html = `<div class="h3">Забег по ОТП Офису</div>
-          <div class="muted small">Перепрыгивайте препятствия: <span class="kbd">Пробел</span> · клик · тап. Удерживайте — прыжок выше</div>
+        html = `<div class="h3">Забег</div>
+          <div class="muted small">Прыжок — <span class="kbd">Пробел</span> или нажатие</div>
           <button class="btn btn-primary btn-caps" data-run="start">${OM.icon('play', 16)} Начать</button>`;
       } else if (kind === 'paused') {
         html = `<div class="h3">Пауза</div><button class="btn btn-primary" data-run="resume">${OM.icon('play', 16)} Продолжить</button>`;

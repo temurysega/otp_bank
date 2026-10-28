@@ -36,7 +36,6 @@
       v: 2,
       account: acc.id,
       onboarded: false,
-      role: 'employee',
       name: p.name,
       av: clone(p.av),
       prof: clone(p.prof),
@@ -86,7 +85,7 @@
       s.streak.today = false;
       s.streak.base = s.streak.current;
     }
-    if (!acc.canManage) s.role = 'employee';
+    delete s.role;
     return s;
   }
 
@@ -383,7 +382,6 @@
     setName(n) { S().name = n; commit(); },
     setPetName(n) { S().petName = n; commit(); },
     petPet() { bump(2); OM.save(); },
-    setRole(r) { if (OM.account.canManage || r === 'employee') { S().role = r; commit(); } },
     finishOnboarding(o) {
       const s = S();
       Object.assign(s, { onboarded: true }, o || {});
