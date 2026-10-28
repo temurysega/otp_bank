@@ -60,6 +60,7 @@
       publicity: 'public',
       readNotifs: [],
       mgr: { qAwarded: D.manager.qAwarded, usedYear: D.manager.usedBeforeQ + D.manager.qAwarded, rec: {}, reviews: D.manager.reviews.map((r) => r.id), awards: [] },
+      adm: { signals: {}, requests: {} },
       seq: 1,
     };
   }
@@ -127,7 +128,7 @@
   OM.isMe = (id) => id === 'me' || (!!OM.meId && id === OM.meId);
   function meView() {
     const s = S();
-    return Object.assign({}, byId[OM.meId], { id: 'me', realId: OM.meId, name: s.name, av: s.av, prof: s.prof, game: s.game.best, streak: s.streak.current, winner: !!OM.account.winner });
+    return Object.assign({}, byId[OM.meId], { id: 'me', realId: OM.meId, name: s.name, av: s.av, prof: s.prof, game: s.game.best, winner: !!OM.account.winner });
   }
   OM.person = (id) => (OM.isMe(id) ? meView() : byId[id] || null);
   OM.everyone = () => [meView()].concat(D.people, D.team).filter((p) => p.id === 'me' || p.id !== OM.meId);
@@ -146,14 +147,6 @@
     let h = 0;
     for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) % 997;
     return 300 + (h * 7) % 1500;
-  };
-  OM.streakOf = (id) => {
-    if (OM.isMe(id)) return S().streak.current;
-    const p = byId[id];
-    if (p && p.streak != null) return p.streak;
-    let h = 0;
-    for (const ch of id) h = (h * 17 + ch.charCodeAt(0)) % 113;
-    return h % 24;
   };
 
   // ---------- предметы ----------
@@ -276,6 +269,15 @@
       s.history.unshift({ id: 'h' + Date.now(), t: Date.now(), title: `Отмена резерва: ${o.name}`, src: 'Магазин', amt: o.price, cur: o.cur });
       commit();
       return o;
+    },
+    // ---------- администрирование ----------
+    resolveSignal(id, verdict) { S().adm.signals[id] = verdict; commit(); },
+    decideRequest(id, ok) { S().adm.requests[id] = ok ? 'ok' : 'no'; commit(); },
+    rateOrder(id, n) {
+      const o = S().orders.find((x) => x.id === id);
+      if (!o || o.status !== 'done' || o.rating) return;
+      o.rating = n;
+      commit();
     },
 
     // ---------- признание ----------

@@ -115,7 +115,6 @@
         ? `<a class="btn btn-primary" href="#/wardrobe">${OM.icon('hanger', 18)} Изменить образ</a>`
         : `<button class="btn btn-primary" data-act="thank" data-to="${id}">${OM.icon('heart', 18)} Поблагодарить</button><button class="btn btn-secondary" data-act="nominate" data-who="${id}">Номинировать вклад</button>`;
       const badges = [
-        `<span class="tg-badge">${OM.icon('flame', 14)} Стрик ${OM.streakOf(id)}</span>`,
         `<span class="tg-badge">${OM.icon('play', 13)} Забег ${OM.fmt(OM.gameBest(id))}</span>`,
         p.winner ? `<span class="tg-badge">${OM.icon('trophy', 14)} «Выбор коллег»</span>` : '',
       ].join('');

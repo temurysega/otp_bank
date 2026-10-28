@@ -29,13 +29,13 @@
   const people = [
     P('maria', 'Мария Соколова', 'f', 'Руководитель группы аналитики', 'Аналитика розничного бизнеса', 'Москва',
       's2 bob dark round smile blush none hoodie:lime trousers:graphite sneakers:gray none none none cat:orange',
-      { backdrop: 'lime', pattern: 'coins', emoji: '🔥', frame: 'flame' }, { skills: ['SQL', 'Дашборды', 'Наставничество'], streak: 12, room: 'academy', x: 360 }),
+      { backdrop: 'lime', pattern: 'coins', emoji: '🔥', frame: 'flame' }, { skills: ['SQL', 'Дашборды', 'Наставничество'], room: 'academy', x: 360 }),
     P('irina', 'Ирина Ковалёва', 'f', 'Директор по аналитике', 'Розничный бизнес', 'Москва',
       's1 long dark lashes smile none none blazer:graphite trousers:graphite loafers:black none square none none',
       { backdrop: 'graphite', pattern: 'rings', emoji: '🎯', frame: 'lime' }, { skills: ['Стратегия', 'Аналитика', 'Команда'], room: 'team', x: 470 }),
     P('anna', 'Анна Смирнова', 'f', 'Ведущий специалист', 'Клиентский опыт · Контактный центр', 'Москва',
       's2 bob black round smile blush none hoodie:lime trousers:graphite sneakers:white none none none none',
-      { backdrop: 'lime', pattern: 'leaves', emoji: '📚', frame: 'choice' }, { skills: ['Обучение', 'Процессы', 'Регионы'], room: 'gallery', x: 760, winner: true, streak: 21 }),
+      { backdrop: 'lime', pattern: 'leaves', emoji: '📚', frame: 'choice' }, { skills: ['Обучение', 'Процессы', 'Регионы'], room: 'gallery', x: 760, winner: true }),
     P('dmitry', 'Дмитрий Козлов', 'm', 'Data Scientist', 'Розничный бизнес', 'Москва',
       's3 short brown round calm none stubble shirt:sky jeans:denim sneakers:gray none square none none',
       { backdrop: 'sky', pattern: 'dots', emoji: '🧠', frame: 'learning' }, { skills: ['Python', 'ML', 'Витрины данных'], room: 'lab', x: 960 }),
@@ -72,55 +72,58 @@
     P('ruslan', 'Руслан Каримов', 'm', 'Менеджер отделения', 'Сеть', 'Уфа',
       's4 side black happy grin none beard polo:navy trousers:beige sneakers:gray none none none none',
       { backdrop: 'sand', pattern: 'coins', emoji: '👋', frame: 'none' }, { skills: ['Клиенты', 'Продажи', 'Ипотека'], room: 'reception', x: 470 }),
+    P('eva', 'Ева Королёва', 'f', 'Специалист по вознаграждениям', 'HR · Вознаграждения и признание', 'Москва',
+      's2 ponytail ginger round smile blush none blazer:violet trousers:graphite loafers:black none round none none',
+      { backdrop: 'violet', pattern: 'hearts', emoji: '💜', frame: 'lime' }, { skills: ['Вознаграждения', 'Бюджет', 'Аналитика'] }),
   ];
 
   // Команда пользователя (виден в режиме руководителя). lastRec — дней с последнего признания от руководителя.
   const team = [
     P('aliya', 'Алия Нуриева', 'f', 'Аналитик', 'Аналитика розничного бизнеса', 'Казань',
       's3 long black big smile blush none sweater:lilac jeans:denim sneakers:violet none none none none',
-      { backdrop: 'violet', pattern: 'stars', emoji: '✨', frame: 'none' }, { skills: ['SQL', 'Python', 'Регионы'], lastRec: 3, streak: 9, qRu: 2500, room: 'team', x: 410 }),
+      { backdrop: 'violet', pattern: 'stars', emoji: '✨', frame: 'none' }, { skills: ['SQL', 'Python', 'Регионы'], lastRec: 3, qRu: 2500, room: 'team', x: 410 }),
     P('gleb', 'Глеб Орлов', 'm', 'Стажёр-аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's1 curly blonde big open none none tee:sky joggers:graphite sneakers:lime none none lanyard:lime none',
-      { backdrop: 'sky', pattern: 'dots', emoji: '🌱', frame: 'none' }, { skills: ['SQL', 'Excel'], lastRec: null, streak: 4, qRu: 0, isNew: true }),
+      { backdrop: 'sky', pattern: 'dots', emoji: '🌱', frame: 'none' }, { skills: ['SQL', 'Excel'], lastRec: null, qRu: 0, isNew: true }),
     P('ksenia', 'Ксения Белова', 'f', 'Старший аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's1 bob ginger round smirk freckles none shirt:white trousers:navy loafers:black none square none none',
-      { backdrop: 'peach', pattern: 'leaves', emoji: '📈', frame: 'none' }, { skills: ['Витрины', 'Наставничество'], lastRec: 12, streak: 17, qRu: 1000 }),
+      { backdrop: 'peach', pattern: 'leaves', emoji: '📈', frame: 'none' }, { skills: ['Витрины', 'Наставничество'], lastRec: 12, qRu: 1000 }),
     P('igor', 'Игорь Тарасов', 'm', 'BI-разработчик', 'Аналитика розничного бизнеса', 'Москва',
       's2 buzz dark calm calm none beard tee:graphite jeans:black boots:black none none none none',
-      { backdrop: 'graphite', pattern: 'rings', emoji: '🛠️', frame: 'none' }, { skills: ['Power BI', 'DAX'], lastRec: 41, streak: 6, qRu: 0 }),
+      { backdrop: 'graphite', pattern: 'rings', emoji: '🛠️', frame: 'none' }, { skills: ['Power BI', 'DAX'], lastRec: 41, qRu: 0 }),
     P('daria', 'Дарья Зайцева', 'f', 'Аналитик данных', 'Аналитика розничного бизнеса', 'Москва',
       's2 bun brown happy grin blush none turtleneck:cream skirt:graphite boots:black none none scarf:red none',
-      { backdrop: 'rose', pattern: 'hearts', emoji: '☕', frame: 'flame' }, { skills: ['Python', 'Статистика'], lastRec: 5, streak: 22, qRu: 2500 }),
+      { backdrop: 'rose', pattern: 'hearts', emoji: '☕', frame: 'flame' }, { skills: ['Python', 'Статистика'], lastRec: 5, qRu: 2500 }),
     P('nikita', 'Никита Волков', 'm', 'Data Engineer', 'Аналитика розничного бизнеса', 'Санкт-Петербург',
       's1 side brown round calm none stubble hoodie:sky joggers:graphite sneakers:gray none none headphones:graphite none',
-      { backdrop: 'sky', pattern: 'sparks', emoji: '🎧', frame: 'none' }, { skills: ['Airflow', 'Spark'], lastRec: 34, streak: 0, qRu: 0 }),
+      { backdrop: 'sky', pattern: 'sparks', emoji: '🎧', frame: 'none' }, { skills: ['Airflow', 'Spark'], lastRec: 34, qRu: 0 }),
     P('polina', 'Полина Кузнецова', 'f', 'Продуктовый аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's1 ponytail blonde round smile blush none polo:mint jeans:denim sneakers:white none none none cat:gray',
-      { backdrop: 'mint', pattern: 'coins', emoji: '🧩', frame: 'none' }, { skills: ['A/B-тесты', 'Продукт'], lastRec: 18, streak: 11, qRu: 1000 }),
+      { backdrop: 'mint', pattern: 'coins', emoji: '🧩', frame: 'none' }, { skills: ['A/B-тесты', 'Продукт'], lastRec: 18, qRu: 1000 }),
     P('roman', 'Роман Егоров', 'm', 'Аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's3 short black wink smile none none sweater:red trousers:graphite sneakers:gray none none none none',
-      { backdrop: 'peach', pattern: 'stars', emoji: '🎲', frame: 'none' }, { skills: ['SQL', 'Отчётность'], lastRec: 52, streak: 3, qRu: 0 }),
+      { backdrop: 'peach', pattern: 'stars', emoji: '🎲', frame: 'none' }, { skills: ['SQL', 'Отчётность'], lastRec: 52, qRu: 0 }),
     P('sofia', 'София Алексеева', 'f', 'Аналитик · Регионы', 'Аналитика розничного бизнеса', 'Екатеринбург',
       's4 afro black big smile none none tee:violet jeans:denim sneakers:lime none round none none',
-      { backdrop: 'violet', pattern: 'dots', emoji: '🗺️', frame: 'none' }, { skills: ['Регионы', 'Геоаналитика'], lastRec: 8, streak: 14, qRu: 1000 }),
+      { backdrop: 'violet', pattern: 'dots', emoji: '🗺️', frame: 'none' }, { skills: ['Регионы', 'Геоаналитика'], lastRec: 8, qRu: 1000 }),
     P('egor', 'Егор Смирнов', 'm', 'Ведущий аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's2 short brown round smile none stubble shirt:sky trousers:beige loafers:brown none none tie:navy none',
-      { backdrop: 'sand', pattern: 'rings', emoji: '🎯', frame: 'flame' }, { skills: ['Модели оттока', 'SQL'], lastRec: 2, streak: 26, qRu: 2500 }),
+      { backdrop: 'sand', pattern: 'rings', emoji: '🎯', frame: 'flame' }, { skills: ['Модели оттока', 'SQL'], lastRec: 2, qRu: 2500 }),
     P('marina', 'Марина Павлова', 'f', 'Аналитик рисков', 'Аналитика розничного бизнеса', 'Москва',
       's5 long black lashes calm none none blazer:violet trousers:graphite loafers:black none none none none',
-      { backdrop: 'rose', pattern: 'leaves', emoji: '🌙', frame: 'none' }, { skills: ['Риски', 'Скоринг'], lastRec: 37, streak: 8, qRu: 0 }),
+      { backdrop: 'rose', pattern: 'leaves', emoji: '🌙', frame: 'none' }, { skills: ['Риски', 'Скоринг'], lastRec: 37, qRu: 0 }),
     P('anton', 'Антон Григорьев', 'm', 'Аналитик сети', 'Аналитика розничного бизнеса', 'Самара',
       's2 short ginger round grin freckles none polo:white jeans:denim sneakers:gray cap:navy none none none',
-      { backdrop: 'lime', pattern: 'coins', emoji: '⚽', frame: 'none' }, { skills: ['Сеть', 'Excel'], lastRec: 25, streak: 5, qRu: 1000 }),
+      { backdrop: 'lime', pattern: 'coins', emoji: '⚽', frame: 'none' }, { skills: ['Сеть', 'Excel'], lastRec: 25, qRu: 1000 }),
     P('yulia', 'Юлия Романова', 'f', 'Аналитик CX', 'Аналитика розничного бизнеса', 'Ростов-на-Дону',
       's2 bob pink round smile blush none tee:white skirt:lime sneakers:violet none round none none',
-      { backdrop: 'rose', pattern: 'hearts', emoji: '💬', frame: 'none' }, { skills: ['CX', 'Опросы'], lastRec: 61, streak: 2, qRu: 0 }),
+      { backdrop: 'rose', pattern: 'hearts', emoji: '💬', frame: 'none' }, { skills: ['CX', 'Опросы'], lastRec: 61, qRu: 0 }),
     P('kirill', 'Кирилл Медведев', 'm', 'Аналитик', 'Аналитика розничного бизнеса', 'Москва',
       's6 buzz black round smile none none hoodie:violet jeans:black sneakers:white none none none none',
-      { backdrop: 'violet', pattern: 'rings', emoji: '🔥', frame: 'flame' }, { skills: ['Python', 'Визуализация'], lastRec: 14, streak: 19, qRu: 1000 }),
+      { backdrop: 'violet', pattern: 'rings', emoji: '🔥', frame: 'flame' }, { skills: ['Python', 'Визуализация'], lastRec: 14, qRu: 1000 }),
     P('liliya', 'Лилия Хасанова', 'f', 'Аналитик · Регионы', 'Аналитика розничного бизнеса', 'Уфа',
       's3 bun black round smile blush none shirt:mint trousers:graphite loafers:black none none none none',
-      { backdrop: 'mint', pattern: 'stars', emoji: '🌸', frame: 'none' }, { skills: ['Регионы', 'Excel'], lastRec: 6, streak: 10, qRu: 1500 }),
+      { backdrop: 'mint', pattern: 'stars', emoji: '🌸', frame: 'none' }, { skills: ['Регионы', 'Excel'], lastRec: 6, qRu: 1500 }),
   ];
 
   // Достижения и благодарности коллег для профилей
@@ -321,12 +324,12 @@
   };
 
   const feed = [
-    { from: 'dmitry', to: 'anna', cat: 'learning', what: 'Инструкция по новому процессу витрины', help: 'Разобрались за день, а не за неделю', ago: 0.15 },
-    { from: 'aliya', to: 'maria', cat: 'result', what: 'Помогла собрать дашборд оттока к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1 },
+    { from: 'dmitry', to: 'anna', cat: 'learning', what: 'Инструкция по новому процессу витрины', help: 'Разобрались за день, а не за неделю', ago: 0.15, via: 'chat' },
+    { from: 'aliya', to: 'maria', cat: 'result', what: 'Помогла собрать дашборд оттока к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1, via: 'chat' },
     { from: 'timur', to: 'pavel', cat: 'result', what: 'Поднял тестовый стенд ночью перед релизом', help: 'Релиз прошёл без простоя', ago: 1.4 },
     { from: 'kamila', to: 'maxim', cat: 'enjoyment', what: 'Настольные игры по пятницам', help: 'Команда выдохнула после квартала', ago: 2 },
     { from: 'natalia', to: 'vera', cat: 'learning', what: 'Курс по сложным звонкам', help: 'Эскалаций стало меньше', ago: 3 },
-    { from: 'ksenia', to: 'gleb', cat: 'learning', what: 'FAQ для стажёров по витринам', help: 'Новенькие стартуют на третий день', ago: 4 },
+    { from: 'ksenia', to: 'gleb', cat: 'learning', what: 'FAQ для стажёров по витринам', help: 'Новенькие стартуют на третий день', ago: 4, via: 'chat' },
   ];
 
   const finalists = {
@@ -379,6 +382,27 @@
     ],
   };
 
+  // Сводка программы для администратора. Суммы — млн ₽ и млн единиц валюты, по финансовой модели решения.
+  const admin = {
+    year: 2026,
+    kpi: { coverage: 41, coverageBase: 31, median: 6, csi: 4.71, csiGoal: 4.85, onTime: 96 },
+    budget: { total: 30, paid: 21.4, orders: 0.9, reserve: 3 },
+    window: { name: 'Ноябрьское окно', cap: 2.25, used: 0.62, queue: 318 },
+    stock: { start: 32, now: 26.8, target: 25 },
+    funds: 9.6,
+    emission: [['Признание руководителей', 58.4, 70], ['Стаж и важные даты', 19.2, 25], ['Инициативы команд', 3.4, 5]],
+    signals: [
+      { id: 'sg1', who: ['pavel', 'timur'], title: 'Встречные переводы', text: '6 переводов Коинов в паре за месяц', detail: 'Павел и Тимур шесть раз за месяц перевели друг другу одинаковые суммы.' },
+      { id: 'sg2', who: ['ruslan'], title: 'Всплеск в конце квартала', text: '72% фонда за последние 3 дня', detail: 'Руслан выдал почти весь квартальный фонд в последние три дня квартала.' },
+      { id: 'sg3', who: ['artem'], title: 'Узкий круг', text: '80% фонда — двум сотрудникам', detail: '80% квартальных наград Артёма получили два человека из команды в 14 сотрудников.' },
+    ],
+    requests: [
+      { id: 'rq1', from: 'natalia', team: 'Контактный центр · Ростов', amount: 20000, what: 'Наставничество 12 новичков в ноябре' },
+      { id: 'rq2', from: 'sergey', team: 'Сообщество «Кибергигиена»', amount: 15000, what: 'Квиз по безопасности для 40 отделений' },
+      { id: 'rq3', from: 'maxim', team: 'Кредитные карты', amount: 30000, what: 'Начисления за просмотр новостей продукта' },
+    ],
+  };
+
   // Тестовые аккаунты демо-стенда. У каждого свой стартовый баланс, награды, задачи и прогресс.
   const teamIds = team.map((p) => p.id);
   const accounts = [
@@ -411,7 +435,7 @@
         { id: 't2', text: 'Ревью дашборда Алии', tag: 'Трекер · ANL-479' },
         { id: 't3', text: 'Созвон с регионами: план на ноябрь', tag: 'Календарь · 16:00' },
       ],
-      notifs: [{ id: 'n-th-aliya', ic: 'heart', go: '#/profile/me', ago: 1, text: 'Алия Нуриева поблагодарила вас за дашборд оттока' }],
+      notifs: [{ id: 'n-th-aliya', ic: 'heart', go: '#/profile/me', ago: 1, text: 'Алия Нуриева поблагодарила вас в рабочем чате' }],
     },
     {
       id: 'gleb', person: 'gleb', login: 'g.orlov@otp-demo', badge: 'Новый сотрудник',
@@ -433,7 +457,7 @@
         { id: 't2', text: 'Собрать первую выгрузку по оттоку', tag: 'Трекер · ANL-501' },
         { id: 't3', text: 'Встреча с наставником Ксенией', tag: 'Календарь · 15:00' },
       ],
-      notifs: [{ id: 'n-th-ksenia', ic: 'heart', go: '#/profile/me', ago: 4, text: 'Ксения Белова поблагодарила вас за FAQ для стажёров' }],
+      notifs: [{ id: 'n-th-ksenia', ic: 'heart', go: '#/profile/me', ago: 4, text: 'Ксения Белова поблагодарила вас в рабочем чате' }],
     },
     {
       id: 'anna', person: 'anna', login: 'a.smirnova@otp-demo', badge: 'Сотрудник · вклад месяца',
@@ -463,10 +487,34 @@
       ],
       notifs: [{ id: 'n-win', ic: 'trophy', go: '#/vote', ago: 0, text: 'Ваш вклад победил в «Выборе коллег» · Learning' }],
     },
+    {
+      id: 'eva', person: 'eva', login: 'e.koroleva@otp-demo', badge: 'HR · администратор',
+      about: 'Бюджет и обязательства программы, сигналы на проверку, запросы команд на Коины',
+      canManage: false, canAdmin: true, team: ['olga'], managerId: null,
+      start: {
+        coin: 4200, ru: 0, streak: 6, game: 0, petName: 'Сальдо', petMood: 70, owned: [],
+        pending: [
+          { id: 'pe1', kind: 'event', tier: 'Стаж 5 лет', amount: 5000, cur: 'coin', from: null, text: '5 лет в ОТП — спасибо, что вы с нами', ago: 0, room: 'reception' },
+        ],
+        history: [
+          { id: 'he1', ago: 20, title: 'Сертификат «Кофейня» 500 ₽', src: 'Магазин', amt: -2500, cur: 'coin' },
+          { id: 'he2', ago: 34, title: 'Подарок коллеги · Ольга Петрова', src: 'Подарок коллеги', amt: 300, cur: 'coin' },
+        ],
+        orders: [
+          { id: 'o-1031', name: 'Сертификат «Кофейня» 500 ₽', price: 2500, cur: 'coin', status: 'done', ago: 20, kind: 'cert' },
+        ],
+      },
+      tasks: [
+        { id: 't1', text: 'Утвердить ёмкость декабрьского окна', tag: 'Программа · до 25 ноября' },
+        { id: 't2', text: 'Сверить оплаты с закупками за октябрь', tag: 'ERP · закупки' },
+        { id: 't3', text: 'Калибровка наград с HRBP', tag: 'Календарь · 14:00' },
+      ],
+      notifs: [{ id: 'n-adm', ic: 'shield', go: '#/admin', ago: 0, text: 'Сигналы и запросы команд ждут решения' }],
+    },
   ];
 
   OM.DATA = {
     mk, cats, people, team, ach, thanks, appearance, items, emojis, rooms, stories, ideas, mentors,
-    shop, feed, finalists, results, awardTiers, bonusTiers, manager, accounts,
+    shop, feed, finalists, results, awardTiers, bonusTiers, manager, admin, accounts,
   };
 })();

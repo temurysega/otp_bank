@@ -14,6 +14,9 @@
     cancelled: ['Отменён', 0],
   };
 
+  // Оценка после выдачи — из неё складывается CSI программы
+  const rate = (o) => `<div class="rate mt-12"><span class="small muted">${o.rating ? 'Ваша оценка' : 'Оцените заказ'}</span><span class="rate-stars">${[5, 4, 3, 2, 1].map((n) => `<button class="rate-star ${o.rating >= n ? 'on' : ''}" data-rate="${o.id}" data-n="${n}" ${o.rating ? 'disabled' : ''} aria-label="${n} из 5">${OM.icon('star', 20)}</button>`).join('')}</span></div>`;
+
   function orders() {
     const list = S().orders;
     if (!list.length) return `<div class="empty"><span class="emoji">🛍️</span>Заказов пока нет</div>`;
@@ -24,6 +27,7 @@
           <div class="row-wrap"><b style="font-weight:500">${esc(o.name)}</b><span class="badge ${o.status === 'done' ? 'badge-soft' : o.status === 'cancelled' ? 'badge-gray' : 'badge-warn'}">${label}</span></div>
           <div class="small muted mt-4">${esc(o.id)} · ${OM.when(o.t)}${o.status === 'queue' ? ` · №${o.place} в очереди` : ''}${o.size ? ' · размер ' + esc(o.size) : ''}</div>
           ${o.status !== 'cancelled' ? `<div class="order-status">${['Резерв', 'Подтверждён', 'Выдан'].map((_, i) => `<i class="${i < lvl + (o.status === 'queue' ? 1 : 0) ? 'on' : ''}"></i>`).join('')}</div><div class="row small muted mt-4" style="justify-content:space-between"><span>Резерв</span><span>Подтверждён</span><span>Выдан</span></div>` : ''}
+          ${o.status === 'done' ? rate(o) : ''}
         </div>
         <div class="col" style="align-items:flex-end;gap:8px">
           <span class="amt">${OM.fmt(o.price)} ${OM.coin(o.cur, 22)}</span>
@@ -59,7 +63,7 @@
             <div class="card-head"><div class="card-title">Ждут получения</div>${s.pending.length > 1 ? `<button class="btn btn-primary btn-sm" data-act="claimAll">Забрать всё</button>` : ''}</div>
             ${s.pending.length ? s.pending.map((p) => {
               const from = p.from ? OM.person(p.from) : null;
-              return `<div class="pending-row" style="color:var(--ink)"><div class="grow"><div class="small muted">${p.kind === 'award' ? 'От ' + esc(from.name) + ' · ' + esc(p.tier) : 'Важная дата'}</div><div style="font-weight:500;margin-top:2px">${esc(p.text)}</div></div><div class="col" style="align-items:flex-end;gap:8px"><span class="amt">+${OM.fmt(p.amount)} ${OM.coin(p.cur, 22)}</span><button class="btn btn-primary btn-sm btn-caps" data-act="claim" data-id="${p.id}">Забрать</button></div></div>`;
+              return `<div class="pending-row" style="color:var(--ink)"><div class="grow"><div class="small muted">${p.kind === 'award' ? 'От ' + esc(from.name) + ' · ' + esc(p.tier) : 'Важная дата · HR-система'}</div><div style="font-weight:500;margin-top:2px">${esc(p.text)}</div></div><div class="col" style="align-items:flex-end;gap:8px"><span class="amt">+${OM.fmt(p.amount)} ${OM.coin(p.cur, 22)}</span><button class="btn btn-primary btn-sm btn-caps" data-act="claim" data-id="${p.id}">Забрать</button></div></div>`;
             }).join('') : `<div class="empty" style="color:rgba(255,255,255,.7)"><span class="emoji">✅</span>Всё получено</div>`}
           </div>
         </div>
@@ -104,6 +108,8 @@
       el.addEventListener('click', (e) => {
         const f = e.target.closest('[data-filter]');
         if (f) { filter = f.dataset.filter; el.innerHTML = OM.views.bonuses.render(); return; }
+        const rt = e.target.closest('[data-rate]');
+        if (rt) { OM.store.rateOrder(rt.dataset.rate, +rt.dataset.n); OM.toast('Спасибо за оценку', { icon: 'star' }); return; }
         const sh = e.target.closest('[data-shoptab]');
         if (sh) OM.shopTab = sh.dataset.shoptab;
         const c = e.target.closest('[data-do-conv]');

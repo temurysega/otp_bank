@@ -1,4 +1,4 @@
-/* Каркас: шапка в стиле otpbank.ru, вход и выход, переключение ролей, уведомления, меню, роутер. */
+/* Каркас: шапка в стиле otpbank.ru, вход и выход, уведомления, меню, роутер. */
 (function () {
   'use strict';
   const OM = window.OM;
@@ -13,9 +13,12 @@
     ['colleagues', 'Коллеги', 'people'],
     ['vote', 'Выбор коллег', 'vote'],
     ['bonuses', 'Бонусы', 'gift'],
-    ['team', 'Команда', 'chart', true],
+    ['team', 'Команда', 'chart', 'manage'],
+    ['admin', 'Программа', 'shield', 'admin'],
   ];
   const TAB = ['home', 'office', 'wardrobe', 'bonuses'];
+  // Разделы руководителя и администратора видят только их аккаунты
+  const allowed = (n) => !n[3] || (n[3] === 'admin' ? OM.account.canAdmin : OM.account.canManage);
 
   const $top = document.getElementById('topbar');
   const $head = document.getElementById('header');
@@ -34,7 +37,7 @@
     });
     OM.account.notifs.forEach((n) => out.push(Object.assign({ t: Date.now() - n.ago * 864e5 }, n)));
     if (s.stage === 'voting') out.push({ id: 'n-vote', ic: 'vote', go: '#/vote', t: Date.now() - 2 * 864e5, text: '«Выбор коллег»: голосование открыто до 25-го' });
-    s.orders.filter((o) => o.status === 'done' && o.done).slice(0, 2).forEach((o) => out.push({ id: 'n-' + o.id, ic: 'bag', go: '#/bonuses', t: o.done, text: `Заказ «${esc(o.name)}» выдан` }));
+    s.orders.filter((o) => o.status === 'done' && o.done).slice(0, 2).forEach((o) => out.push({ id: 'n-' + o.id, ic: 'bag', go: '#/bonuses', t: o.done, text: `Заказ «${esc(o.name)}» выдан${o.rating ? '' : ' — оцените его'}` }));
     if (OM.account.canManage && s.mgr.reviews.length) out.push({ id: 'n-rv-' + s.mgr.reviews.length, ic: 'chart', go: '#/team', t: Date.now() - 3 * 36e5, text: `Номинации вашей команды ждут проверки: ${s.mgr.reviews.length}` });
     return out.sort((a, b) => b.t - a.t);
   }
@@ -52,7 +55,7 @@
     $head.className = 'header' + (window.scrollY > 4 ? ' scrolled' : '');
     $head.innerHTML = `<div class="container">
       <a class="logo" href="#/home" aria-label="ОТП Мания — главная">${OM.logo()}<span class="logo-word"><b>отп</b><i>мания</i></span></a>
-      <nav class="nav" aria-label="Разделы">${NAV.filter((n) => !n[3] || OM.account.canManage).map(([id, name]) => `<a href="#/${id}" class="${route === id || (route === 'profile' && id === 'colleagues') ? 'on' : ''}">${name}${id === 'bonuses' && s.pending.length ? '<span class="dot" aria-label="есть награды"></span>' : ''}</a>`).join('')}</nav>
+      <nav class="nav" aria-label="Разделы">${NAV.filter(allowed).map(([id, name]) => `<a href="#/${id}" class="${route === id || (route === 'profile' && id === 'colleagues') ? 'on' : ''}">${name}${id === 'bonuses' && s.pending.length ? '<span class="dot" aria-label="есть награды"></span>' : ''}</a>`).join('')}</nav>
       <div class="header-right">
         <a class="bal-pill" href="#/bonuses" data-bal="coin" title="Коины">${OM.coin('coin', 26)}<span class="bal-num tnum">${OM.fmt(s.balance.coin)}</span></a>
         <a class="bal-pill ru" href="#/bonuses" data-bal="ru" title="РуКоины">${OM.coin('ru', 26)}<span class="bal-num tnum">${OM.fmt(s.balance.ru)}</span></a>
@@ -77,7 +80,7 @@
     if (!OM.account && name !== 'login') { location.replace('#/login'); return; }
     if (name === 'login' && OM.account) OM.logout();
     if (!OM.views[name]) name = 'home';
-    if (name === 'team' && !OM.account.canManage) { location.replace('#/home'); return; }
+    if ((name === 'team' && !OM.account.canManage) || (name === 'admin' && !OM.account.canAdmin)) { location.replace('#/home'); return; }
     OM.modal.closeAll();
     OM.closeMenu();
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
@@ -198,7 +201,7 @@
     if (!more) return;
     e.preventDefault();
     e.stopPropagation();
-    const items = NAV.filter((n) => !TAB.includes(n[0]) && (!n[3] || OM.account.canManage));
+    const items = NAV.filter((n) => !TAB.includes(n[0]) && allowed(n));
     const m = OM.openMenu(more, items.map(([id, name, ic]) => `<button class="menu-item" data-go="#/${id}">${OM.icon(ic, 18)} ${name}</button>`).join('') +
       `<div class="menu-sep"></div><button class="menu-item" data-go="#/login">${OM.icon('logout', 18)} Выйти</button>`, (mm) => {
       mm.addEventListener('click', (ev) => { const g = ev.target.closest('[data-go]'); if (g) { OM.closeMenu(); if (g.dataset.go === '#/login') signOut(); else location.hash = g.dataset.go; } });

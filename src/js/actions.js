@@ -61,7 +61,7 @@
         <div class="field"><span class="field-label">Кто увидит</span><div class="seg" data-part="vis">${[['public', 'Все'], ['team', 'Команда'], ['private', 'Лично']].map(([v, n]) => `<button type="button" class="${st.vis === v ? 'on' : ''}" data-vis="${v}">${n}</button>`).join('')}</div></div>
         <label class="check"><input type="checkbox" data-in="nominate"><span>Номинировать на «Выбор коллег»</span></label>
       </div>
-      <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send>${OM.icon('send', 18)} Отправить</button></div>`;
+      <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send>${OM.icon('send', 18)} Отправить</button><span class="small muted via" style="align-self:center">${OM.icon('chat', 16)} или /спасибо в рабочем чате</span></div>`;
     const toPart = () => (st.to
       ? chosenHtml(OM.person(st.to), 'data-change')
       : `<div class="search"><input class="input" data-in="q" placeholder="Имя или команда" value="${esc(st.q)}" autofocus>${OM.icon('search', 18)}</div><div class="picker mt-8" data-part="list">${pickerHtml(st.q)}</div>`);
@@ -185,7 +185,7 @@
       label: 'Награда',
       html: `<div style="text-align:center">
         <div class="reward-gift" style="width:84px;height:84px;border-radius:24px;margin:0 auto">${OM.icon('gift', 40, 1.8)}</div>
-        <div class="eyebrow mt-20">${p.kind === 'award' ? esc(p.tier) : 'Важная дата'}</div>
+        <div class="eyebrow mt-20">${p.kind === 'award' ? esc(p.tier) : 'Важная дата · HR-система'}</div>
         <div class="h2 mt-8" style="display:flex;align-items:center;justify-content:center;gap:10px">+${OM.fmt(p.amount)} ${OM.coin(p.cur, 34)}</div>
         <div class="muted mt-4">${OM.curName(p.cur, p.amount)}</div>
         <div class="story mt-20" style="text-align:left">
@@ -214,7 +214,7 @@
       label: p.name,
       html: `${OM.tgCard(p, { size: 120, h: 300, actions: `<a class="btn btn-primary" href="#/profile/${p.id}" data-close>Профиль</a>${p.id !== 'me' ? `<button class="btn btn-secondary" data-act="thank" data-to="${p.id}">${OM.icon('heart', 18)} Поблагодарить</button>` : ''}` })}
         ${ach ? `<div class="ach mt-16" style="background:var(--surface)">${OM.catBadge(ach.cat)}<div class="ach-title">${esc(ach.title)}</div><div class="ach-text small">${esc(ach.what)}</div></div>` : ''}
-        <div class="row mt-16 small muted">${OM.icon('flame', 16)} Стрик ${OM.streakOf(p.id)} · ${OM.icon('play', 14)} Рекорд ${OM.fmt(OM.gameBest(p.id))}</div>`,
+        <div class="row mt-16 small muted">${OM.icon('play', 14)} Рекорд забега ${OM.fmt(OM.gameBest(p.id))}</div>`,
       onMount(el) {
         el.addEventListener('click', (e) => { if (e.target.closest('[data-act="thank"]')) OM.modal.close(); });
       },

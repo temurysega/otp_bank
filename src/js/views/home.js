@@ -42,6 +42,25 @@
   }
 
   const sec = {
+    // Администратору — что ждёт решения и сколько свободно в бюджете
+    adm() {
+      const s = S();
+      const A = D.admin;
+      const b = A.budget;
+      const sig = A.signals.filter((x) => !s.adm.signals[x.id]).length;
+      const req = A.requests.filter((x) => !s.adm.requests[x.id]).length;
+      return `<div class="mgr-banner mt-20" data-sec="adm">
+        <span class="way-n" style="width:44px;height:44px;flex:none">${OM.icon('shield', 20)}</span>
+        <b class="grow" style="font-weight:500;font-size:17px;min-width:160px">Программа</b>
+        <div class="mgr-stats">
+          <div><b>${sig}</b><span class="small muted">${OM.plural(sig, ['сигнал', 'сигнала', 'сигналов'])}</span></div>
+          <div><b>${req}</b><span class="small muted">${OM.plural(req, ['запрос', 'запроса', 'запросов'])}</span></div>
+          <div><b>${OM.num(b.total - b.paid - b.orders - b.reserve)} млн ₽</b><span class="small muted">свободно</span></div>
+        </div>
+        <a class="btn btn-primary" href="#/admin">Открыть ${OM.icon('arrow', 16)}</a>
+      </div>`;
+    },
+
     // Руководителю сразу видно, что ждёт его решения, и куда идти
     mgr() {
       const s = S();
@@ -101,7 +120,7 @@
         </div>
         ${pend.length ? pend.map((p) => {
           const from = p.from ? OM.person(p.from) : null;
-          return `<div class="reward-call"><div class="reward-gift">${OM.icon('gift', 24)}</div><div class="grow"><b>+${OM.fmt(p.amount)} ${OM.curName(p.cur, p.amount)}</b><span>${p.kind === 'award' ? esc(p.tier) + ' · ' + esc(from.name) : esc(p.text)}</span></div><button class="btn btn-primary btn-sm" data-act="claim" data-id="${p.id}">Забрать</button></div>`;
+          return `<div class="reward-call"><div class="reward-gift">${OM.icon('gift', 24)}</div><div class="grow"><b>+${OM.fmt(p.amount)} ${OM.curName(p.cur, p.amount)}</b><span>${p.kind === 'award' ? esc(p.tier) + ' · ' + esc(from.name) : esc(p.tier) + ' · HR-система'}</span></div><button class="btn btn-primary btn-sm" data-act="claim" data-id="${p.id}">Забрать</button></div>`;
         }).join('') : `<div class="try-note">${OM.icon('check', 18)}<span>Все награды получены</span></div>`}
       </div>`;
     },
@@ -195,7 +214,7 @@
           return `<div class="feed-item">${OM.ava(a, 44)}<div class="grow">
             <div class="feed-text"><a href="#/profile/${a.id}"><b>${esc(a.id === 'me' ? 'Вы' : a.name)}</b></a> → <a href="#/profile/${b.id}"><b>${esc(b.id === 'me' ? 'вам' : b.name)}</b></a></div>
             <div class="feed-quote">«${esc(f.what)}»${f.help ? ` — <span class="muted">${esc(f.help)}</span>` : ''}</div>
-            <div class="feed-meta">${OM.catBadge(f.cat)}<span>${OM.when(f.t)}</span>${b.id !== 'me' && a.id !== 'me' ? `<button class="link" data-act="thank" data-to="${b.id}" style="font-size:13px">Тоже поблагодарить</button>` : ''}</div>
+            <div class="feed-meta">${OM.catBadge(f.cat)}<span>${OM.when(f.t)}</span>${f.via === 'chat' ? `<span class="via">${OM.icon('chat', 14)} рабочий чат</span>` : ''}${b.id !== 'me' && a.id !== 'me' ? `<button class="link" data-act="thank" data-to="${b.id}" style="font-size:13px">Тоже поблагодарить</button>` : ''}</div>
           </div></div>`;
         }).join('')}</div>
       </div>`;
@@ -217,6 +236,7 @@
         </div>
         <div class="hero-grid">${sec.hero()}${sec.balance()}</div>
         ${OM.account.canManage ? sec.mgr() : ''}
+        ${OM.account.canAdmin ? sec.adm() : ''}
         <div class="grid g-main mt-20">
           <div class="card runner-card">${sec.gamehead()}<div class="runner-wrap" tabindex="0" aria-label="Игра «Забег»: пробел — прыжок"><canvas></canvas><div class="runner-overlay"></div></div>${sec.gamefoot()}</div>
           ${sec.streak()}

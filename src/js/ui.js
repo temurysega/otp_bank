@@ -6,6 +6,7 @@
 
   // ---------- форматирование ----------
   OM.fmt = (n) => Math.round(n).toLocaleString('ru-RU');
+  OM.num = (n, digits = 1) => n.toLocaleString('ru-RU', { maximumFractionDigits: digits });
   OM.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   OM.plural = (n, forms) => {
     const a = Math.abs(n) % 100, b = a % 10;
@@ -65,6 +66,7 @@
     target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>',
     paw: '<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 11.5c-3 0-5.5 3.7-5.5 6 0 1.6 1.4 2.5 3 2.5 1 0 1.6-.6 2.5-.6s1.5.6 2.5.6c1.6 0 3-.9 3-2.5 0-2.3-2.5-6-5.5-6Z"/>',
     send: '<path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/>',
+    chat: '<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16H10l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Z"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     party: '<path d="M4 20 8.5 7.5 16.5 15.5 4 20Z"/><path d="M14 4.5c.5 1-.1 2-1 2.5M19.5 10c-1-.5-2 .1-2.5 1M17 3.5l.6 1.3M20.5 7l-1.3.6"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6L12 3Z"/>',

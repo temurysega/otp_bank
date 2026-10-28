@@ -63,7 +63,6 @@
 
       const byMonth = M.byMonth.map((m, i) => (i === M.byMonth.length - 1 ? [m[0], s.mgr.qAwarded] : m));
       const covSeries = M.coverage.map((v, i) => [`${i + 1} нед`, i === M.coverage.length - 1 ? Math.round(cov.pct * 100) : v]);
-      const teamSorted = D.team.slice().sort((a, b) => OM.streakOf(b.id) - OM.streakOf(a.id));
 
       return `<div class="container">
         <div class="page-head"><div><h1 class="h1">Моя команда</h1><div class="muted mt-8">${esc(M.teamName)} · ${D.team.length} человек</div></div>
@@ -71,7 +70,7 @@
 
         <div class="card card-lime" style="padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
           <span class="way-n" style="background:#222;color:var(--lime);width:42px;height:42px">${OM.icon('spark', 20)}</span>
-          <div class="grow" style="min-width:200px"><b style="font-weight:500">«Витрина оттока v2» закрыта</b><div class="small">Отметьте участников</div></div>
+          <div class="grow" style="min-width:200px"><b style="font-weight:500">«Витрина оттока v2» закрыта</b><div class="small">Трекер задач · отметьте участников</div></div>
           <div class="row-wrap">${['aliya', 'egor', 'daria'].map((id) => { const p = OM.person(id); return `<button class="btn btn-dark btn-sm" data-act="award" data-who="${id}" style="padding-left:6px">${OM.ava(p, 26, { title: false, frame: false })} ${esc(OM.firstName(p))}</button>`; }).join('')}</div>
         </div>
 
@@ -102,7 +101,7 @@
         <div class="grid g-2 mt-20">
           <div class="card" id="quiet">
             <div class="card-head"><div><div class="card-title">Давно без признания</div><div class="card-sub">Больше 30 дней</div></div><span class="badge badge-warn">${quiet.length}</span></div>
-            ${quiet.length ? `<div class="list">${quiet.map(({ p, r }) => `<div class="list-item"><div class="person-row grow">${OM.ava(p, 40)}<div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)} · стрик ${OM.streakOf(p.id)}</div></div></div>
+            ${quiet.length ? `<div class="list">${quiet.map(({ p, r }) => `<div class="list-item"><div class="person-row grow">${OM.ava(p, 40)}<div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}</div></div></div>
               <span class="badge ${r == null ? 'badge-blue' : 'badge-warn'}">${r == null ? 'ещё не было' : days(r)}</span>
               <button class="btn btn-xs btn-dark" data-act="award" data-who="${p.id}">Наградить</button><button class="btn btn-xs btn-secondary" data-act="thank" data-to="${p.id}" title="Поблагодарить">${OM.icon('heart', 14)}</button></div>`).join('')}</div>` : `<div class="empty"><span class="emoji">🎉</span>Все отмечены</div>`}
           </div>
@@ -135,24 +134,21 @@
               OM.charts.bars({ data: M.ttr, color: '#62AEF2', fmt: (v) => v + ' ' + OM.plural(v, ['награда', 'награды', 'наград']), tick: (v) => String(Math.round(v)), label: 'Дней от вклада до награды', h: 210 }),
               OM.charts.table(['Дней', 'Наград'], M.ttr.map((t) => [t[0], t[1]])))}
           </div>
-          <div class="grid g-main mt-20">
+          <div class="mt-20">
             ${chartCard('heat', 'Признание по людям', '12 недель',
               OM.charts.heat(D.team.map((p, i) => ({ name: p.name, head: `${OM.ava(p, 22, { title: false })}<span style="overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</span>`, values: heatValues(p, i) })), Array.from({ length: 12 }, (_, i) => (i % 3 === 0 || i === 11 ? (i === 11 ? 'сейчас' : `−${11 - i}`) : ''))),
               OM.charts.table(['Сотрудник', 'Признаний за 12 недель'], D.team.map((p, i) => [esc(p.name), heatValues(p, i).reduce((a, b) => a + b, 0)])))}
-            <div class="card"><div class="card-head"><div class="card-title">Стрики задач</div></div>
-              ${teamSorted.map((p) => { const st = OM.streakOf(p.id); return `<div class="mt-12"><div class="bar-label"><span class="row" style="gap:8px">${OM.ava(p, 22, { title: false })}${esc(p.name.split(' ')[0])} ${esc(p.name.split(' ')[1][0])}.</span><span class="tnum">${st ? OM.icon('flame', 13) : ''} ${st}</span></div><div class="bar bar-on-white bar-thin"><i style="width:${Math.min(100, (st / 30) * 100)}%;background:${st >= 14 ? 'var(--ink)' : '#A2A7AE'}"></i></div></div>`; }).join('')}
-            </div>
           </div>
         </section>
 
         <section class="section">
           <div class="section-head"><h2 class="h2">Состав команды</h2></div>
           <div class="card" style="padding:8px 16px"><div class="tbl-wrap"><table class="tbl">
-            <thead><tr><th>Сотрудник</th><th class="hide-s">Признание</th><th class="num hide-s">Стрик</th><th class="num hide-s">РуКоины</th><th></th></tr></thead>
+            <thead><tr><th>Сотрудник</th><th class="hide-s">Признание</th><th class="num hide-s">РуКоины</th><th></th></tr></thead>
             <tbody>${D.team.map((p) => { const r = OM.store.teamRec(p); const q = (p.qRu || 0) + s.mgr.awards.filter((a) => a.who === p.id).reduce((a, b) => a + b.amount, 0); return `<tr>
               <td><a class="person-row" href="#/profile/${p.id}">${OM.ava(p, 34)}<div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="rl hide-s">${esc(p.role)} · ${esc(p.city)}</div><div class="rl show-s">${r == null ? 'ещё без признания' : r === 0 ? 'сегодня' : days(r) + ' назад'}</div></div></a></td>
               <td class="hide-s">${r == null ? '<span class="badge badge-blue">ещё не было</span>' : r > 30 ? `<span class="badge badge-warn">${days(r)} назад</span>` : r === 0 ? '<span class="badge badge-soft">сегодня</span>' : `<span class="muted">${days(r)} назад</span>`}</td>
-              <td class="num hide-s">${OM.streakOf(p.id)}</td><td class="num hide-s">${OM.fmt(q)}</td>
+              <td class="num hide-s">${OM.fmt(q)}</td>
               <td class="num"><button class="btn btn-xs btn-secondary" data-act="award" data-who="${p.id}" title="Наградить" aria-label="Наградить"><span class="show-s">${OM.icon('gift', 16)}</span><span class="hide-s">Наградить</span></button></td></tr>`; }).join('')}</tbody>
           </table></div></div>
         </section>

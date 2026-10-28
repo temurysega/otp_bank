@@ -16,7 +16,7 @@
 
   function row(a, sso) {
     const p = personOf(a);
-    const tone = a.canManage ? 'badge-dark' : a.id === 'gleb' ? 'badge-blue' : 'badge-violet';
+    const tone = a.canAdmin ? 'badge-lime' : a.canManage ? 'badge-dark' : a.id === 'gleb' ? 'badge-blue' : 'badge-violet';
     return `<button class="acc" data-login="${a.id}">
       ${OM.ava(p, 52, { title: false })}
       <span class="grow"><span class="acc-top"><b>${esc(p.name)}</b><span class="badge ${tone}">${esc(a.badge)}</span></span><small>${esc(sso ? a.login : a.about)}</small></span>

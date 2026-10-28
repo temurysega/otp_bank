@@ -435,6 +435,7 @@ textarea.input { height: auto; min-height: 88px; padding: 14px 16px; resize: ver
 .feed-text b { font-weight: 500; }
 .feed-quote { margin-top: 6px; color: var(--text); background: #fff; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
 .feed-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.via { display: inline-flex; align-items: center; gap: 5px; }
 
 /* Мой путь */
 .path-item + .path-item { margin-top: 16px; }
@@ -455,6 +456,13 @@ textarea.input { height: auto; min-height: 88px; padding: 14px 16px; resize: ver
 .order-status { display: flex; gap: 6px; margin-top: 10px; }
 .order-status i { flex: 1; height: 4px; border-radius: 4px; background: var(--surface-2); }
 .order-status i.on { background: var(--ink); }
+.rate { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rate-stars { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
+.rate-star { border: 0; background: none; padding: 2px; cursor: pointer; color: #A2A7AE; display: grid; place-items: center; }
+.rate-star svg { transition: fill .12s; }
+.rate-star:disabled { cursor: default; }
+.rate-star.on, .rate-star:not(:disabled):hover, .rate-star:not(:disabled):hover ~ .rate-star { color: var(--ink); }
+.rate-star.on svg, .rate-star:not(:disabled):hover svg, .rate-star:not(:disabled):hover ~ .rate-star svg { fill: var(--lime); }
 
 /* ---------- Гардероб ---------- */
 .fitting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
@@ -752,6 +760,13 @@ body.is-auth .view { padding: 0; }
 .tier-opt:active, .pick:active, .seg button:active, .nav a:active, .icon-btn:active, .bal-pill:active, .swatch:active,
 .emoji-btn:active, .menu-item:active, .fin .btn:active { transform: scale(.96); transition-duration: .05s; }
 
+/* ---------- Кабинет администратора ---------- */
+.stack { display: flex; height: 12px; border-radius: var(--pill); background: #fff; overflow: hidden; }
+.stack i { display: block; height: 100%; }
+.req { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--hair); }
+.req:first-child { border-top: 0; }
+.req .grow { min-width: 170px; }
+
 /* ---------- Подсказки и ошибки форм ---------- */
 .field-error { color: #B3261E; font-size: 13px; display: flex; align-items: center; gap: 6px; }
 .field.invalid .input { border-color: var(--red); background: #fff; }
@@ -780,7 +795,7 @@ body.is-auth .view { padding: 0; }
   .nav a { padding: 0 8px; font-size: 14px; }
   .bal-pill { padding: 0 10px 0 6px; font-size: 14px; }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .bal-pill.ru { display: none; }
 }
 @media (max-width: 1180px) {
@@ -800,7 +815,7 @@ body.is-auth .view { padding: 0; }
   .stages { grid-template-columns: 1fr 1fr; }
   .tiers { grid-template-columns: 1fr; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .nav { display: none; }
   .header .container { justify-content: space-between; }
   .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255, 255, 255, .97); border-top: 1px solid var(--hair); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
