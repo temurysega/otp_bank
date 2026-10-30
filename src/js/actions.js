@@ -50,14 +50,14 @@
 
   // ---------- Поблагодарить ----------
   A.thank = (ds) => {
-    const st = { to: (ds && ds.to) || null, what: '', help: '', cat: (ds && ds.cat) || 'result', vis: 'public', nominate: false, q: '' };
+    const st = { to: (ds && ds.to) || null, what: (ds && ds.what) || '', help: '', cat: (ds && ds.cat) || '', vis: OM.state.publicity || 'public', nominate: false, q: '' };
     const form = () => `
       <div class="modal-title">Поблагодарить</div>
       <div class="modal-body col" style="gap:18px">
         <div class="field"><span class="field-label">Кому</span><div data-part="to"></div><span class="field-error" data-err="to" hidden></span></div>
         <label class="field"><span class="field-label">За какое действие</span><textarea class="input" data-in="what" rows="2" placeholder="Что именно сделал коллега">${esc(st.what)}</textarea><span class="field-error" data-err="what" hidden></span></label>
-        <label class="field"><span class="field-label">Чем помогло <span class="muted">· необязательно</span></span><textarea class="input" data-in="help" rows="2" placeholder="Польза для команды или клиентов">${esc(st.help)}</textarea></label>
-        <div class="field"><span class="field-label">Ценность банка</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
+        <label class="field"><span class="field-label">Чем помогло</span><textarea class="input" data-in="help" rows="2" placeholder="Польза для команды или клиентов">${esc(st.help)}</textarea><span class="field-error" data-err="help" hidden></span></label>
+        <div class="field"><span class="field-label">Ценность банка</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div><span class="field-error" data-err="cat" hidden></span></div>
         <div class="field"><span class="field-label">Кто увидит</span><div class="seg" data-part="vis">${[['public', 'Все'], ['team', 'Команда'], ['private', 'Лично']].map(([v, n]) => `<button type="button" class="${st.vis === v ? 'on' : ''}" data-vis="${v}">${n}</button>`).join('')}</div></div>
         <label class="check"><input type="checkbox" data-in="nominate"><span>Номинировать на «Выбор коллег»</span></label>
       </div>
@@ -73,7 +73,9 @@
         const paintTo = () => { el.querySelector('[data-part="to"]').innerHTML = toPart(); const q = el.querySelector('[data-in="q"]'); if (q) q.focus(); };
         const valid = () => validate(el, [
           [!st.to, 'to', 'Выберите, кого благодарите'],
+          [!st.cat, 'cat', 'Выберите ценность'],
           [st.what.trim().length < 4, 'what', 'Опишите действие — хватит пары слов'],
+          [st.help.trim().length < 4, 'help', 'Опишите пользу для коллег или клиентов'],
         ]);
         paintTo();
         el.addEventListener('input', (e) => {
@@ -94,7 +96,7 @@
           if (v) { st.vis = v.dataset.vis; el.querySelectorAll('[data-vis]').forEach((b) => b.classList.toggle('on', b === v)); return; }
           if (e.target.closest('[data-again]')) { Object.assign(st, { to: null, what: '', help: '', nominate: false, q: '' }); render(form()); paintTo(); return; }
           if (e.target.closest('[data-send]') && valid()) {
-            OM.store.thank({ to: st.to, what: st.what.trim(), help: st.help.trim(), cat: st.cat, vis: st.vis });
+            if (!OM.store.thank({ to: st.to, what: st.what.trim(), help: st.help.trim(), cat: st.cat, vis: st.vis, tool: ds && ds.tool })) { OM.toast('Заполните действие, пользу и ценность', { icon: 'info' }); return; }
             if (st.nominate) OM.store.nominate({ who: st.to, cat: st.cat, title: st.what.trim(), what: st.what.trim(), help: st.help.trim() });
             const p = OM.person(st.to);
             render(`<div style="text-align:center;padding:12px 0 4px">
@@ -111,7 +113,7 @@
 
   // ---------- Номинировать вклад ----------
   A.nominate = (ds) => {
-    const st = { who: (ds && ds.who) || null, cat: (ds && ds.cat) || 'result', title: '', what: '', help: '', q: '' };
+    const st = { who: (ds && ds.who) || null, cat: (ds && ds.cat) || '', title: '', what: '', help: '', q: '' };
     const stage = OM.state.stage;
     const note = stage === 'nominations'
       ? 'Проверка — до 15-го числа'
@@ -122,10 +124,10 @@
       html: () => `
         <div class="modal-title">Номинировать вклад</div>
         <div class="modal-body col" style="gap:18px">
-          <div class="field"><span class="field-label">Категория</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
+          <div class="field"><span class="field-label">Номинация · профессиональный и социальный вклад</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div><span class="field-error" data-err="cat" hidden></span></div>
           <div class="field"><span class="field-label">Чей вклад</span><div data-part="who"></div><span class="field-error" data-err="who" hidden></span></div>
           <label class="field"><span class="field-label">Название вклада</span><input class="input" data-in="title" placeholder="Коротко, что сделано"><span class="field-error" data-err="title" hidden></span></label>
-          <label class="field"><span class="field-label">Чем помогло <span class="muted">· необязательно</span></span><textarea class="input" data-in="what" rows="3" placeholder="Польза и участники"></textarea></label>
+          <label class="field"><span class="field-label">Чем помогло</span><textarea class="input" data-in="what" rows="3" placeholder="Польза и участники"></textarea><span class="field-error" data-err="what" hidden></span></label>
         </div>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-send>Отправить</button><span class="small muted" style="align-self:center">${note}</span></div>`,
       onMount(el, entry, render) {
@@ -148,9 +150,11 @@
           if (c) { st.cat = c.dataset.cat; el.querySelector('[data-part="cat"]').innerHTML = catChips(st.cat); return; }
           if (e.target.closest('[data-send]') && validate(el, [
             [!st.who, 'who', 'Выберите коллегу, чей вклад номинируете'],
+            [!st.cat, 'cat', 'Выберите номинацию'],
             [st.title.trim().length < 4, 'title', 'Назовите вклад'],
+            [st.what.trim().length < 4, 'what', 'Опишите результат и пользу'],
           ])) {
-            OM.store.nominate({ who: st.who, cat: st.cat, title: st.title.trim(), what: st.what.trim() });
+            if (!OM.store.nominate({ who: st.who, cat: st.cat, title: st.title.trim(), what: st.what.trim() })) { OM.toast('Проверьте заполнение номинации', { icon: 'info' }); return; }
             render(`<div style="text-align:center;padding:8px 0">
               <div class="stamp-big">${OM.icon('vote', 40, 2)}</div>
               <div class="modal-title mt-20" style="padding:0">Номинация отправлена</div>
@@ -164,6 +168,7 @@
 
   // ---------- Получить награду ----------
   A.claim = (ds, el) => {
+    if (!OM.state) return;
     const p = OM.state.pending.find((x) => x.id === ds.id);
     if (!p) return;
     const rect = (el || document.body).getBoundingClientRect();
@@ -174,8 +179,9 @@
     OM.toast(`+${OM.fmt(p.amount)} ${OM.curName(p.cur, p.amount)} — награда получена`, { coin: p.cur });
   };
   A.claimAll = (ds, el) => {
+    const account = OM.account && OM.account.id;
     const ids = OM.state.pending.map((p) => p.id);
-    ids.forEach((id, i) => setTimeout(() => A.claim({ id }, el), i * 650));
+    ids.forEach((id, i) => setTimeout(() => { if (OM.account && OM.account.id === account) A.claim({ id }, el); }, i * 650));
   };
   A.rewardCard = (ds) => {
     const p = OM.state.pending.find((x) => x.id === ds.id);
@@ -214,7 +220,7 @@
       label: p.name,
       html: `${OM.tgCard(p, { size: 120, h: 300, actions: `<a class="btn btn-primary" href="#/profile/${p.id}" data-close>Профиль</a>${p.id !== 'me' ? `<button class="btn btn-secondary" data-act="thank" data-to="${p.id}">${OM.icon('heart', 18)} Поблагодарить</button>` : ''}` })}
         ${ach ? `<div class="ach mt-16" style="background:var(--surface)">${OM.catBadge(ach.cat)}<div class="ach-title">${esc(ach.title)}</div><div class="ach-text small">${esc(ach.what)}</div></div>` : ''}
-        <div class="row mt-16 small muted">${OM.icon('play', 14)} Рекорд забега ${OM.fmt(OM.gameBest(p.id))}</div>`,
+        `,
       onMount(el) {
         el.addEventListener('click', (e) => { if (e.target.closest('[data-act="thank"]')) OM.modal.close(); });
       },
@@ -252,27 +258,24 @@
 
   // ---------- Награда руководителя ----------
   A.award = (ds) => {
-    const rv = ds.review ? D.manager.reviews.find((r) => r.id === ds.review) : null;
+    if (!OM.account.canManage) return;
+    const rv = ds.review ? OM.store.reviews().find((r) => r.id === ds.review) : null;
     const who = rv ? rv.who : ds.who;
     const p = OM.person(who);
+    if (!p || OM.isMe(who)) return;
     const st = { tier: rv ? rv.suggest : 'help', cat: rv ? rv.cat : 'result', text: rv ? `${rv.title}. ${rv.text}` : '', talk: true };
     const days = OM.store.teamRec(p);
     const preview = () => {
       const tr = D.awardTiers.find((t) => t.id === st.tier);
-      const cur = OM.store.tier();
-      const willCover = days == null || days > 30;
+      const willCover = OM.isTeam(who) && (days == null || days > 30);
       const cov = OM.store.coverage();
-      const covAfter = (cov.covered + (willCover ? 1 : 0)) / cov.total;
-      let lvl = 1;
-      if (covAfter >= 0.6) lvl = 2;
-      if (covAfter >= 0.85 && D.manager.median <= 7) lvl = 3;
-      const bonusAfter = Math.round(((OM.state.mgr.qAwarded + tr.amount) * lvl) / 100);
+      const after = OM.store.index({ cover: willCover ? 1 : 0, week: true });
       const left = OM.store.fundLeft() - tr.amount;
       return `<div class="grid g-3" style="gap:10px">
-        <div class="stat" style="background:var(--surface)"><div class="stat-v">${OM.fmt(tr.amount)} ${OM.coin('ru', 20)}</div><div class="stat-l">останется ${OM.fmt(Math.max(0, left))}</div></div>
-        <div class="stat" style="background:var(--surface)"><div class="stat-v">${Math.round(covAfter * 100)}%</div><div class="stat-l">охват${willCover ? ' · +1' : ''}</div></div>
-        <div class="stat" style="background:${lvl > cur.level ? 'var(--lime)' : 'var(--surface)'}"><div class="stat-v">+${OM.fmt(bonusAfter - cur.bonus)} ${OM.coin('coin', 20)}</div><div class="stat-l">к бонусу · ${lvl}%${lvl > cur.level ? ' ↑' : ''}</div></div>
-      </div>${left < 0 ? '<p class="small mt-8" style="color:#B3261E">Не хватает фонда</p>' : ''}`;
+        <div class="stat" style="background:var(--surface)"><div class="stat-v">${OM.money(tr.amount, 'ru', 20)}</div><div class="stat-l">В фонде останется ${OM.fmt(Math.max(0, left))}</div></div>
+        <div class="stat" style="background:var(--surface)"><div class="stat-v">${Math.round(Math.min(1,(cov.covered + (willCover ? 1 : 0))/cov.total)*100)}%</div><div class="stat-l">Кого заметили за месяц</div></div>
+        <div class="stat" style="background:var(--lime)"><div class="stat-v">${after.value}</div><div class="stat-l">Индекс · не зависит от суммы</div></div>
+      </div><p class="small mt-8">${OM.isTeam(who) ? 'Содержательное признание засчитается в охват ✓' : 'Коллега из другой команды получит награду из вашего фонда'}</p>${left < 0 ? '<p class="small mt-8" style="color:#B3261E">Не хватает фонда</p>' : ''}`;
     };
     const tiers = () => D.awardTiers.map((t) => `<button type="button" class="tier-opt ${st.tier === t.id ? 'on' : ''}" data-tier="${t.id}"><span class="small muted">${t.name}</span><b>${OM.fmt(t.amount)} ${OM.coin('ru', 20)}</b></button>`).join('');
     OM.modal.open({
@@ -283,7 +286,7 @@
         <div class="modal-body col" style="gap:18px">
           <div class="field"><span class="field-label">Награда</span><div class="tier-pick" data-part="tiers">${tiers()}</div></div>
           <label class="field"><span class="field-label">За что</span><textarea class="input" data-in="text" rows="3" placeholder="Действие и польза">${esc(st.text)}</textarea><span class="field-error" data-err="text" hidden></span></label>
-          <div class="field"><span class="field-label">Ценность</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div></div>
+          <div class="field"><span class="field-label">Ценность</span><div class="chips chip-w" data-part="cat">${catChips(st.cat)}</div><span class="field-error" data-err="cat" hidden></span></div>
           <label class="check"><input type="checkbox" data-in="talk" checked><span>Обсужу результат лично</span></label>
           <div data-part="preview">${preview()}</div>
         </div>
@@ -298,14 +301,14 @@
           if (c) { st.cat = c.dataset.cat; el.querySelector('[data-part="cat"]').innerHTML = catChips(st.cat); return; }
           const g = e.target.closest('[data-give]');
           if (!g) return;
-          if (!validate(el, [[st.text.trim().length < 6, 'text', 'Напишите, за что']])) return;
+          if (!validate(el, [[st.text.trim().length < 12, 'text', 'Опишите конкретный вклад и пользу — не менее 12 символов']])) return;
           const res = OM.store.award({ who, tier: st.tier, cat: st.cat, text: st.text.trim(), review: rv ? rv.id : null });
-          if (!res.ok) { OM.toast('Не хватает фонда на эту ступень', { icon: 'info' }); return; }
+          if (!res.ok) { OM.toast(res.reason === 'fund' ? 'Не хватает фонда на эту ступень' : 'Проверьте получателя, ценность и описание вклада', { icon: 'info' }); return; }
           OM.modal.close(entry);
           const r = g.getBoundingClientRect();
-          OM.fx.confetti({ x: r.left + r.width / 2, y: r.top, n: res.after.level > res.before.level ? 160 : 70 });
+          OM.fx.confetti({ x: r.left + r.width / 2, y: r.top, n: res.after.value > res.before.value ? 160 : 70 });
           OM.toast(`${esc(OM.firstName(p))} получит ${OM.fmt(res.amount)} РуКоинов`, { coin: 'ru' });
-          if (res.after.level > res.before.level) setTimeout(() => OM.toast(`Ваш бонус вырос до ${res.after.level}%`, { icon: 'spark', ms: 4200 }), 700);
+          if (res.after.value > res.before.value) setTimeout(() => OM.toast(`Индекс признания: ${res.after.value}`, { icon: 'spark', ms: 4200 }), 700);
         });
       },
     });
@@ -359,7 +362,7 @@
     if (!kit) return;
     const twin = OM.item(kit.slot, kit.twin);
     const st = { step: 0, rec: 'self', to: null, size: kit.sizes.length === 1 ? kit.sizes[0] : 'M', how: 'office', q: '' };
-    const bal = () => OM.state.balance.coin;
+    const bal = () => { const w = OM.wishOf('me'); return OM.state.balance.coin + (st.rec === 'self' && w && w.kit === kit.id && !w.reserved ? Math.min(w.got, kit.price) : 0); };
     const steps = () => `<div class="steps">${[0, 1, 2, 3].map((i) => `<i class="${i <= st.step ? 'on' : ''}"></i>`).join('')}</div>`;
     const tryAv = Object.assign({}, OM.state.av, { [kit.slot]: kit.twin });
     const views = [
@@ -369,7 +372,7 @@
           <div class="col">
             <p>${esc(kit.desc)}</p>
             <div class="h3">${OM.money(kit.price, 'coin', 26)}</div>
-            <div class="small muted">Осталось ${kit.left}</div>
+            <div class="small muted">Осталось ${OM.stockOf(kit.id)} · взносы в ваш вишлист учтены</div>
             ${bal() < kit.price ? `<div class="try-note" style="background:var(--warn-2)">${OM.icon('info', 18)}<span>Не хватает ${OM.fmt(kit.price - bal())} Коинов</span></div>` : ''}
           </div></div>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next ${bal() < kit.price ? 'disabled' : ''}>Дальше</button></div>`,
@@ -378,14 +381,14 @@
         ${st.rec === 'gift' ? (st.to ? `<div class="mt-16">${chosenHtml(OM.person(st.to), 'data-change')}</div>` : `<div class="search mt-16"><input class="input" data-in="q" placeholder="Кому подарить">${OM.icon('search', 18)}</div><div class="picker mt-8" data-part="list">${pickerHtml(st.q, null, 8)}</div>`) : ''}
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next ${st.rec === 'gift' && !st.to ? 'disabled' : ''}>Дальше</button><button class="btn btn-ghost btn-lg" data-prev>Назад</button></div>`,
       () => `<div class="modal-title">Размер и получение</div><div class="modal-sub">Шаг 3 из 4</div>${steps()}
-        <div class="field mt-20"><span class="field-label">Размер</span><div class="chips chip-w">${kit.sizes.map((s) => `<button class="chip ${st.size === s ? 'on' : ''}" data-size="${s}">${s}</button>`).join('')}</div></div>
+        <div class="field mt-20"><span class="field-label">Размер</span>${st.rec === 'gift' ? '<p class="muted">Размер выберет получатель в своих заказах</p>' : `<div class="chips chip-w">${kit.sizes.map((s) => `<button class="chip ${st.size === s ? 'on' : ''}" data-size="${s}">${s}</button>`).join('')}</div>`}</div>
         <div class="field mt-16"><span class="field-label">Способ получения</span><div class="col" style="gap:8px">${[['office', 'В офисе', 'На ресепшене'], ['pickup', 'Пункт выдачи', 'Для регионов'], ['courier', 'Курьером', 'Домой']].map(([v, n, d]) => `<button class="pick ${st.how === v ? 'on' : ''}" data-how="${v}" style="padding:12px 14px">${OM.icon(v === 'office' ? 'office' : v === 'pickup' ? 'bag' : 'send', 20)}<span class="grow"><b>${n}</b><small>${d}</small></span></button>`).join('')}</div></div>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next>Дальше</button><button class="btn btn-ghost btn-lg" data-prev>Назад</button></div>`,
       () => `<div class="modal-title">Подтверждение</div><div class="modal-sub">Шаг 4 из 4 · выдача до ${esc(D.shop.window.closes)}</div>${steps()}
         <div class="list mt-20">
           <div class="list-item"><span class="muted grow">Комплект</span><b style="font-weight:500">${esc(kit.name)}</b></div>
           <div class="list-item"><span class="muted grow">Получатель</span><span>${st.rec === 'gift' && st.to ? esc(OM.person(st.to).name) : 'Вы'}</span></div>
-          <div class="list-item"><span class="muted grow">Размер · получение</span><span>${esc(st.size)} · ${{ office: 'в офисе', pickup: 'пункт выдачи', courier: 'курьером' }[st.how]}</span></div>
+          <div class="list-item"><span class="muted grow">Размер · получение</span><span>${st.rec === 'gift' ? 'Выберет получатель' : esc(st.size)} · ${{ office: 'в офисе', pickup: 'пункт выдачи', courier: 'курьером' }[st.how]}</span></div>
           <div class="list-item"><span class="muted grow">Резерв</span>${OM.money(kit.price, 'coin', 20)}</div>
         </div>
         <div class="small muted mt-12">Списание при выдаче, отмена — бесплатно</div>
@@ -413,7 +416,7 @@
           if (how) { st.how = how.dataset.how; show(); return; }
           if (t.closest('[data-confirm]')) {
             const gift = st.rec === 'gift' && st.to;
-            const ord = OM.store.order({ kind: 'kit', ref: kit.id, name: kit.name + (gift ? ' → ' + OM.person(st.to).name : ''), price: kit.price, cur: 'coin', size: st.size, how: st.how, twin: OM.store.key(twin), gift: !!gift });
+            const ord = OM.store.order({ kind: 'kit', ref: kit.id, name: kit.name + (gift ? ' → ' + OM.person(st.to).name : ''), price: kit.price, cur: 'coin', size: gift ? null : st.size, how: st.how, twin: OM.store.key(twin), gift: !!gift, to: gift ? st.to : null });
             if (!ord) { OM.toast('Не хватает Коинов', { icon: 'info' }); return; }
             render(`<div style="text-align:center;padding:8px 0">
               <div class="stamp-big">${OM.icon('check', 44, 2.4)}</div>
@@ -460,7 +463,7 @@
           const d = e.target.closest('[data-day]');
           if (d) { day = +d.dataset.day; el.querySelectorAll('[data-day]').forEach((b) => b.classList.toggle('on', b === d)); return; }
           if (!e.target.closest('[data-confirm]')) return;
-          const ord = OM.store.order({ kind: cur === 'ru' ? 'priv' : 'cert', ref: it.id, name: name + (cur === 'ru' ? ' · ' + days[day].toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : ''), price: it.price, cur });
+          const ord = OM.store.order({ kind: cur === 'ru' ? 'priv' : S.certs.includes(it) ? 'cert' : 'experience', ref: it.id, name: name + (cur === 'ru' ? ' · ' + days[day].toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : ''), price: it.price, cur });
           if (!ord) return;
           OM.modal.close(entry);
           OM.toast(cur === 'ru' ? 'Заявка ушла руководителю' : `Заказ ${ord.id} в очереди`, { icon: 'check' });
@@ -481,9 +484,9 @@
         <div class="list mt-16">${[
           [OM.icon('heart', 20), 'Благодарите', 'Бесплатно и каждому'],
           [OM.icon('gift', 20), 'Награды за вклад', '1 000 – 5 000 РуКоинов от руководителя'],
-          [OM.coin('coin', 26), 'Коины', 'Магазин и мерч'],
+          [OM.coin('coin', 26), 'Коины', 'Магазин, мерч, поездки. Накопленное не сгорает'],
           [OM.coin('ru', 26), 'РуКоины', 'Привилегии или обмен 1:1'],
-          [OM.icon('chart', 20), 'Руководителям 1–2–3%', 'За охват и скорость признания'],
+          [OM.icon('chart', 20), 'Индекс признания', 'Статус и бонус за регулярность и оценку команды'],
         ].map(([i, t, d]) => `<div class="list-item"><span class="way-n">${i}</span><div class="grow"><b style="font-weight:500">${t}</b><div class="small muted">${d}</div></div></div>`).join('')}</div>`,
     });
   };
@@ -496,7 +499,7 @@
     const tops = [['hoodie', 'Худи'], ['tee', 'Футболка'], ['shirt', 'Рубашка'], ['sweater', 'Свитер'], ['polo', 'Поло']];
     const topColors = ['lime', 'violet', 'sky', 'graphite', 'white', 'navy', 'coral', 'mint'];
     const views = [
-      () => `<div class="eyebrow">1 из 3</div><div class="modal-title mt-8">Добро пожаловать</div>
+      () => `<div class="eyebrow">1 из 3</div><div class="modal-title mt-8">${OM.account.since > 0 ? 'Мы обновились' : 'Добро пожаловать'}</div>
         <p class="lead mt-12">Благодарите коллег и получайте награды за вклад</p>
         <label class="field mt-24"><span class="field-label">Как к вам обращаться</span><input class="input" data-in="name" value="${esc(st.name)}"></label>
         <div class="modal-foot"><button class="btn btn-primary btn-lg" data-next>Создать аватар</button><button class="btn btn-ghost btn-lg" data-skip>Пропустить</button></div>`,
@@ -562,8 +565,7 @@
     if (z === 'reception') {
       body = `<div class="row-wrap"><button class="btn btn-primary" data-act="howItWorks" data-close>${OM.icon('question', 18)} Как это работает</button><button class="btn btn-secondary" data-act="onboarding" data-close>Изменить аватар</button></div>`;
     } else if (z === 'team') {
-      const items = OM.state.thanks.slice(0, 3).map((t) => ({ from: 'me', to: t.to, cat: t.cat, what: t.what, help: t.help, t: t.t }))
-        .concat(D.feed.map((f) => Object.assign({ t: Date.now() - f.ago * 864e5 }, f))).slice(0, 5);
+      const items = OM.feed().slice(0, 5);
       body = `<div class="list">${items.map((f) => { const a = OM.person(f.from), b = OM.person(f.to); return `<div class="list-item">${OM.ava(a, 36)}<div class="grow small"><b style="font-weight:500">${esc(a.id === 'me' ? 'Вы' : a.name)}</b> → <b style="font-weight:500">${esc(b.id === 'me' ? 'вам' : b.name)}</b><div class="muted">${esc(f.what)}</div></div>${OM.catBadge(f.cat)}</div>`; }).join('')}</div>
         <div class="row-wrap mt-16"><button class="btn btn-primary" data-act="thank" data-close>${OM.icon('heart', 18)} Поблагодарить</button></div>`;
     } else if (z === 'gallery') {
@@ -571,10 +573,10 @@
       body = `<div class="list">${list.map(([p, a]) => `<div class="list-item">${OM.ava(p, 40)}<div class="grow"><div>${OM.catBadge(a.cat)}</div><b style="font-weight:500">${esc(a.title)}</b><div class="small muted">${esc(p.name)}</div></div><a class="btn btn-sm btn-secondary" href="#/profile/${p.id}" data-close>Профиль</a></div>`).join('')}</div>
         <div class="row-wrap mt-16"><a class="btn btn-primary" href="#/vote" data-close>${OM.icon('vote', 18)} Выбор коллег</a><button class="btn btn-secondary" data-act="nominate" data-close>Номинировать</button></div>`;
     } else if (z === 'academy') {
-      body = `<div class="list">${D.mentors.map((m) => { const p = OM.person(m.who); return `<div class="list-item">${OM.ava(p, 40)}<div class="grow"><b style="font-weight:500">${esc(m.topic)}</b><div class="small muted">${esc(p.name)} · мест: ${m.slots}</div></div><button class="btn btn-sm btn-secondary" data-mentor="${esc(p.name)}">Записаться</button></div>`; }).join('')}</div>`;
+      body = `<div class="list">${D.mentors.map((m) => { const p = OM.person(m.who); return `<div class="list-item">${OM.ava(p, 40)}<div class="grow"><b style="font-weight:500">${esc(m.topic)}</b><div class="small muted">${esc(p.name)} · мест: ${m.slots}</div></div><button class="btn btn-sm btn-secondary" data-mentor="${esc(p.name)}" ${OM.state.mentors.includes(p.name) ? 'disabled' : ''}>${OM.state.mentors.includes(p.name) ? 'Заявка отправлена' : 'Записаться'}</button></div>`; }).join('')}</div>`;
     } else if (z === 'lab') {
       const S = { done: ['badge-soft', 'Внедрено'], work: ['badge-blue', 'В работе'], review: ['badge-warn', 'На рассмотрении'] };
-      body = `<div class="list">${D.ideas.map((i) => `<div class="list-item"><div class="grow"><b style="font-weight:500">${esc(i.title)}</b><div class="small muted">${esc(OM.person(i.author).name)} · ${esc(i.note)}</div></div><span class="badge ${S[i.status][0]}">${S[i.status][1]}</span></div>`).join('')}</div>
+      body = `<div class="list">${OM.shared().ideas.concat(D.ideas).map((i) => `<div class="list-item"><div class="grow"><b style="font-weight:500">${esc(i.title)}</b><div class="small muted">${esc(OM.person(i.author).name)} · ${esc(i.note)}</div></div><span class="badge ${S[i.status][0]}">${S[i.status][1]}</span></div>`).join('')}</div>
         <div class="field mt-16"><span class="field-label">Предложить улучшение</span><div class="row"><input class="input" data-idea placeholder="Ваша идея"><button class="btn btn-primary" data-idea-send>Отправить</button></div></div>`;
     } else if (z === 'wardrobe') {
       body = `<div class="row-wrap"><a class="btn btn-primary" href="#/wardrobe" data-close>${OM.icon('hanger', 18)} В примерочную</a><a class="btn btn-secondary" href="#/shop" data-close>${OM.icon('bag', 18)} В магазин</a></div>`;
@@ -588,11 +590,14 @@
       onMount(el) {
         el.addEventListener('click', (e) => {
           const m = e.target.closest('[data-mentor]');
-          if (m) { m.disabled = true; m.textContent = 'Заявка отправлена'; OM.toast(`Заявка наставнику: ${esc(m.dataset.mentor)}`, { icon: 'check' }); }
+          if (m) { OM.store.mentor(m.dataset.mentor); m.disabled = true; m.textContent = 'Заявка отправлена'; OM.toast(`Заявка наставнику: ${esc(m.dataset.mentor)}`, { icon: 'check' }); }
           if (e.target.closest('[data-idea-send]')) {
             const inp = el.querySelector('[data-idea]');
             if (!inp.value.trim()) { inp.focus(); return; }
+            OM.store.addIdea(inp.value.trim());
             inp.value = '';
+            OM.modal.close();
+            A.zone({ id: 'lab' });
             OM.toast('Идея отправлена в лабораторию · статус «На рассмотрении»', { icon: 'bulb' });
           }
         });

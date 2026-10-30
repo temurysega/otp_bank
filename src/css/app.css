@@ -789,6 +789,20 @@ body.is-auth .view { padding: 0; }
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); }
 .empty .emoji { font-size: 34px; display: block; margin-bottom: 8px; }
 
+/* Дополнения программы используют исходные карточки, палитру и типографику. */
+.social-row, .year-banner { display:flex; align-items:center; gap:14px; width:100%; padding:16px; border:0; border-radius:16px; background:#fff; color:var(--ink); text-align:left; font:inherit; cursor:pointer; }
+.social-row + .social-row { margin-top:10px; }
+.social-row .grow, .year-banner .grow { min-width:0; }
+.social-row .grow > span, .year-banner .grow > span { display:block; margin-top:4px; }
+.year-banner { padding:22px 26px; background:var(--violet-2); }
+.year-badge { background:var(--violet); color:#fff; padding:10px 14px; border-radius:12px; font-weight:600; }
+.ava-stack { display:flex; flex:none; padding-right:9px; }
+.ava-stack > * + * { margin-left:-9px; }
+.card-dark .pending-row .muted { color:var(--muted); }
+[data-sec="tasks"] .list-item { flex-wrap:wrap; }
+[data-sec="tasks"] .list-item .grow { min-width:180px; }
+.input { max-width:100%; }
+
 /* ---------- Адаптив ---------- */
 @media (max-width: 1340px) {
   .header .container { gap: 12px; }
@@ -871,4 +885,18 @@ body.is-auth .view { padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+@media (max-width: 1100px) {
+  .header .bal-pill.ru { display:inline-flex; }
+}
+@media (max-width: 520px) {
+  .header .container { height:auto; min-height:64px; flex-wrap:wrap; gap:8px; padding-top:10px; padding-bottom:10px; }
+  .header .logo-word { font-size:17px; }
+  .header-right { gap:5px; }
+  .header .bal-pill { height:34px; font-size:12px; gap:4px; padding:0 7px 0 4px; }
+  .header .bal-pill svg { width:20px; height:20px; }
+  .header .icon-btn { width:30px; height:32px; }
+  .header .me-btn .ava { width:32px !important; height:32px !important; }
+  .topbar-links { flex-wrap:wrap; gap:10px; }
+  .social-row, .year-banner { padding:14px; gap:10px; }
 }

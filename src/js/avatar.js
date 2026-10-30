@@ -409,6 +409,8 @@
   function svg(cfg, opt) {
     opt = opt || {};
     const c = Object.assign({}, DEFAULT, cfg || {});
+    if (c.top === 'streak-jacket') c.top = 'bomber';
+    if (c.top === 'month-jacket') c.top = 'otp-hoodie';
     const [skin, sh] = SKIN[c.skin] || SKIN.s2;
     const h = HAIR[c.hairColor] || (c.hairColor && c.hairColor[0] === '#' ? c.hairColor : HAIR.dark);
     const pose = POSES[opt.pose || 'stand'] || {};
@@ -419,6 +421,7 @@
       legs(c, skin, pose) +
       `<rect x="${100 - bodyOf(c).neck / 2}" y="120" width="${bodyOf(c).neck}" height="30" rx="8" fill="${sh}"/>` +
       torso(c, sh) +
+      (cfg && ['streak-jacket', 'month-jacket'].includes(cfg.top) ? `<circle cx="118" cy="167" r="9" fill="${cfg.top === 'month-jacket' ? '#FFD84D' : '#C1FF05'}"/><path d="m118 161 1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#222"/>` : '') +
       bodyExtras(c) +
       arms(c, skin, pose) +
       bag(c) +

@@ -71,6 +71,11 @@
     party: '<path d="M4 20 8.5 7.5 16.5 15.5 4 20Z"/><path d="M14 4.5c.5 1-.1 2-1 2.5M19.5 10c-1-.5-2 .1-2.5 1M17 3.5l.6 1.3M20.5 7l-1.3.6"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6L12 3Z"/>',
     filter: '<path d="M4 5h16l-6 7.5V19l-4 2v-8.5L4 5Z"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+    card: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 9.5h17M8 14h4"/>',
+    hammer: '<path d="m14 4 6 6-3 3-6-6 3-3ZM11 7l-7.5 7.5a2.1 2.1 0 0 0 3 3L14 10"/>',
+    cube: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+    map: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
     table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>',
     logout: '<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
     question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.5M12 17.2v.1"/>',
@@ -237,6 +242,7 @@
   OM.fx = {
     confetti(opt) {
       opt = opt || {};
+      if (OM.state && OM.state.prefs && (OM.state.prefs.quiet || OM.state.prefs.noConfetti)) return;
       const cv = document.createElement('canvas');
       cv.className = 'confetti-canvas';
       document.body.appendChild(cv);
@@ -315,7 +321,7 @@
   document.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || !e.target.closest) return;
     const t = e.target.closest(TAP_TARGET);
-    if (!t || t.disabled || t.closest('.runner-wrap')) return;
+    if (!t || t.disabled || t.closest('.runner-wrap') || (OM.state && OM.state.prefs.quiet)) return;
     const tap = document.createElement('span');
     tap.className = 'tap' + (t.closest('.card-dark, .btn-dark, .reward-call, .winner, .tier.on') ? ' on-dark' : '');
     tap.style.left = e.clientX + 'px';

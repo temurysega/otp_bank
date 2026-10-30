@@ -16,7 +16,7 @@
 
   function row(a, sso) {
     const p = personOf(a);
-    const tone = a.canAdmin ? 'badge-lime' : a.canManage ? 'badge-dark' : a.id === 'gleb' ? 'badge-blue' : 'badge-violet';
+    const tone = a.canAdmin ? 'badge-lime' : a.canManage ? 'badge-dark' : a.id === 'timur' ? 'badge-blue' : 'badge-violet';
     return `<button class="acc" data-login="${a.id}">
       ${OM.ava(p, 52, { title: false })}
       <span class="grow"><span class="acc-top"><b>${esc(p.name)}</b><span class="badge ${tone}">${esc(a.badge)}</span></span><small>${esc(sso ? a.login : a.about)}</small></span>
@@ -43,23 +43,23 @@
       <h2 class="h2 mt-24">Вход в кабинет</h2>
       <button class="btn btn-dark btn-lg btn-block sso-btn mt-24" data-sso>${ring('#C1FF05', '#C1FF05')} Войти через ОТП Банк</button>
       <div class="auth-or"><span>или тестовый аккаунт</span></div>
-      <div class="acc-list">${list.map((a) => row(a, false)).join('')}</div>`;
+      <div class="acc-list">${list.map((a) => row(a, false)).join('')}</div><button class="btn btn-secondary btn-block mt-16" data-act="tour">${OM.icon('play', 18)} Показать историю · 5 минут</button>`;
   }
 
   function hero() {
-    const crowd = [['anna', ''], ['maria', 'big'], ['timur', ''], ['kamila', 'far']].map(([id, cls]) => {
-      const p = OM.DATA.people.find((x) => x.id === id);
+    const crowd = [['anna', ''], ['egor', 'big'], ['timur', ''], ['kamila', 'far']].map(([id, cls]) => {
+      const p = OM.DATA.people.concat(OM.DATA.team).find((x) => x.id === id);
       return `<div class="p ${cls}">${OM.avatar.svg(p.av, { view: 'full' })}</div>`;
     }).join('');
     return `<section class="auth-hero">
       <div class="tg-bg">${OM.avatar.backdrop('lime', 'coins', { w: 760, h: 960, cy: 700, r0: 170 })}</div>
       <div class="auth-top"><span class="logo">${OM.logo()}<span class="logo-word"><b>отп</b><i>мания</i></span></span></div>
       <h1 class="auth-title">Вклад замечен.<br>Награда предсказуема.</h1>
-      <p class="auth-lead">Офис, аватар и бонусы — в одном кабинете</p>
+      <p class="auth-lead">Говори спасибо, собирай образ, трать коины на то, что хочется</p>
       <div class="auth-crowd">${crowd}
         <div class="auth-pet">${OM.avatar.pet('cat', 'orange')}</div>
         <span class="auth-float f1">${OM.coin('ru', 22)} +2 500 РуКоинов</span>
-        <span class="auth-float f2">${OM.icon('flame', 16)} Стрик 12 дней</span>
+        <span class="auth-float f2">${OM.icon('flame', 16)} 12 недель признания</span>
         <span class="auth-float f3">${OM.icon('heart', 16)} Спасибо за инструкцию!</span>
       </div>
     </section>`;

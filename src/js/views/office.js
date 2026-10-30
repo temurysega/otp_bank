@@ -65,6 +65,7 @@
         </div>
         <div class="section-head mt-24"><h2 class="h3">Зоны</h2><span class="small muted" data-route-count>${routeCount()}</span></div>
         <div class="zone-cards" data-zones>${zoneCards()}</div>
+        <div class="grid g-2 mt-20"><div class="card"><div class="card-title">Офис — весь банк</div><p class="muted mt-12">Коллеги из регионов участвуют в признании наравне с головным офисом. Найдите специалистов по городу, соберите сообщество или предложите встречу.</p><div class="row-wrap mt-16"><a class="btn btn-secondary" href="#/colleagues">Коллеги в регионах</a><button class="btn btn-primary" data-act="supportRequest">Предложить мероприятие</button></div></div><div class="card"><div class="card-title">Уникальный опыт</div><p class="muted mt-12">Встреча с руководителем, место на стратсессии и другие редкие лоты — за накопленные Коины.</p><a class="btn btn-secondary mt-16" href="#/shop" data-auction-link>Зал аукционов</a></div></div>
       </div>`;
     },
     mount(el) {
@@ -96,6 +97,7 @@
       if (w) w.innerHTML = hudZone();
       el.querySelector('[data-zones]').innerHTML = zoneCards();
       el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-auction-link]')) { OM.shopTab = 'auction'; return; }
         const z = e.target.closest('[data-zone]');
         if (!z || !office) return;
         const h = OM.Office.HOTS.find((x) => x.id === MAIN_HOT[z.dataset.zone]);

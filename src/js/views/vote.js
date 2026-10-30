@@ -14,12 +14,14 @@
     ['results', 'Итог', 'до конца месяца'],
   ];
   const month = () => new Date().toLocaleDateString('ru-RU', { month: 'long' });
+  let opened = false;
 
   function finalist(cat, f) {
     const p = OM.person(f.who);
     const voted = S().votes[cat] === f.id;
-    const own = OM.isMe(f.who);
-    const blocked = own || OM.isTeam(f.who);
+    const participants = Array.from(new Set([f.who].concat(f.parts || [])));
+    const own = participants.some((id) => OM.isMe(id));
+    const blocked = own || participants.some((id) => OM.isTeam(id));
     return `<div class="fin ${voted ? 'voted' : ''} ${blocked ? 'blocked' : ''}">
       <div class="fin-title">${esc(f.title)}</div>
       <div class="small muted">${esc(f.res)}</div>
@@ -36,12 +38,13 @@
   function voting() {
     const v = S().votes;
     const n = Object.values(v).filter(Boolean).length;
-    return `<div class="card window-bar" style="margin-bottom:28px"><div class="row" style="gap:14px"><span class="way-n" style="width:44px;height:44px">${OM.icon('vote', 20)}</span><div><b style="font-weight:500">Ваши голоса: ${n} из 3</b><div class="small muted">По одному в категории</div></div></div>
-      <div class="grow" style="min-width:180px"><div class="bar"><i style="width:${(n / 3) * 100}%"></i></div></div></div>
+    const count = Object.keys(D.finalists).length;
+    return `<div class="card window-bar" style="margin-bottom:28px"><div class="row" style="gap:14px"><span class="way-n" style="width:44px;height:44px">${OM.icon('vote', 20)}</span><div><b style="font-weight:500">Ваши голоса: ${n} из ${count}</b><div class="small muted">По одному в номинации · учитываем всех соавторов</div></div></div>
+      <div class="grow" style="min-width:180px"><div class="bar"><i style="width:${(n / count) * 100}%"></i></div></div></div>
       ${Object.keys(D.finalists).map((cat) => {
         const order = OM.voteOrder[cat].map((id) => D.finalists[cat].find((f) => f.id === id));
         return `<section class="vote-cat"><div class="section-head"><h2 class="h3">${D.cats[cat].name} <span class="muted" style="font-weight:400">· ${D.cats[cat].ru}</span></h2>${v[cat] ? `<span class="badge badge-soft">${OM.icon('check', 12, 2.4)} Голос отдан</span>` : ''}</div>
-          <div class="fin-grid">${order.map((f) => finalist(cat, f)).join('')}</div></section>`;
+          <p class="small muted" style="margin:-8px 0 16px">${cat === 'enjoyment' ? 'Социальная номинация · атмосфера, сообщества и помощь коллегам' : cat === 'learning' ? 'Профессиональная номинация · знания, наставничество и развитие' : 'Профессиональная номинация · задачи, улучшения и клиентский результат'}</p><div class="fin-grid">${order.map((f) => finalist(cat, f)).join('')}</div></section>`;
       }).join('')}`;
   }
 
@@ -66,13 +69,16 @@
     if (!list.length) return `<div class="empty"><span class="emoji">📝</span>Пока нет номинаций</div>`;
     return list.map((n) => {
       const p = OM.person(n.who);
-      return `<div class="list-item">${OM.ava(p, 40)}<div class="grow"><b style="font-weight:500">${esc(n.title)}</b><div class="small muted">${esc(p.name)} · ${D.cats[n.cat].name}</div></div><span class="badge ${n.status === 'review' ? 'badge-warn' : 'badge-gray'}">${n.status === 'review' ? 'На проверке' : 'В следующем цикле'}</span></div>`;
+      const status = { review: 'На проверке', next: 'В следующем цикле', approved: 'Подтверждено', awarded: 'Награда назначена', rejected: 'Отклонено', details: 'Нужны подробности' }[n.status] || 'На проверке';
+      const nomination = (D.nominations || []).find((x) => x.id === n.nomination);
+      return `<div class="list-item">${OM.ava(p, 40)}<div class="grow"><b style="font-weight:500">${esc(n.title)}</b><div class="small muted">${esc(p.name)} · ${esc(nomination ? nomination.name : D.cats[n.cat].name)}</div></div><span class="badge ${n.status === 'review' ? 'badge-warn' : 'badge-gray'}">${status}</span></div>`;
     }).join('');
   }
 
   OM.views.vote = {
     title: 'Выбор коллег',
     render() {
+      if (!opened) { OM.shuffleVotes(); opened = true; }
       const st = S().stage;
       let body = '';
       if (st === 'nominations') {
@@ -88,7 +94,7 @@
         <div class="page-head"><h1 class="h1">Выбор коллег · ${month()}</h1>
           <button class="btn btn-secondary" data-act="nominate">${OM.icon('plus', 18)} Номинировать</button></div>
         <div class="stages">${STAGES.map(([id, n, d], i) => `<button class="stage ${st === id ? 'on' : ''} ${STAGES.findIndex((x) => x[0] === st) > i ? 'done' : ''}" data-stage="${id}"><b>${i + 1}. ${n}</b><span class="small muted">${d}</span></button>`).join('')}</div>
-        <div class="small muted mt-12">Демо: нажмите на этап</div>
+        <div class="small muted mt-12">Демо: нажмите на этап. Признаём профессиональные результаты и социальный вклад. За себя, свою команду и её соавторов голосовать нельзя.</div>
         <div class="mt-24">${body}</div>
       </div>`;
     },
@@ -103,6 +109,7 @@
           if (was !== v.dataset.id) OM.toast('Голос учтён. Его видите только вы', { icon: 'check' });
         }
       });
+      return () => { opened = false; };
     },
   };
 })();

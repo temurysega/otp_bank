@@ -39,6 +39,8 @@
     const out = [];
     ITEM_SLOTS.forEach((sl) => { const it = OM.item(sl, draft[sl]); if (it && !OM.store.itemState(it).owned) out.push(it); });
     PROF_SLOTS.forEach((sl) => { const it = OM.item(sl, prof[sl]); if (it && !OM.store.itemState(it).owned) out.push(it); });
+    const title = OM.store.titles && OM.store.titles().find((x) => x.id === prof.title);
+    if (title && !title.unlocked) out.push({ name: title.name, titleHint: title.description });
     return out;
   }
 
@@ -96,7 +98,10 @@
   function profileTab() {
     const me = Object.assign({}, OM.person('me'), { av: draft, prof });
     const bds = D.items.filter((i) => i.slot === 'backdrop');
-    return `${OM.tgCard(me, { size: 108, h: 250, cy: 90 })}
+    const titles = OM.store.titles ? OM.store.titles() : [];
+    const selectedTitle = titles.find((x) => x.id === prof.title && x.id !== 'none');
+    return `${OM.tgCard(me, { size: 108, h: 250, cy: 90, badges: selectedTitle ? `<span class="tg-badge">${OM.icon('star', 13)} ${esc(selectedTitle.name)}</span>` : '' })}
+      <div class="opt-group mt-20"><div class="opt-title"><span>Титул</span><span class="small">за ваш вклад</span></div><div class="chips chip-w">${titles.map((t) => `<button class="chip ${(prof.title || 'none') === t.id ? 'on' : ''}" data-title="${t.id}" ${t.unlocked ? '' : 'disabled'} title="${esc(t.description)}">${t.unlocked ? '' : OM.icon('lock', 12)} ${esc(t.name)}${t.temporary ? ' · временный' : ''}</button>`).join('')}</div><p class="small muted mt-12">Титул «В ритме» действует, пока держится серия закрытия задач. «Вклад месяца» — до конца месяца победы. Титулы нельзя купить.</p></div>
       <div class="opt-group mt-20"><div class="opt-title"><span>Цвет профиля</span><span class="small">как в Telegram</span></div><div class="swatches" style="gap:10px">${bds.map((it) => {
         const b = OM.avatar.BACKDROPS[it.id];
         const st = OM.store.itemState(it);
@@ -129,6 +134,7 @@
     const changed = !same();
     const petOn = draft.pet && draft.pet !== 'none';
     const howTo = (it) => {
+      if (it.titleHint) return `<span class="small muted">${esc(it.titleHint)}</span>`;
       const st = OM.store.itemState(it);
       if (st.kind === 'buy') return `<button class="btn btn-xs btn-primary" data-act="buyItem" data-slot="${it.slot}" data-id="${it.id}" data-color="${draft[it.slot + 'Color'] || ''}">Купить · ${OM.fmt(it.price)}</button>`;
       if (st.kind === 'kit') return `<button class="btn btn-xs btn-primary" data-act="orderKit" data-id="${it.kit}">Комплект · ${OM.fmt(st.price)}</button>`;
@@ -176,6 +182,7 @@
       if (!draft) init();
       return `<div class="container">
         <div class="page-head"><h1 class="h1">Гардероб</h1><span class="small muted">Примерка бесплатна</span></div>
+        <div class="try-note" style="margin:0 0 20px;background:var(--lime-3)">${OM.icon('star', 18)}<span>Особые образы за вклад: куртка «В ритме» — за 3 недели закрытия задач подряд, мантия «Вклад месяца» — на месяц победы. Отпуск и больничный замораживают серию.</span></div>
         <div class="fitting">${mirror()}${panel()}</div>
       </div>`;
     },
@@ -210,6 +217,8 @@
         if (c) { draft[c.dataset.color + 'Color'] = c.dataset.v; repaint(); return; }
         const em = t.closest('[data-emoji]');
         if (em) { prof.emoji = em.dataset.emoji; repaint(); return; }
+        const title = t.closest('[data-title]');
+        if (title && !title.disabled) { prof.title = title.dataset.title; repaint(); return; }
         if (t.closest('[data-random]')) { randomize(); repaint(); return; }
         if (t.closest('[data-reset]')) { draft = Object.assign({}, S().av); prof = Object.assign({}, S().prof); repaint(); return; }
         if (t.closest('[data-save]') && !missing().length) {

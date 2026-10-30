@@ -102,6 +102,18 @@
     </div>`;
   }
 
+  function recognitionExtras(id, mine) {
+    const wish = OM.wishOf(id), card = OM.cardOf(id);
+    const owner = OM.isMe(id) ? OM.meId : id;
+    let html = '';
+    if (wish && wish.kitObj) {
+      const kit = wish.kitObj;
+      html += `<div class="card mt-16"><div class="card-title">Желание · ${esc(kit.name)}</div><p class="small muted mt-8">Коллеги помогают накопить из своих Коинов.</p><div class="bar-label mt-16"><span>Уже подарили</span>${OM.money(wish.got, 'coin', 18)}</div><div class="bar"><i style="width:${Math.min(100, wish.got / kit.price * 100)}%"></i></div><div class="small muted mt-8">Цель: ${OM.fmt(kit.price)} Коинов</div>${wish.from.slice(-3).map((gift) => `<div class="small mt-8">${esc((OM.person(gift.who) || {}).name || 'Коллега')}: ${esc(gift.note || 'На исполнение желания')} · ${OM.fmt(gift.amount)}</div>`).join('')}<button class="btn btn-secondary mt-16" data-act="${mine ? 'orderKit' : 'chipWish'}" ${mine ? `data-id="${kit.id}"` : `data-owner="${owner}"`}>${mine ? 'Заказать подарок' : 'Скинуться'}</button></div>`;
+    }
+    if (card) html += `<div class="card mt-16"><div class="row"><span class="way-n">${OM.icon('heart', 20)}</span><div><div class="card-title">${esc(card.title)}</div><div class="small muted">${card.signs.length} ${OM.plural(card.signs.length, ['подпись', 'подписи', 'подписей'])} от коллег</div></div></div><button class="btn btn-secondary mt-16" data-act="card" data-owner="${owner}">${mine ? 'Читать открытку' : 'Открыть и подписать'}</button></div>`;
+    return html;
+  }
+
   OM.views.profile = {
     title: 'Профиль',
     render(params) {
@@ -113,9 +125,9 @@
       const th = OM.thanksOf(id);
       const actions = mine
         ? `<a class="btn btn-primary" href="#/wardrobe">${OM.icon('hanger', 18)} Изменить образ</a>`
-        : `<button class="btn btn-primary" data-act="thank" data-to="${id}">${OM.icon('heart', 18)} Поблагодарить</button><button class="btn btn-secondary" data-act="nominate" data-who="${id}">Номинировать вклад</button>`;
+        : `<button class="btn btn-primary" data-act="thank" data-to="${id}">${OM.icon('heart', 18)} Поблагодарить</button><button class="btn btn-secondary" data-act="nominate" data-who="${id}">Номинировать вклад</button>${OM.account.canManage ? `<button class="btn btn-secondary" data-act="award" data-to="${id}">Наградить</button>` : ''}<button class="btn btn-secondary" data-act="transfer" data-to="${id}">Поделиться Коинами</button><button class="btn btn-secondary" data-act="peerBonus" data-to="${id}">Peer-бонус · 1 000</button>`;
       const badges = [
-        `<span class="tg-badge">${OM.icon('play', 13)} Забег ${OM.fmt(OM.gameBest(id))}</span>`,
+        OM.titleOf && OM.titleOf(id) ? `<span class="tg-badge">${OM.icon('star', 13)} ${esc(OM.titleOf(id))}</span>` : '',
         p.winner ? `<span class="tg-badge">${OM.icon('trophy', 14)} «Выбор коллег»</span>` : '',
       ].join('');
       return `<div class="container">
@@ -129,6 +141,7 @@
               ${(p.skills || []).length ? `<div class="small muted mt-12">Компетенции</div><div class="chips mt-8">${p.skills.map((k) => `<span class="badge">${esc(k)}</span>`).join('')}</div>` : ''}
               ${mine ? '' : `<button class="btn btn-sm btn-secondary mt-16" data-project>${OM.icon('arrow', 16)} Посмотреть проект</button>`}
             </div>
+            ${recognitionExtras(id, mine)}
           </div>
           <div>
             <section>

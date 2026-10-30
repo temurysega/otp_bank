@@ -27,19 +27,16 @@
   };
 
   const people = [
-    P('maria', 'Мария Соколова', 'f', 'Руководитель группы аналитики', 'Аналитика розничного бизнеса', 'Москва',
-      's2 bob dark round smile blush none hoodie:lime trousers:graphite sneakers:gray none none none cat:orange',
-      { backdrop: 'lime', pattern: 'coins', emoji: '🔥', frame: 'flame' }, { skills: ['SQL', 'Дашборды', 'Наставничество'], room: 'academy', x: 360 }),
-    P('irina', 'Ирина Ковалёва', 'f', 'Директор по аналитике', 'Розничный бизнес', 'Москва',
+    P('egor', 'Егор Крылов', 'm', 'Руководитель продуктовой команды', 'HR-стрим', 'Москва',
+      's2 short brown round smile none stubble hoodie:lime trousers:graphite sneakers:gray none none none cat:orange',
+      { backdrop: 'lime', pattern: 'coins', emoji: '🔥', frame: 'flame' }, { skills: ['Продукт', 'HR-аналитика', 'Наставничество'] }),
+    P('irina', 'Ирина Ковалёва', 'f', 'Директор HR-стрима', 'HR', 'Москва',
       's1 long dark lashes smile none none blazer:graphite trousers:graphite loafers:black none square none none',
       { backdrop: 'graphite', pattern: 'rings', emoji: '🎯', frame: 'lime' }, { skills: ['Стратегия', 'Аналитика', 'Команда'], room: 'team', x: 470 }),
-    P('anna', 'Анна Смирнова', 'f', 'Ведущий специалист', 'Клиентский опыт · Контактный центр', 'Москва',
-      's2 bob black round smile blush none hoodie:lime trousers:graphite sneakers:white none none none none',
-      { backdrop: 'lime', pattern: 'leaves', emoji: '📚', frame: 'choice' }, { skills: ['Обучение', 'Процессы', 'Регионы'], room: 'gallery', x: 760, winner: true }),
     P('dmitry', 'Дмитрий Козлов', 'm', 'Data Scientist', 'Розничный бизнес', 'Москва',
       's3 short brown round calm none stubble shirt:sky jeans:denim sneakers:gray none square none none',
       { backdrop: 'sky', pattern: 'dots', emoji: '🧠', frame: 'learning' }, { skills: ['Python', 'ML', 'Витрины данных'], room: 'lab', x: 960 }),
-    P('timur', 'Тимур Галиев', 'm', 'iOS-разработчик', 'ОТП Онлайн', 'Казань',
+    P('ildar', 'Ильдар Шарипов', 'm', 'iOS-разработчик', 'ОТП Онлайн', 'Казань',
       's3 side black happy grin none none hoodie:graphite joggers:graphite sneakers:lime none none headphones:lime none',
       { backdrop: 'graphite', pattern: 'sparks', emoji: '🚀', frame: 'none' }, { skills: ['iOS', 'Swift', 'Код-ревью'], room: 'academy', x: 430 }),
     P('olga', 'Ольга Петрова', 'f', 'HR бизнес-партнёр', 'Розничный бизнес', 'Москва',
@@ -79,69 +76,69 @@
 
   // Команда пользователя (виден в режиме руководителя). lastRec — дней с последнего признания от руководителя.
   const team = [
-    P('aliya', 'Алия Нуриева', 'f', 'Аналитик', 'Аналитика розничного бизнеса', 'Казань',
+    P('aliya', 'Алия Нуриева', 'f', 'Аналитик', 'HR-стрим · продуктовая команда', 'Казань',
       's3 long black big smile blush none sweater:lilac jeans:denim sneakers:violet none none none none',
       { backdrop: 'violet', pattern: 'stars', emoji: '✨', frame: 'none' }, { skills: ['SQL', 'Python', 'Регионы'], lastRec: 3, qRu: 2500, room: 'team', x: 410 }),
-    P('gleb', 'Глеб Орлов', 'm', 'Стажёр-аналитик', 'Аналитика розничного бизнеса', 'Москва',
-      's1 curly blonde big open none none tee:sky joggers:graphite sneakers:lime none none lanyard:lime none',
+    P('timur', 'Тимур Ибрагимов', 'm', 'Стажёр-аналитик', 'HR-стрим · продуктовая команда', 'Москва',
+      's3 curly black big open none none tee:sky joggers:graphite sneakers:lime none none lanyard:lime none',
       { backdrop: 'sky', pattern: 'dots', emoji: '🌱', frame: 'none' }, { skills: ['SQL', 'Excel'], lastRec: null, qRu: 0, isNew: true }),
-    P('ksenia', 'Ксения Белова', 'f', 'Старший аналитик', 'Аналитика розничного бизнеса', 'Москва',
+    P('ksenia', 'Ксения Белова', 'f', 'Старший аналитик', 'HR-стрим · продуктовая команда', 'Москва',
       's1 bob ginger round smirk freckles none shirt:white trousers:navy loafers:black none square none none',
       { backdrop: 'peach', pattern: 'leaves', emoji: '📈', frame: 'none' }, { skills: ['Витрины', 'Наставничество'], lastRec: 12, qRu: 1000 }),
-    P('igor', 'Игорь Тарасов', 'm', 'BI-разработчик', 'Аналитика розничного бизнеса', 'Москва',
+    P('igor', 'Игорь Тарасов', 'm', 'BI-разработчик', 'HR-стрим · продуктовая команда', 'Москва',
       's2 buzz dark calm calm none beard tee:graphite jeans:black boots:black none none none none',
       { backdrop: 'graphite', pattern: 'rings', emoji: '🛠️', frame: 'none' }, { skills: ['Power BI', 'DAX'], lastRec: 41, qRu: 0 }),
-    P('daria', 'Дарья Зайцева', 'f', 'Аналитик данных', 'Аналитика розничного бизнеса', 'Москва',
+    P('daria', 'Дарья Зайцева', 'f', 'Аналитик данных', 'HR-стрим · продуктовая команда', 'Москва',
       's2 bun brown happy grin blush none turtleneck:cream skirt:graphite boots:black none none scarf:red none',
       { backdrop: 'rose', pattern: 'hearts', emoji: '☕', frame: 'flame' }, { skills: ['Python', 'Статистика'], lastRec: 5, qRu: 2500 }),
-    P('nikita', 'Никита Волков', 'm', 'Data Engineer', 'Аналитика розничного бизнеса', 'Санкт-Петербург',
+    P('nikita', 'Никита Волков', 'm', 'Data Engineer', 'HR-стрим · продуктовая команда', 'Санкт-Петербург',
       's1 side brown round calm none stubble hoodie:sky joggers:graphite sneakers:gray none none headphones:graphite none',
       { backdrop: 'sky', pattern: 'sparks', emoji: '🎧', frame: 'none' }, { skills: ['Airflow', 'Spark'], lastRec: 34, qRu: 0 }),
-    P('polina', 'Полина Кузнецова', 'f', 'Продуктовый аналитик', 'Аналитика розничного бизнеса', 'Москва',
+    P('polina', 'Полина Кузнецова', 'f', 'Продуктовый аналитик', 'HR-стрим · продуктовая команда', 'Москва',
       's1 ponytail blonde round smile blush none polo:mint jeans:denim sneakers:white none none none cat:gray',
       { backdrop: 'mint', pattern: 'coins', emoji: '🧩', frame: 'none' }, { skills: ['A/B-тесты', 'Продукт'], lastRec: 18, qRu: 1000 }),
-    P('roman', 'Роман Егоров', 'm', 'Аналитик', 'Аналитика розничного бизнеса', 'Москва',
+    P('roman', 'Роман Егоров', 'm', 'Аналитик', 'HR-стрим · продуктовая команда', 'Москва',
       's3 short black wink smile none none sweater:red trousers:graphite sneakers:gray none none none none',
       { backdrop: 'peach', pattern: 'stars', emoji: '🎲', frame: 'none' }, { skills: ['SQL', 'Отчётность'], lastRec: 52, qRu: 0 }),
-    P('sofia', 'София Алексеева', 'f', 'Аналитик · Регионы', 'Аналитика розничного бизнеса', 'Екатеринбург',
+    P('sofia', 'София Алексеева', 'f', 'Аналитик · Регионы', 'HR-стрим · продуктовая команда', 'Екатеринбург',
       's4 afro black big smile none none tee:violet jeans:denim sneakers:lime none round none none',
       { backdrop: 'violet', pattern: 'dots', emoji: '🗺️', frame: 'none' }, { skills: ['Регионы', 'Геоаналитика'], lastRec: 8, qRu: 1000 }),
-    P('egor', 'Егор Смирнов', 'm', 'Ведущий аналитик', 'Аналитика розничного бизнеса', 'Москва',
+    P('ilya', 'Илья Смирнов', 'm', 'Ведущий аналитик', 'HR-стрим · продуктовая команда', 'Москва',
       's2 short brown round smile none stubble shirt:sky trousers:beige loafers:brown none none tie:navy none',
       { backdrop: 'sand', pattern: 'rings', emoji: '🎯', frame: 'flame' }, { skills: ['Модели оттока', 'SQL'], lastRec: 2, qRu: 2500 }),
-    P('marina', 'Марина Павлова', 'f', 'Аналитик рисков', 'Аналитика розничного бизнеса', 'Москва',
+    P('marina', 'Марина Павлова', 'f', 'HR-аналитик', 'HR-стрим · продуктовая команда', 'Москва',
       's5 long black lashes calm none none blazer:violet trousers:graphite loafers:black none none none none',
-      { backdrop: 'rose', pattern: 'leaves', emoji: '🌙', frame: 'none' }, { skills: ['Риски', 'Скоринг'], lastRec: 37, qRu: 0 }),
-    P('anton', 'Антон Григорьев', 'm', 'Аналитик сети', 'Аналитика розничного бизнеса', 'Самара',
+      { backdrop: 'rose', pattern: 'leaves', emoji: '🌙', frame: 'none' }, { skills: ['Опросы', 'eNPS'], lastRec: 37, qRu: 0 }),
+    P('anton', 'Антон Григорьев', 'm', 'Аналитик сети', 'HR-стрим · продуктовая команда', 'Самара',
       's2 short ginger round grin freckles none polo:white jeans:denim sneakers:gray cap:navy none none none',
       { backdrop: 'lime', pattern: 'coins', emoji: '⚽', frame: 'none' }, { skills: ['Сеть', 'Excel'], lastRec: 25, qRu: 1000 }),
-    P('yulia', 'Юлия Романова', 'f', 'Аналитик CX', 'Аналитика розничного бизнеса', 'Ростов-на-Дону',
+    P('yulia', 'Юлия Романова', 'f', 'Исследователь опыта сотрудников', 'HR-стрим · продуктовая команда', 'Ростов-на-Дону',
       's2 bob pink round smile blush none tee:white skirt:lime sneakers:violet none round none none',
-      { backdrop: 'rose', pattern: 'hearts', emoji: '💬', frame: 'none' }, { skills: ['CX', 'Опросы'], lastRec: 61, qRu: 0 }),
-    P('kirill', 'Кирилл Медведев', 'm', 'Аналитик', 'Аналитика розничного бизнеса', 'Москва',
-      's6 buzz black round smile none none hoodie:violet jeans:black sneakers:white none none none none',
-      { backdrop: 'violet', pattern: 'rings', emoji: '🔥', frame: 'flame' }, { skills: ['Python', 'Визуализация'], lastRec: 14, qRu: 1000 }),
-    P('liliya', 'Лилия Хасанова', 'f', 'Аналитик · Регионы', 'Аналитика розничного бизнеса', 'Уфа',
+      { backdrop: 'rose', pattern: 'hearts', emoji: '💬', frame: 'none' }, { skills: ['UX-исследования', 'Опросы'], lastRec: 61, qRu: 0 }),
+    P('anna', 'Анна Смирнова', 'f', 'Аналитик данных', 'HR-стрим · продуктовая команда', 'Москва',
+      's2 bob black round smile blush none hoodie:lime trousers:graphite sneakers:white none none none none',
+      { backdrop: 'lime', pattern: 'leaves', emoji: '📚', frame: 'choice' }, { skills: ['SQL', 'Хранилище данных', 'Обучение'], lastRec: 9, qRu: 2500, winner: true }),
+    P('liliya', 'Лилия Хасанова', 'f', 'Аналитик · Регионы', 'HR-стрим · продуктовая команда', 'Уфа',
       's3 bun black round smile blush none shirt:mint trousers:graphite loafers:black none none none none',
       { backdrop: 'mint', pattern: 'stars', emoji: '🌸', frame: 'none' }, { skills: ['Регионы', 'Excel'], lastRec: 6, qRu: 1500 }),
   ];
 
   // Достижения и благодарности коллег для профилей
   const ach = {
-    maria: [
-      { id: 'a-ma-1', cat: 'result', title: 'Автоматизировала еженедельный отчёт по оттоку', what: 'Перевела ручную сборку отчёта на автоматическую выгрузку и проверку.', res: 'Команда экономит 3 часа в неделю, отчёт приходит в понедельник к 9:00', ago: 6, by: 'irina', parts: ['maria', 'egor'] },
-      { id: 'a-ma-2', cat: 'learning', title: 'Провела 4 воркшопа по SQL для регионов', what: 'Собрала практикум на реальных витринах и разобрала вопросы коллег из сети.', res: '22 человека делают выгрузки сами, без заявок в аналитику', ago: 41, by: 'olga', parts: ['maria'] },
-      { id: 'a-ma-3', cat: 'enjoyment', title: 'Организовала квиз-пятницу для отдела', what: 'Придумала вопросы про продукты банка и собрала команды из разных отделов.', res: 'Пришли 34 человека из 4 команд', ago: 78, by: 'irina', parts: ['maria', 'polina'] },
+    egor: [
+      { id: 'a-eg-1', cat: 'result', title: 'Отчёт по найму собирается сам', what: 'Перевёл ручную сборку отчёта на автоматическую выгрузку из хранилища.', res: 'Команда экономит 3 часа в неделю', ago: 6, by: 'irina', parts: ['egor', 'ilya'] },
+      { id: 'a-eg-2', cat: 'learning', title: '4 воркшопа по HR-аналитике для регионов', what: 'Собрал практикум на реальных данных и разобрал вопросы HR-партнёров из сети.', res: '22 человека делают выгрузки сами', ago: 41, by: 'olga', parts: ['egor'] },
+      { id: 'a-eg-3', cat: 'enjoyment', title: 'Квиз-пятница для стрима', what: 'Придумал вопросы про продукты банка и собрал команды из разных отделов.', res: 'Пришли 34 человека из 4 команд', ago: 78, by: 'irina', parts: ['egor', 'polina'] },
     ],
     anna: [
-      { id: 'a-anna-1', cat: 'learning', title: 'Помогла командам разобраться с новым процессом', what: 'Подготовила понятную инструкцию и провела разбор вопросов с коллегами из регионов.', res: 'У команд появился единый маршрут работы и общий материал для новичков', ago: 9, by: 'olga', parts: ['anna'] },
-      { id: 'a-anna-2', cat: 'result', title: 'Сократила повторные обращения по картам', what: 'Нашла частую причину повторных звонков и переписала подсказку для операторов.', res: 'Повторных обращений по теме стало на 18% меньше', ago: 64, by: 'olga', parts: ['anna', 'natalia'] },
+      { id: 'a-anna-1', cat: 'learning', title: 'Гайд по данным для всего стрима', what: 'Заметила, что дашборд тянет данные из хранилища некорректно, разобралась, собрала гайд и провела обучение для команды.', res: 'По инструкции работает весь HR-стрим', ago: 9, by: 'egor', parts: ['anna'] },
+      { id: 'a-anna-2', cat: 'result', title: 'Починила дашборд найма', what: 'Нашла ошибку в выгрузке из хранилища и переписала запрос.', res: 'Цифры по найму сходятся с отчётностью', ago: 30, by: 'egor', parts: ['anna', 'nikita'] },
     ],
     dmitry: [
       { id: 'a-dm-1', cat: 'result', title: 'Единая витрина оттока для трёх команд', what: 'Нашёл ошибку в витрине, подготовил инструкцию и обучил коллег.', res: 'Теперь три команды используют единый подход', ago: 12, by: 'irina', parts: ['dmitry', 'elena'] },
     ],
-    timur: [
-      { id: 'a-ti-1', cat: 'learning', title: 'Код-ревью-клуб для стажёров', what: 'Провёл 6 разборов кода в формате «ревью вслух» для новичков.', res: 'Время ревью у стажёров сократилось вдвое', ago: 15, by: 'olga', parts: ['timur'] },
+    ildar: [
+      { id: 'a-il-1', cat: 'learning', title: 'Код-ревью-клуб для стажёров', what: 'Провёл 6 разборов кода в формате «ревью вслух» для новичков.', res: 'Время ревью у стажёров сократилось вдвое', ago: 15, by: 'olga', parts: ['ildar'] },
     ],
     artem: [
       { id: 'a-ar-1', cat: 'result', title: 'Очередь в отделении −30%', what: 'Перестроил график окон под пиковые часы и обучил смену.', res: 'Среднее ожидание — 6 минут вместо 9', ago: 20, by: 'ruslan', parts: ['artem'] },
@@ -153,21 +150,21 @@
       { id: 'a-ve-1', cat: 'learning', title: 'Курс по сложным звонкам', what: 'Собрала короткий курс с разбором реальных диалогов контактного центра.', res: 'Эскалаций после звонков стало на 12% меньше', ago: 22, by: 'olga', parts: ['vera', 'natalia'] },
     ],
     pavel: [
-      { id: 'a-pa-1', cat: 'result', title: 'Ночной релиз без простоя', what: 'Подготовил миграцию стенда с откатом за 10 минут и провёл её ночью.', res: 'Клиенты не заметили обновления', ago: 11, by: 'irina', parts: ['pavel', 'timur'] },
+      { id: 'a-pa-1', cat: 'result', title: 'Ночной релиз без простоя', what: 'Подготовил миграцию стенда с откатом за 10 минут и провёл её ночью.', res: 'Клиенты не заметили обновления', ago: 11, by: 'irina', parts: ['pavel', 'ildar'] },
     ],
     aliya: [
-      { id: 'a-al-1', cat: 'result', title: 'Автосверка выгрузок для регионов', what: 'Написала скрипт, который сверяет 40 выгрузок за 5 минут вместо 2 часов.', res: 'Регионы получают данные к 9 утра', ago: 10, by: 'maria', parts: ['aliya', 'egor'] },
+      { id: 'a-al-1', cat: 'result', title: 'Автосверка выгрузок для регионов', what: 'Написала скрипт, который сверяет 40 выгрузок за 5 минут вместо 2 часов.', res: 'Регионы получают данные к 9 утра', ago: 10, by: 'egor', parts: ['aliya', 'ilya'] },
     ],
   };
   const thanks = {
-    maria: [
-      { from: 'aliya', cat: 'result', what: 'Помогла собрать дашборд оттока к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1 },
-      { from: 'dmitry', cat: 'learning', what: 'Объяснила, как устроена витрина продаж', help: 'Сэкономил день на разборе', ago: 16 },
+    egor: [
+      { from: 'aliya', cat: 'result', what: 'Помог собрать дашборд найма к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1 },
+      { from: 'dmitry', cat: 'learning', what: 'Объяснил, как устроена витрина найма', help: 'Сэкономил день на разборе', ago: 16 },
       { from: 'ksenia', cat: 'enjoyment', what: 'Квиз-пятница', help: 'Познакомились с ребятами из рисков', ago: 77 },
     ],
     anna: [
-      { from: 'dmitry', cat: 'learning', what: 'Инструкция по новому процессу витрины', help: 'Разобрались за день, а не за неделю', ago: 0.2 },
-      { from: 'natalia', cat: 'learning', what: 'Разбор вопросов для регионов', help: 'Новички в Ростове работают по одной схеме', ago: 6 },
+      { from: 'dmitry', cat: 'learning', what: 'Гайд по выгрузке из хранилища', help: 'Разобрались за день, а не за неделю', ago: 0.2 },
+      { from: 'polina', cat: 'learning', what: 'Обучение по гайду для команды', help: 'Весь стрим считает данные одинаково', ago: 6 },
     ],
   };
 
@@ -198,6 +195,8 @@
     I('knit', 'top', 'Свитер «Learning»', 'digital', { price: 700 }),
     I('otp-tee', 'top', 'Футболка ОТП', 'kit', { kit: 'kit-tee' }),
     I('otp-hoodie', 'top', 'Худи ОТП', 'kit', { kit: 'kit-hoodie' }),
+    I('streak-jacket', 'top', 'Куртка «В ритме»', 'taskStreak', { need: 3, colors: ['lime', 'violet'] }),
+    I('month-jacket', 'top', 'Мантия «Вклад месяца»', 'monthAward', { colors: ['violet', 'lime'] }),
 
     I('jeans', 'bottom', 'Джинсы', 'base', { colors: ['denim', 'black', 'lightdenim'] }),
     I('trousers', 'bottom', 'Брюки', 'base', { colors: ['graphite', 'beige', 'navy', 'olive'] }),
@@ -216,7 +215,7 @@
     I('cap', 'hat', 'Кепка', 'base', { colors: ['graphite', 'navy', 'white', 'violet'] }),
     I('beanie', 'hat', 'Шапка', 'base', { colors: ['lime', 'graphite', 'red', 'sky'] }),
     I('bucket', 'hat', 'Панама исследователя', 'routeAll'),
-    I('party', 'hat', 'Праздничный колпак', 'event', { event: 'Юбилей: 3 года в ОТП' }),
+    I('party', 'hat', 'Праздничный колпак', 'event', { event: 'Награда за стаж' }),
     I('otp-cap', 'hat', 'Кепка ОТП', 'kit', { kit: 'kit-cap' }),
 
     I('none', 'glasses', 'Без очков', 'base'),
@@ -235,7 +234,7 @@
     I('none', 'pet', 'Без питомца', 'base'),
     I('cat', 'pet', 'Кот', 'base', { colors: ['orange', 'gray', 'black', 'cream'] }),
     I('dog', 'pet', 'Пёс', 'base', { colors: ['sand', 'brown', 'white'] }),
-    I('fox', 'pet', 'Лис', 'streak', { need: 14 }),
+    I('fox', 'pet', 'Лис', 'streak', { need: 8 }),
     I('owl', 'pet', 'Сова «Learning»', 'ach', { ach: 'learning', how: 'Подтверждённое достижение Learning' }),
     I('hedgehog', 'pet', 'Ёжик', 'routeAll'),
     I('bot', 'pet', 'Робот', 'digital', { price: 800 }),
@@ -261,7 +260,7 @@
 
     I('none', 'frame', 'Без рамки', 'base'),
     I('lime', 'frame', 'Лаймовая', 'base'),
-    I('flame', 'frame', 'Огонёк', 'streak', { need: 7 }),
+    I('flame', 'frame', 'Огонёк', 'streak', { need: 4 }),
     I('learning', 'frame', 'Learning', 'ach', { ach: 'learning', how: 'Подтверждённое достижение Learning' }),
     I('route', 'frame', 'Исследователь', 'routeAll'),
     I('choice', 'frame', '«Выбор коллег»', 'ach', { ach: 'winner', how: 'Победа в «Выборе коллег»' }),
@@ -280,21 +279,21 @@
 
   const stories = {
     team: { title: 'История команды', text: 'Новосибирск перестроил окна под пиковые часы — ожидание с 9 до 6 минут.' },
-    gallery: { title: 'Вклад, который видно', text: 'Анна собрала инструкцию для регионов — её номинировали коллеги из сети.' },
-    academy: { title: 'Ревью вслух', text: 'Тимур разбирает код стажёров вслух — ревью стало вдвое быстрее.' },
+    gallery: { title: 'Вклад, который видно', text: 'Анна собрала гайд по данным — по нему работает весь стрим.' },
+    academy: { title: 'Ревью вслух', text: 'Ильдар разбирает код стажёров вслух — ревью стало вдвое быстрее.' },
     lab: { title: 'От идеи до кнопки', text: 'Кнопку «Спасибо» в рабочем чате внедрили за 6 недель.' },
   };
 
   const ideas = [
-    { title: 'Кнопка «Спасибо» в рабочем чате', author: 'timur', status: 'done', note: 'Внедрено · 6 недель от идеи' },
-    { title: 'Шаблон инструкции для новичков', author: 'anna', status: 'work', note: 'Пилот в трёх командах' },
+    { title: 'Кнопка «Спасибо» в рабочем чате', author: 'ildar', status: 'done', note: 'Внедрено · 6 недель от идеи' },
+    { title: 'Гайд по данным для новичков', author: 'anna', status: 'work', note: 'Пилот в трёх командах' },
     { title: 'Подсказка руководителю: кого давно не отмечали', author: 'olga', status: 'review', note: 'Рассмотрят до 5 ноября' },
     { title: 'Голосование за дизайн новой коллекции мерча', author: 'kamila', status: 'review', note: 'Сбор голосов в Галерее' },
   ];
 
   const mentors = [
     { who: 'vera', topic: 'Как вести обучение для взрослых', slots: 3 },
-    { who: 'timur', topic: 'Код-ревью без боли', slots: 1 },
+    { who: 'ildar', topic: 'Код-ревью без боли', slots: 1 },
     { who: 'sergey', topic: 'Фишинг: как не попасться', slots: 5 },
     { who: 'dmitry', topic: 'Python для аналитиков', slots: 2 },
   ];
@@ -306,43 +305,61 @@
       { id: 'kit-tee', name: 'Футболка + образ', price: 5000, limit: 30, left: 11, twin: 'otp-tee', slot: 'top', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], desc: 'Хлопковая футболка лаймового цвета и её цифровой двойник' },
       { id: 'kit-hoodie', name: 'Худи + образ', price: 15000, limit: 10, left: 4, twin: 'otp-hoodie', slot: 'top', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], desc: 'Тёплое графитовое худи с лаймовым принтом и его цифровой двойник' },
     ],
+    // Сертификаты из кейса; лимиты держат ёмкость окна
     certs: [
-      { id: 'c-books', name: 'Книжный магазин', nominal: 1000, price: 5000, color: '#F1E8F9', ink: '#7A4CA3' },
-      { id: 'c-market', name: 'Маркетплейс', nominal: 1000, price: 5000, color: '#E3F2FC', ink: '#2F6FAF' },
-      { id: 'c-coffee', name: 'Кофейня', nominal: 500, price: 2500, color: '#FFF1DC', ink: '#B26A00' },
-      { id: 'c-sport', name: 'Спорт и фитнес', nominal: 2000, price: 10000, color: '#EEFFBF', ink: '#3F6B00' },
+      { id: 'c-apple', name: 'Золотое яблоко', nominal: 1000, price: 5000, color: '#FFF1DC', ink: '#B26A00' },
+      { id: 'c-magnit', name: 'Магнит', nominal: 1000, price: 5000, color: '#FDE8E8', ink: '#C62828' },
+      { id: 'c-deli', name: 'Делимобиль', nominal: 1000, price: 5000, color: '#E3F2FC', ink: '#2F6FAF' },
+      { id: 'c-otp', name: 'OTP Store', nominal: 2000, price: 10000, color: '#EEFFBF', ink: '#3F6B00' },
     ],
+    certLimit: 3,
     privileges: [
       { id: 'pv-remote', name: 'Удалённый день', price: 1500, note: 'По согласованию графика с руководителем' },
       { id: 'pv-early', name: 'Уйти на 2 часа раньше', price: 1000, note: 'В пределах лимита часов подразделения' },
-      { id: 'pv-dayoff', name: 'Дополнительный выходной', price: 5000, note: 'Для сети — сопоставимый выбор без ухудшения SLA' },
+      { id: 'pv-dayoff', name: 'Дополнительный выходной', price: 5000, note: 'Не больше 2 дней в год' },
     ],
     experiences: [
       { id: 'ex-expert', name: 'Встреча с экспертом банка', price: 2000, note: 'Добровольно, 45 минут, тема на ваш выбор' },
       { id: 'ex-lunch', name: 'Обед с командой другого направления', price: 3000, note: 'Знакомство с коллегами и их задачами' },
+      { id: 'ex-family', name: 'Место на family day', price: 1500, note: 'Мероприятие уже оплачено — коины его не дорожают' },
+    ],
+    // Аукцион уникального опыта: тратит коины без денег из бюджета наград
+    auction: [
+      { id: 'au-cube', name: 'Кубик Рубика ОТП', note: 'Лимитированный, в цветах офисов CareTech', bid: 4200, step: 300, hours: 30, best: true },
+      { id: 'au-park', name: 'Парковка у офиса на месяц', bid: 6500, step: 500, hours: 20 },
+      { id: 'au-strat', name: 'Место на стратсессии', bid: 9000, step: 500, hours: 52 },
+      { id: 'au-lunch', name: 'Обед с членом правления', bid: 12000, step: 1000, hours: 75 },
+      { id: 'au-room', name: 'Назвать переговорку', bid: 5000, step: 500, hours: 44 },
+      { id: 'au-brand', name: 'Сняться в бренд-кампании', bid: 8000, step: 500, hours: 96 },
+    ],
+    // Сообщества собирают коины на цель — банк оплачивает её из бюджета мероприятий
+    communities: [
+      { id: 'cm-run', name: 'Беговой клуб', what: 'Форма клуба для полумарафона', goal: 60000, got: 41200, who: 'daria' },
+      { id: 'cm-ai', name: 'Клуб ИИ', what: 'Митап с экспертами SpeechSense', goal: 40000, got: 12500, who: 'dmitry' },
+      { id: 'cm-games', name: 'Настолки по пятницам', what: 'Турнир между командами', goal: 25000, got: 22300, who: 'maxim' },
     ],
   };
 
   const feed = [
-    { from: 'dmitry', to: 'anna', cat: 'learning', what: 'Инструкция по новому процессу витрины', help: 'Разобрались за день, а не за неделю', ago: 0.15, via: 'chat' },
-    { from: 'aliya', to: 'maria', cat: 'result', what: 'Помогла собрать дашборд оттока к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1, via: 'chat' },
-    { from: 'timur', to: 'pavel', cat: 'result', what: 'Поднял тестовый стенд ночью перед релизом', help: 'Релиз прошёл без простоя', ago: 1.4 },
+    { from: 'dmitry', to: 'anna', cat: 'learning', what: 'Гайд по выгрузке из хранилища', help: 'Разобрались за день, а не за неделю', ago: 0.15, via: 'chat' },
+    { from: 'aliya', to: 'egor', cat: 'result', what: 'Помог собрать дашборд найма к дедлайну', help: 'Отчёт ушёл в регионы вовремя', ago: 1, via: 'chat' },
+    { from: 'ildar', to: 'pavel', cat: 'result', what: 'Поднял тестовый стенд ночью перед релизом', help: 'Релиз прошёл без простоя', ago: 1.4 },
     { from: 'kamila', to: 'maxim', cat: 'enjoyment', what: 'Настольные игры по пятницам', help: 'Команда выдохнула после квартала', ago: 2 },
     { from: 'natalia', to: 'vera', cat: 'learning', what: 'Курс по сложным звонкам', help: 'Эскалаций стало меньше', ago: 3 },
-    { from: 'ksenia', to: 'gleb', cat: 'learning', what: 'FAQ для стажёров по витринам', help: 'Новенькие стартуют на третий день', ago: 4, via: 'chat' },
+    { from: 'ksenia', to: 'timur', cat: 'learning', what: 'FAQ для стажёров по витринам', help: 'Новенькие стартуют на третий день', ago: 4, via: 'chat' },
   ];
 
   const finalists = {
     result: [
       { id: 'f1', who: 'dmitry', title: 'Единая витрина оттока для трёх команд', text: 'Нашёл ошибку в витрине, подготовил инструкцию и обучил коллег.', res: 'Три команды считают отток одинаково', parts: ['dmitry', 'elena'] },
       { id: 'f2', who: 'artem', title: 'Очередь в отделении −30%', text: 'Перестроил график окон под пиковые часы и обучил смену.', res: 'Ожидание — 6 минут вместо 9', parts: ['artem'] },
-      { id: 'f3', who: 'aliya', title: 'Автосверка выгрузок для регионов', text: 'Написала скрипт, который сверяет 40 выгрузок за 5 минут.', res: 'Регионы получают данные к 9 утра', parts: ['aliya', 'egor'] },
-      { id: 'f4', who: 'pavel', title: 'Ночной релиз без простоя', text: 'Подготовил миграцию стенда с откатом за 10 минут.', res: 'Клиенты не заметили обновления', parts: ['pavel', 'timur'] },
+      { id: 'f3', who: 'aliya', title: 'Автосверка выгрузок для регионов', text: 'Написала скрипт, который сверяет 40 выгрузок за 5 минут.', res: 'Регионы получают данные к 9 утра', parts: ['aliya', 'ilya'] },
+      { id: 'f4', who: 'pavel', title: 'Ночной релиз без простоя', text: 'Подготовил миграцию стенда с откатом за 10 минут.', res: 'Клиенты не заметили обновления', parts: ['pavel', 'ildar'] },
     ],
     learning: [
-      { id: 'f5', who: 'anna', title: 'Единая инструкция для разных команд', text: 'Подготовила понятную инструкцию и провела разбор вопросов с коллегами из регионов.', res: 'Единый маршрут работы и материал для новичков', parts: ['anna'] },
-      { id: 'f6', who: 'timur', title: 'Код-ревью-клуб для стажёров', text: 'Шесть открытых разборов кода для новичков.', res: 'Ревью у стажёров вдвое быстрее', parts: ['timur'] },
-      { id: 'f7', who: 'vera', title: 'Курс по сложным звонкам', text: 'Короткий курс на реальных диалогах контактного центра.', res: 'Эскалаций на 12% меньше', parts: ['vera', 'natalia'] },
+      { id: 'f5', who: 'anna', title: 'Гайд по данным для всего стрима', text: 'Разобралась с выгрузкой из хранилища, собрала гайд и провела обучение.', res: 'По инструкции работает весь стрим', parts: ['anna'] },
+      { id: 'f6', who: 'ildar', title: 'Код-ревью-клуб для стажёров', text: 'Шесть открытых разборов кода для новичков.', res: 'Ревью у стажёров вдвое быстрее', parts: ['ildar'] },
+      { id: 'f7', who: 'vera', title: 'Курс по сложным звонкам', text: 'Короткий курс на реальных диалогах контактного центра.', res: 'Эскалаций на 12% меньше', parts: ['vera', 'natalia', 'ksenia'] },
       { id: 'f8', who: 'sergey', title: 'Антифишинг-тренировка для сети', text: 'Учебная рассылка и разбор ошибок для 40 отделений.', res: 'Кликов по фишингу втрое меньше', parts: ['sergey'] },
     ],
     enjoyment: [
@@ -359,162 +376,236 @@
     { id: 'major', name: 'Значимый результат', amount: 5000, desc: 'Подтверждённый межкомандный эффект, перечислены участники' },
   ];
 
-  const bonusTiers = [
-    { pct: 1, name: 'Признаёте вклад', cond: 'Награды в квартале с описанием вклада' },
-    { pct: 2, name: 'Видите команду', cond: 'Охват признанием ≥ 60% команды за 30 дней' },
-    { pct: 3, name: 'Признаёте вовремя', cond: 'Охват ≥ 85% и медиана «вклад → награда» ≤ 7 дней' },
+  // «Индекс признания» руководителя: фиксированные ступени, сумма выданных наград не влияет
+  const indexTiers = [
+    { id: 'notice', name: 'Замечаю', from: 60, bonus: 2000 },
+    { id: 'support', name: 'Поддерживаю', from: 75, bonus: 4000 },
+    { id: 'inspire', name: 'Вдохновляю', from: 90, bonus: 6000, perk: 'Лидер признания: рамка, место в Галерее, завтрак с правлением' },
   ];
 
   const manager = {
-    teamName: 'Аналитика розничного бизнеса',
-    fundYear: 120000,
-    usedBeforeQ: 69000,
-    qAwarded: 12500,
+    teamName: 'HR-стрим · продуктовая команда',
+    // Фонд начисляется по 1/12 в месяц, неиспользованное переносится до 3 месяцев, затем уходит в общий пул признания
+    fundMonth: 10000,
+    carry: 7500,
+    usedMonth: 2500,
     median: 5,
+    weeks: 8,
+    weeksGoal: 10,
+    quarterWeeks: 13,
+    voice: 4.1,
+    voiceN: 11,
     byMonth: [['Янв', 6000], ['Фев', 7500], ['Мар', 9000], ['Апр', 5000], ['Май', 7500], ['Июн', 9000], ['Июл', 6000], ['Авг', 8500], ['Сен', 10500], ['Окт', 12500]],
     byCat: { result: 46, learning: 33, enjoyment: 21 },
     coverage: [33, 40, 40, 47, 53, 47, 53, 60, 53, 60, 60, 60],
     ttr: [['0–2', 9], ['3–7', 14], ['8–14', 6], ['15–30', 3], ['30+', 1]],
     reviews: [
       { id: 'rv1', who: 'igor', cat: 'result', title: 'Пересобрал BI-отчёт для сети', text: 'Отчёт для 40 отделений грузится за 3 минуты вместо 12.', by: 'anton', parts: ['igor'], ago: 2, suggest: 'improve' },
-      { id: 'rv2', who: 'gleb', cat: 'learning', title: 'FAQ для стажёров по витринам', text: 'Собрал ответы на частые вопросы и примеры запросов.', by: 'ksenia', parts: ['gleb'], ago: 3, suggest: 'help' },
+      { id: 'rv2', who: 'timur', cat: 'learning', title: 'FAQ для стажёров по витринам', text: 'Собрал ответы на частые вопросы и примеры запросов.', by: 'ksenia', parts: ['timur'], ago: 3, suggest: 'help' },
       { id: 'rv3', who: 'roman', cat: 'enjoyment', title: 'Квиз-пятница для отдела', text: 'Провёл квиз про продукты банка для четырёх команд.', by: 'polina', parts: ['roman', 'polina'], ago: 5, suggest: 'help' },
     ],
+    // Peer-бонусы, которые ждут подтверждения руководителя получателя
+    peers: [{ id: 'pq1', from: 'polina', to: 'anna', note: 'Разобрала с нами гайд по данным', ago: 1 }],
   };
 
-  // Сводка программы для администратора. Суммы — млн ₽ и млн единиц валюты, по финансовой модели решения.
+  // Сводка программы для администратора: прогноз на 10-й месяц 2027 года по финансовой модели решения.
+  // Суммы — млн ₽ и млн единиц валюты.
   const admin = {
-    year: 2026,
-    kpi: { coverage: 41, coverageBase: 31, median: 6, csi: 4.71, csiGoal: 4.85, onTime: 96 },
+    year: 2027,
+    month: 10,
+    kpi: { coverage: 41, coverageBase: 31, median: 6, csi: 4.71, csiGoal: 4.85, onTime: 96, er: 72, erBase: 68, erGoal: 75 },
+    managers: { total: 315, active: 248, tiers: [['Вдохновляю', 34], ['Поддерживаю', 71], ['Замечаю', 102], ['Ниже 60', 108]], pool: 1.6, poolMax: 2.5 },
     budget: { total: 30, paid: 21.4, orders: 0.9, reserve: 3 },
     window: { name: 'Ноябрьское окно', cap: 2.25, used: 0.62, queue: 318 },
     stock: { start: 32, now: 26.8, target: 25 },
-    funds: 9.6,
-    emission: [['Признание руководителей', 58.4, 70], ['Стаж и важные даты', 19.2, 25], ['Инициативы команд', 3.4, 5]],
+    funds: 4.1,
+    emission: [['Фонды руководителей', 46.2, 56], ['Центральный фонд: peer-бонусы, индекс, «Выбор коллег»', 11.1, 14], ['Стаж и важные даты', 19.2, 25], ['Фонд командных инициатив', 3.4, 5]],
+    sim: { start: 32, emission: 20, capacity: 27, k: 1, demand: 100, free: 3 },
     signals: [
-      { id: 'sg1', who: ['pavel', 'timur'], title: 'Встречные переводы', text: '6 переводов Коинов в паре за месяц', detail: 'Павел и Тимур шесть раз за месяц перевели друг другу одинаковые суммы.' },
-      { id: 'sg2', who: ['ruslan'], title: 'Всплеск в конце квартала', text: '72% фонда за последние 3 дня', detail: 'Руслан выдал почти весь квартальный фонд в последние три дня квартала.' },
-      { id: 'sg3', who: ['artem'], title: 'Узкий круг', text: '80% фонда — двум сотрудникам', detail: '80% квартальных наград Артёма получили два человека из команды в 14 сотрудников.' },
+      { id: 'sg1', who: ['pavel', 'ildar'], title: 'Встречные переводы', text: '6 переводов Коинов в паре за месяц', detail: 'Павел и Ильдар шесть раз за месяц перевели друг другу одинаковые суммы.' },
+      { id: 'sg2', who: ['ruslan'], title: 'Всплеск в конце месяца', text: '72% фонда за последние 3 дня', detail: 'Руслан выдал почти весь месячный фонд в последние три дня месяца.' },
+      { id: 'sg3', who: ['artem'], title: 'Узкий круг', text: '80% наград — двум сотрудникам', detail: 'За 3 месяца 80% наград Артёма получили два человека из команды в 14 сотрудников.' },
     ],
+    requestRules: 'Ценность и измеримый результат · до 50 000 · решение за 5 дней · отчёт после',
+    requestMax: 50000,
     requests: [
-      { id: 'rq1', from: 'natalia', team: 'Контактный центр · Ростов', amount: 20000, what: 'Наставничество 12 новичков в ноябре' },
-      { id: 'rq2', from: 'sergey', team: 'Сообщество «Кибергигиена»', amount: 15000, what: 'Квиз по безопасности для 40 отделений' },
-      { id: 'rq3', from: 'maxim', team: 'Кредитные карты', amount: 30000, what: 'Начисления за просмотр новостей продукта' },
+      { id: 'rq1', from: 'natalia', team: 'Контактный центр · Ростов', amount: 20000, what: '12 новичков прошли испытательный срок с наставниками' },
+      { id: 'rq2', from: 'sergey', team: 'Сообщество «Кибергигиена»', amount: 15000, what: 'Квиз в 40 отделениях: кликов по фишингу втрое меньше' },
+      { id: 'rq3', from: 'maxim', team: 'Кредитные карты', amount: 30000, what: 'Начисления за просмотр новостей продукта', rule: 'Нарушает правило: клики не оплачиваем' },
+      { id: 'rq4', from: 'daria', team: 'Беговой клуб', amount: 80000, what: 'Форма клуба для полумарафона', rule: 'Выше потолка 50 000 — через сбор сообщества' },
     ],
   };
 
-  // Тестовые аккаунты демо-стенда. У каждого свой стартовый баланс, награды, задачи и прогресс.
+  // Открытки от команды: первый день, стаж, день рождения
+  const cards = {
+    timur: {
+      kind: 'first', title: 'Добро пожаловать в команду!', gift: 'Welcome-набор: кепка ОТП и блокнот — на ресепшене',
+      signs: [
+        ['egor', 'Рады, что ты с нами! Первая задача — не бояться спрашивать'], ['ksenia', 'Я твой наставник — пиши в любой момент'],
+        ['aliya', 'Добро пожаловать! Покажу, где лучший кофе'], ['anna', 'Гайд по данным — в закрепе, он спасёт'], ['igor', 'Отличного старта!'],
+        ['daria', 'Ждём на пятничном квизе'], ['polina', 'Удачи на первых задачах'], ['roman', 'Welcome!'], ['sofia', 'Привет из Екатеринбурга'],
+        ['ilya', 'Код-ревью — по средам, приходи'], ['anton', 'Рады новичку в команде'], ['liliya', 'Удачи — у тебя всё получится'],
+      ],
+    },
+    egor: {
+      kind: 'tenure', title: '3 года в ОТП',
+      signs: [
+        ['irina', 'Спасибо за команду, которую ты собрал'], ['aliya', 'Лучший руководитель, без шуток'], ['anna', 'Спасибо, что заметил гайд'],
+        ['ksenia', 'С праздником!'], ['daria', 'Три года — это серьёзно'], ['polina', 'Ура!'], ['ilya', 'С юбилеем в ОТП'], ['olga', 'Поздравляем от HR'], ['sofia', 'С праздником из Екатеринбурга'],
+      ],
+    },
+  };
+
+  // Вишлисты: коллеги докидывают свои коины — новых коинов не появляется
+  const wishes = {
+    timur: { kit: 'kit-hoodie', from: [['aliya', 500, 'На первую худи'], ['ksenia', 1000, 'От наставника'], ['polina', 300, '']] },
+    aliya: { kit: 'kit-cap', from: [['igor', 300, '']] },
+  };
+
+  // Тестовые аккаунты демо-стенда — герои кейса. У каждого свой баланс, награды и прогресс.
   const teamIds = team.map((p) => p.id);
+  const teamOf = (me) => ['egor'].concat(teamIds.filter((id) => id !== me));
   const accounts = [
     {
-      id: 'maria', person: 'maria', login: 'm.sokolova@otp-demo', badge: 'Руководитель группы',
-      about: 'Полный путь: офис, гардероб, бонусы и кабинет руководителя с бонусом 1–2–3%',
+      id: 'egor', person: 'egor', login: 'e.krylov@otp-demo', badge: 'Руководитель', since: 3,
+      about: 'Наградил аналитика за гайд. Видит индекс признания и кого давно не отмечали',
       canManage: true, team: teamIds, managerId: 'irina',
       start: {
-        coin: 6850, ru: 3500, streak: 12, game: 840, petName: 'Пиксель', petMood: 64, owned: ['glasses:sun'],
+        coin: 6850, ru: 3500, streak: 12, game: 840, petName: 'Пиксель', growth: 26, owned: ['glasses:sun'],
         pending: [
-          { id: 'pr1', kind: 'award', tier: 'Улучшение', amount: 2500, cur: 'ru', from: 'irina', cat: 'result', text: 'Автоматизировала еженедельный отчёт по оттоку: −3 часа ручной работы в неделю', ago: 1, room: 'team' },
-          { id: 'pr2', kind: 'event', tier: 'Юбилей', amount: 1500, cur: 'coin', from: null, text: '3 года в ОТП — спасибо, что вы с нами', ago: 0, room: 'reception' },
+          { id: 'pr1', kind: 'award', tier: 'Улучшение', amount: 2500, cur: 'ru', from: 'irina', cat: 'result', text: 'Отчёт по найму собирается сам: −3 часа ручной работы в неделю', ago: 1, room: 'team' },
+          { id: 'pr2', kind: 'event', tier: 'Стаж 3 года', amount: 3000, cur: 'coin', from: null, text: '3 года в ОТП — спасибо, что вы с нами', ago: 0, room: 'reception', tenure: true },
         ],
         history: [
-          { id: 'h1', ago: 13, title: 'Сертификат «Книжный магазин» 1 000 ₽', src: 'Магазин', amt: -5000, cur: 'coin' },
-          { id: 'h2', ago: 25, title: 'Конвертация в Коины', src: 'Конвертация', amt: 2000, cur: 'coin' },
-          { id: 'h3', ago: 25, title: 'Конвертация РуКоинов', src: 'Конвертация', amt: -2000, cur: 'ru' },
-          { id: 'h4', ago: 36, title: 'Помощь: разобрала выгрузку для сети', src: 'Признание руководителя', amt: 1000, cur: 'ru' },
+          { id: 'h1', ago: 13, title: 'Сертификат «Золотое яблоко» 1 000 ₽', src: 'Магазин', amt: -5000, cur: 'coin' },
+          { id: 'h2', ago: 25, title: 'Обмен РуКоинов на Коины', src: 'Обмен', amt: 2000, cur: 'coin' },
+          { id: 'h3', ago: 25, title: 'Обмен РуКоинов на Коины', src: 'Обмен', amt: -2000, cur: 'ru' },
+          { id: 'h4', ago: 36, title: 'Помощь: разобрал выгрузку для сети', src: 'От руководителя', amt: 1000, cur: 'ru' },
           { id: 'h5', ago: 52, title: 'Подарок коллеги · Алия Нуриева', src: 'Подарок коллеги', amt: 300, cur: 'coin' },
-          { id: 'h6', ago: 59, title: 'Значимый результат: модель оттока для регионов', src: 'Признание руководителя', amt: 5000, cur: 'ru' },
+          { id: 'h6', ago: 59, title: 'Значимый результат: модель найма для регионов', src: 'От руководителя', amt: 5000, cur: 'ru' },
           { id: 'h7', ago: 76, title: 'Очки «Солнцезащитные»', src: 'Гардероб', amt: -300, cur: 'coin' },
           { id: 'h8', ago: 89, title: 'Удалённый день', src: 'Привилегии', amt: -1500, cur: 'ru' },
         ],
         orders: [
-          { id: 'o-1042', name: 'Сертификат «Книжный магазин» 1 000 ₽', price: 5000, cur: 'coin', status: 'done', ago: 13, kind: 'cert' },
+          { id: 'o-1042', name: 'Сертификат «Золотое яблоко» 1 000 ₽', price: 5000, cur: 'coin', status: 'done', ago: 13, kind: 'cert' },
         ],
       },
-      tasks: [
-        { id: 't1', text: 'Сверить выгрузку по оттоку за октябрь', tag: 'Трекер · ANL-482' },
-        { id: 't2', text: 'Ревью дашборда Алии', tag: 'Трекер · ANL-479' },
-        { id: 't3', text: 'Созвон с регионами: план на ноябрь', tag: 'Календарь · 16:00' },
+      tools: [
+        { id: 'tl1', src: 'tracker', title: 'Задача HR-482 закрыта', who: ['aliya', 'igor'], what: 'Закрыли HR-482: выгрузка по найму за октябрь' },
+        { id: 'tl2', src: 'calendar', title: 'Прошла встреча «План на ноябрь»', who: ['sofia'], what: 'Подготовила план встречи с регионами' },
       ],
       notifs: [{ id: 'n-th-aliya', ic: 'heart', go: '#/profile/me', ago: 1, text: 'Алия Нуриева поблагодарила вас в рабочем чате' }],
+      year: { thanksIn: 41, helped: 18, value: 'learning', rare: 'Квиз для 34 человек из 4 команд' },
     },
     {
-      id: 'gleb', person: 'gleb', login: 'g.orlov@otp-demo', badge: 'Новый сотрудник',
-      about: 'Первый день: знакомство на ресепшене, адаптация и первые награды',
-      canManage: false, team: ['maria'].concat(teamIds.filter((id) => id !== 'gleb')), managerId: 'maria',
-      start: {
-        coin: 300, ru: 0, streak: 4, game: 0, petName: 'Бублик', petMood: 72, owned: [],
-        pending: [
-          { id: 'pg1', kind: 'event', tier: 'Адаптация', amount: 500, cur: 'coin', from: null, text: 'Первые 30 дней в ОТП — добро пожаловать в команду', ago: 0, room: 'reception' },
-          { id: 'pg2', kind: 'award', tier: 'Помощь', amount: 1000, cur: 'ru', from: 'maria', cat: 'learning', text: 'FAQ для стажёров по витринам: новенькие стартуют на третий день', ago: 1, room: 'team' },
-        ],
-        history: [
-          { id: 'hg1', ago: 12, title: 'Подарок коллеги · Ксения Белова', src: 'Подарок коллеги', amt: 300, cur: 'coin' },
-        ],
-        orders: [],
-      },
-      tasks: [
-        { id: 't1', text: 'Пройти курс «Витрины данных: старт»', tag: 'Академия · модуль 2 из 5' },
-        { id: 't2', text: 'Собрать первую выгрузку по оттоку', tag: 'Трекер · ANL-501' },
-        { id: 't3', text: 'Встреча с наставником Ксенией', tag: 'Календарь · 15:00' },
+      id: 'timur', person: 'timur', login: 't.ibragimov@otp-demo', badge: 'Стажёр', since: 0,
+      about: 'Первые недели и нулевой баланс — но открытка от команды и первая награда',
+      canManage: false, team: teamOf('timur'), managerId: 'egor',
+      start: { coin: 0, ru: 0, streak: 2, game: 0, petName: 'Бублик', growth: 4, owned: [], pending: [], history: [], orders: [] },
+      tools: [
+        { id: 'tl1', src: 'course', title: 'Курс «Витрины данных» пройден', who: ['ksenia'], what: 'Понятно объяснила витрины на курсе' },
+        { id: 'tl2', src: 'calendar', title: 'Прошла встреча с наставником', who: ['ksenia'], what: 'Разобрала со мной первую выгрузку' },
+        { id: 'tl3', src: 'tracker', title: 'Задача HR-501 закрыта', who: ['aliya'], what: 'Помогла закрыть мою первую задачу' },
       ],
       notifs: [{ id: 'n-th-ksenia', ic: 'heart', go: '#/profile/me', ago: 4, text: 'Ксения Белова поблагодарила вас в рабочем чате' }],
+      year: { thanksIn: 3, helped: 2, value: 'learning', rare: 'Первый FAQ для стажёров' },
     },
     {
-      id: 'anna', person: 'anna', login: 'a.smirnova@otp-demo', badge: 'Сотрудник · вклад месяца',
-      about: 'Опытный сотрудник: награда «Выбора коллег», мерч с цифровым двойником, витрина достижений',
-      canManage: false, team: ['natalia'], managerId: null, winner: true,
+      id: 'anna', person: 'anna', login: 'a.smirnova@otp-demo', badge: 'Аналитик · вклад месяца', since: 4,
+      about: 'Тот самый аналитик с гайдом: «Выбор коллег», мерч с цифровым двойником',
+      canManage: false, team: teamOf('anna'), managerId: 'egor', winner: true,
       start: {
-        coin: 18400, ru: 2000, streak: 21, game: 1055, petName: 'Запятая', petMood: 82, owned: ['top:otp-tee', 'extra:headphones'],
+        coin: 18400, ru: 2000, streak: 21, game: 1055, petName: 'Запятая', growth: 48, owned: ['top:otp-tee', 'extra:headphones'],
         pending: [
-          { id: 'pa1', kind: 'award', tier: '«Выбор коллег» · Learning', amount: 5000, cur: 'ru', from: 'olga', cat: 'learning', text: 'Вклад месяца: «Единая инструкция для разных команд»', ago: 0, room: 'gallery' },
+          { id: 'pa1', kind: 'award', src: 'Выбор коллег', tier: '«Выбор коллег» · Learning', amount: 25000, cur: 'ru', from: 'olga', cat: 'learning', text: 'Вклад месяца: «Гайд по данным для всего стрима»', ago: 0, room: 'gallery' },
         ],
         history: [
-          { id: 'ha1', ago: 9, title: 'Улучшение: подсказка операторам по картам', src: 'Признание руководителя', amt: 2500, cur: 'ru' },
+          { id: 'ha1', ago: 9, title: 'Улучшение: гайд по выгрузке из хранилища', src: 'От руководителя', amt: 2500, cur: 'ru' },
           { id: 'ha2', ago: 30, title: 'Футболка + образ', src: 'Магазин', amt: -5000, cur: 'coin' },
           { id: 'ha3', ago: 41, title: 'Наушники — цифровой предмет', src: 'Гардероб', amt: -600, cur: 'coin' },
-          { id: 'ha4', ago: 64, title: 'Значимый результат: повторных обращений −18%', src: 'Признание руководителя', amt: 5000, cur: 'ru' },
-          { id: 'ha5', ago: 70, title: 'Конвертация в Коины', src: 'Конвертация', amt: 5000, cur: 'coin' },
-          { id: 'ha6', ago: 70, title: 'Конвертация РуКоинов', src: 'Конвертация', amt: -5000, cur: 'ru' },
+          { id: 'ha4', ago: 64, title: 'Значимый результат: дашборд найма', src: 'От руководителя', amt: 5000, cur: 'ru' },
+          { id: 'ha5', ago: 70, title: 'Обмен РуКоинов на Коины', src: 'Обмен', amt: 5000, cur: 'coin' },
+          { id: 'ha6', ago: 70, title: 'Обмен РуКоинов на Коины', src: 'Обмен', amt: -5000, cur: 'ru' },
         ],
         orders: [
           { id: 'o-0998', name: 'Футболка + образ', price: 5000, cur: 'coin', status: 'done', ago: 30, kind: 'kit', ref: 'kit-tee', size: 'S' },
         ],
       },
-      tasks: [
-        { id: 't1', text: 'Разобрать 12 обращений по картам', tag: 'Очередь CX · смена 2' },
-        { id: 't2', text: 'Обновить инструкцию для регионов', tag: 'Трекер · CX-214' },
-        { id: 't3', text: 'Созвон с Ростовом: новые скрипты', tag: 'Календарь · 11:30' },
+      tools: [
+        { id: 'tl1', src: 'tracker', title: 'Задача HR-470 закрыта', who: ['nikita'], what: 'Помог проверить выгрузку из хранилища' },
+        { id: 'tl2', src: 'calendar', title: 'Прошло обучение по гайду', who: ['polina', 'daria'], what: 'Пришли на обучение и задали лучшие вопросы' },
       ],
       notifs: [{ id: 'n-win', ic: 'trophy', go: '#/vote', ago: 0, text: 'Ваш вклад победил в «Выборе коллег» · Learning' }],
+      year: { thanksIn: 37, helped: 24, value: 'learning', rare: '«Выбор коллег» · Learning' },
     },
     {
-      id: 'eva', person: 'eva', login: 'e.koroleva@otp-demo', badge: 'HR · администратор',
-      about: 'Бюджет и обязательства программы, сигналы на проверку, запросы команд на Коины',
+      id: 'eva', person: 'eva', login: 'e.koroleva@otp-demo', badge: 'HR · администратор', since: 5,
+      about: 'Бюджет и обязательства программы, сигналы, запросы команд и симулятор экономики',
       canManage: false, canAdmin: true, team: ['olga'], managerId: null,
       start: {
-        coin: 4200, ru: 0, streak: 6, game: 0, petName: 'Сальдо', petMood: 70, owned: [],
+        coin: 4200, ru: 0, streak: 6, game: 0, petName: 'Сальдо', growth: 18, owned: [],
         pending: [
-          { id: 'pe1', kind: 'event', tier: 'Стаж 5 лет', amount: 5000, cur: 'coin', from: null, text: '5 лет в ОТП — спасибо, что вы с нами', ago: 0, room: 'reception' },
+          { id: 'pe1', kind: 'event', tier: 'Стаж 5 лет', amount: 5000, cur: 'coin', from: null, text: '5 лет в ОТП — спасибо, что вы с нами', ago: 0, room: 'reception', tenure: true },
         ],
         history: [
-          { id: 'he1', ago: 20, title: 'Сертификат «Кофейня» 500 ₽', src: 'Магазин', amt: -2500, cur: 'coin' },
+          { id: 'he1', ago: 20, title: 'Сертификат «Магнит» 1 000 ₽', src: 'Магазин', amt: -5000, cur: 'coin' },
           { id: 'he2', ago: 34, title: 'Подарок коллеги · Ольга Петрова', src: 'Подарок коллеги', amt: 300, cur: 'coin' },
         ],
         orders: [
-          { id: 'o-1031', name: 'Сертификат «Кофейня» 500 ₽', price: 2500, cur: 'coin', status: 'done', ago: 20, kind: 'cert' },
+          { id: 'o-1031', name: 'Сертификат «Магнит» 1 000 ₽', price: 5000, cur: 'coin', status: 'done', ago: 20, kind: 'cert' },
         ],
       },
-      tasks: [
-        { id: 't1', text: 'Утвердить ёмкость декабрьского окна', tag: 'Программа · до 25 ноября' },
-        { id: 't2', text: 'Сверить оплаты с закупками за октябрь', tag: 'ERP · закупки' },
-        { id: 't3', text: 'Калибровка наград с HRBP', tag: 'Календарь · 14:00' },
+      tools: [
+        { id: 'tl1', src: 'calendar', title: 'Прошла калибровка наград с HRBP', who: ['olga'], what: 'Помогла разобрать спорные номинации' },
       ],
       notifs: [{ id: 'n-adm', ic: 'shield', go: '#/admin', ago: 0, text: 'Сигналы и запросы команд ждут решения' }],
+      year: { thanksIn: 22, helped: 31, value: 'result', rare: 'Новая модель бюджета без сгорания' },
     },
   ];
 
+  // Единый гайдбук: награда назначается при создании задачи, выплата — после проверки результата.
+  const rewardGuide = [
+    { id: 'basic', name: 'Базовая', amount: 0, automatic: false, example: 'Обычная задача: содержательное спасибо и прогресс серии' },
+    { id: 'medium', name: 'Средняя', amount: 1000, automatic: false, example: 'Помощь коллеге или организация встречи с подтверждённой пользой' },
+    { id: 'above', name: 'Выше средней', amount: 2500, automatic: true, example: 'Внедрённое улучшение или мероприятие для нескольких команд' },
+    { id: 'complex', name: 'Высокая', amount: 5000, automatic: true, example: 'Измеримый межкомандный результат или масштабный социальный проект' },
+  ];
+  const nominations = [
+    { id: 'professional', name: 'Профессиональный вклад', categories: ['result', 'learning'], examples: 'Результат, улучшение процесса, обучение и наставничество' },
+    { id: 'social', name: 'Социальный вклад', categories: ['enjoyment'], examples: 'Сообщества, волонтёрство, помощь коллегам и командные события' },
+  ];
+  const tasks = [
+    { id: 'task-timur-faq', who: 'timur', title: 'Дополнить FAQ для стажёров', difficulty: 'above', category: 'professional', amount: 2500 },
+    { id: 'task-timur-welcome', who: 'timur', title: 'Помочь провести встречу новичков', difficulty: 'basic', category: 'social', amount: 0 },
+    { id: 'task-anna-guide', who: 'anna', title: 'Проверить гайд по данным с региональными командами', difficulty: 'complex', category: 'professional', amount: 5000 },
+    { id: 'task-anna-club', who: 'anna', title: 'Провести встречу клуба аналитиков', difficulty: 'above', category: 'social', amount: 2500 },
+    { id: 'task-egor-review', who: 'egor', title: 'Собрать обратную связь о признании в команде', difficulty: 'basic', category: 'professional', amount: 0 },
+    { id: 'task-eva-support', who: 'eva', title: 'Подготовить календарь событий сообществ', difficulty: 'above', category: 'social', amount: 2500 },
+  ];
+  const titles = [
+    { id: 'none', name: 'Без титула', description: 'Обычная карточка профиля' },
+    { id: 'colleague', name: 'Надёжный коллега', description: 'За содержательную благодарность коллеге' },
+    { id: 'rhythm', name: 'В ритме', description: 'Три недели закрытия задач подряд', temporary: true },
+    { id: 'month', name: 'Вклад месяца', description: 'На месяц победы в «Выборе коллег»', temporary: true },
+    { id: 'explorer', name: 'Исследователь ОТП', description: 'За полный маршрут офиса' },
+    { id: 'leader', name: 'Лидер признания', description: 'Индекс признания от 90', temporary: true },
+  ];
+  const supportEvents = [
+    { id: 'event-kazan', from: 'eva', title: 'Командная поездка в Казань', type: 'trip', purpose: 'Встреча региональных сообществ и обмен опытом', city: 'Казань', date: '2026-12-12', costRub: 1000, seats: 20, price: 10000, status: 'approved', organizer: 'ОТП Банк', used: 0 },
+  ];
+  const sop = { max: 6000, pool: 2500000, curatorScore: 87 };
+  accounts.push({
+    id: 'irina', person: 'irina', login: 'i.kovaleva@otp-demo', badge: 'Директор · N+1', since: 6,
+    about: 'Подтверждает награды куратору и руководителю по оценке в реестре СОП',
+    canManage: false, canAdmin: true, canApproveSop: true, team: ['egor', 'eva'], managerId: null,
+    start: { coin: 8000, ru: 0, streak: 4, game: 0, petName: 'Компас', growth: 16, owned: [], pending: [], history: [], orders: [] },
+    tools: [], notifs: [{ id: 'n-sop', ic: 'shield', go: '#/admin', ago: 0, text: 'Оценки руководителя и куратора готовы к подтверждению' }],
+    year: { thanksIn: 18, helped: 12, value: 'learning', rare: 'Развитие руководителей' },
+  });
+
   OM.DATA = {
     mk, cats, people, team, ach, thanks, appearance, items, emojis, rooms, stories, ideas, mentors,
-    shop, feed, finalists, results, awardTiers, bonusTiers, manager, admin, accounts,
+    shop, feed, finalists, results, awardTiers, indexTiers, manager, admin, cards, wishes, accounts,
+    rewardGuide, nominations, tasks, titles, supportEvents, sop,
   };
 })();

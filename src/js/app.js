@@ -50,7 +50,7 @@
     const unread = notifs().filter((n) => !s.readNotifs.includes(n.id)).length;
     $top.className = 'topbar';
     $top.innerHTML = `<div class="container">
-      <div class="topbar-links"><button data-act="howItWorks">${OM.icon('question', 16)} Как это работает</button><button class="quiet" data-demo-reset>${OM.icon('refresh', 16)} Сбросить демо</button></div>
+      <div class="topbar-links"><button data-act="tour">${OM.icon('play', 16)} Показать историю</button><button data-act="howItWorks">${OM.icon('question', 16)} Как это работает</button><button class="quiet" data-demo-reset>${OM.icon('refresh', 16)} Сбросить демо</button></div>
     </div>`;
     $head.className = 'header' + (window.scrollY > 4 ? ' scrolled' : '');
     $head.innerHTML = `<div class="container">
@@ -78,7 +78,7 @@
     let { name, params } = parse();
     if (name === 'more') return;
     if (!OM.account && name !== 'login') { location.replace('#/login'); return; }
-    if (name === 'login' && OM.account) OM.logout();
+    if (name === 'login' && OM.account) { location.replace('#/home'); return; }
     if (!OM.views[name]) name = 'home';
     if ((name === 'team' && !OM.account.canManage) || (name === 'admin' && !OM.account.canAdmin)) { location.replace('#/home'); return; }
     OM.modal.closeAll();
@@ -178,6 +178,7 @@
         <button class="menu-item" data-go="#/bonuses">${OM.icon('gift', 18)} Бонусы и заказы</button>
         <div class="menu-sep"></div>
         <button class="menu-item" data-mhow>${OM.icon('question', 18)} Как это работает</button>
+        <button class="menu-item" data-mtour>${OM.icon('play', 18)} Показать историю</button>
         <button class="menu-item" data-monb>${OM.icon('door', 18)} Знакомство заново</button>
         <button class="menu-item" data-mreset>${OM.icon('refresh', 18)} Сбросить демо</button>
         <div class="menu-sep"></div>
@@ -188,6 +189,7 @@
             const g = ev.target.closest('[data-go]');
             if (g) { OM.closeMenu(); location.hash = g.dataset.go; return; }
             if (ev.target.closest('[data-mhow]')) { OM.closeMenu(); OM.actions.howItWorks(); return; }
+            if (ev.target.closest('[data-mtour]')) { OM.closeMenu(); OM.actions.tour(); return; }
             if (ev.target.closest('[data-monb]')) { OM.closeMenu(); OM.actions.onboarding(); return; }
             if (ev.target.closest('[data-mreset]')) { OM.closeMenu(); confirmReset(); return; }
             if (ev.target.closest('[data-mswitch]') || ev.target.closest('[data-mout]')) signOut();
